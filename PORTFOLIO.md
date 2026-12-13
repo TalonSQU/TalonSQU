@@ -44,12 +44,13 @@
 Библиотека независимых Agent Skills для управления жизненным циклом разработки: аудит, микроверсионирование, Git/CI и безопасная очистка проектов.
 
 - Переносимые инструкции, алгоритмические скрипты, автоматизированные проверки и независимое версионирование навыков.
+- Первый неизменяемый публичный релиз `v0.1.1` (9 декабря 2026 года): четыре навыка, архив каталога и опубликованные метаданные SHA-256. Guarded Run/Stop, production update/rollback, автоматическая активация и реальное удаление остаются экспериментальными.
 - В документации зафиксирована приёмка сценария TD17 в Windows Codex CLI; полная автоматическая активация навыков не подтверждена.
 - Для тега `v0.0.21` подтверждены сборка каталога, GitHub attestation и независимая проверка SHA-256. Это историческое доказательство поставки конкретной версии, а не заявление о готовности текущего релиза.
 
 `Python` · `Agent Skills` · `GitHub Actions` · `Git`
 
-[Практическая приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+[Релиз v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Практическая приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
 ### [21%](https://github.com/TalonSQU/21percent) — цифровая экосистема финансового клуба
 

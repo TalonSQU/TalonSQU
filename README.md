@@ -26,9 +26,9 @@
 
 Независимые Agent Skills для аудита, микроверсионирования, Git/CI и безопасной очистки проектов.
 
-**Результат:** принят сценарий TD17 в Windows Codex CLI; для `v0.0.21` подтверждены сборка, GitHub attestation и независимая проверка SHA-256. Полная автоматическая активация навыков не подтверждена.
+**Результат:** первый неизменяемый публичный релиз `v0.1.1`, четыре навыка и архив каталога. Историческая приёмка TD17 в Windows Codex CLI; автоматическая активация не подтверждена.
 
-[Приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Доказательства сборки](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+[Релиз v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Доказательства сборки](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
 `Python · Agent Skills · GitHub Actions`
 

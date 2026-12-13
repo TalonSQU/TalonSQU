@@ -26,9 +26,9 @@ I build tools for controlled AI-agent workflows, backend applications, and API i
 
 Independent Agent Skills for auditing, microversioning, Git/CI, and safe project cleanup.
 
-**Outcome:** the TD17 scenario was accepted in Windows Codex CLI; packaging, GitHub attestation, and independent SHA-256 verification were confirmed for `v0.0.21`. Full automatic skill activation remains unverified.
+**Outcome:** first immutable public release `v0.1.1`, four skills and a catalog archive. Historical TD17 acceptance in Windows Codex CLI; automatic activation remains unverified.
 
-[Acceptance](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Build evidence](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
+[Release v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Acceptance](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Build evidence](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
 `Python · Agent Skills · GitHub Actions`
 

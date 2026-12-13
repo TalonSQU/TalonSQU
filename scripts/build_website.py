@@ -71,8 +71,8 @@ COPY = {
         "source": "Исходники сайта", "top": "К началу",
         "projects": (
             ("TESSERA", "AI-agent infrastructure", "Независимые Agent Skills для аудита, микроверсий, Git/CI и очистки.",
-             "Принят TD17 в Windows Codex CLI; для v0.0.21 подтверждена доверенная сборка. Полная автоматическая активация не проверена.",
-             "/TESSERA/blob/main/docs/AGENT_PILOT.md"),
+             "Первый immutable-релиз v0.1.1: четыре навыка и архив каталога. Автоматическая активация не проверена.",
+             "/TESSERA/releases/tag/v0.1.1"),
             ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта.",
              "Документирована генерация через Ollama Cloud и отдельная проверка SQLite/HTML. Не все модели и устройства проверены.",
              "/YAPLIX/blob/main/docs/submission-verification.md"),
@@ -116,8 +116,8 @@ COPY = {
         "source": "Website source", "top": "Back to top",
         "projects": (
             ("TESSERA", "AI-agent infrastructure", "Independent Agent Skills for auditing, microversions, Git/CI and cleanup.",
-             "TD17 accepted in Windows Codex CLI; trusted build verified for v0.0.21. Full automatic activation remains unverified.",
-             "/TESSERA/blob/main/docs/AGENT_PILOT.md"),
+             "First immutable release v0.1.1: four skills and a catalog archive. Automatic activation remains unverified.",
+             "/TESSERA/releases/tag/v0.1.1"),
             ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export.",
              "Ollama Cloud generation and a separate SQLite/HTML check documented. Not all models and devices verified.",
              "/YAPLIX/blob/main/docs/submission-verification.md"),

@@ -9,6 +9,8 @@
 - Updated the 21% platform to reflect its published v0.2.0 cloud release and promoted it into the flagship group (TESSERA, 21%, YAPLIX); synchronized the bilingual profile, project grid, and website. tinvest-devkit remains in the portfolio.
 - Added a regression test for flagship order and card identity; aligned validated accessibility labels with display order and added a negative test for swapped labels.
 
+- Updated TESSERA's flagship description with the first immutable public release v0.1.1; preserved historical evidence and explicit verification boundaries.
+
 ## v0.1.0
 
 The first stable release of the TalonSQU personal engineering portfolio.
