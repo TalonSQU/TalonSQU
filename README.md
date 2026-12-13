@@ -62,7 +62,7 @@ Python-инструментарий T-Invest API в режиме чтения: �
 
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация целей, границ и критериев приёмки для Codex.
 - [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и доказательная UX-приёмка; структурная проверка не заменяет тестирование приложения.
-- [21%](https://github.com/TalonSQU/21percent) — образовательный портал финансового клуба Школы 21; часть модулей развивается.
+- [21%](https://github.com/TalonSQU/21percent) — образовательная платформа финансового клуба Школы 21: SIGNAL ROOM и облачный Telegram-бот MAXIMUS ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)).
 
 ## 03 / Инженерные компетенции
 

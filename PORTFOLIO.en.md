@@ -88,9 +88,11 @@ A Codex skill with an offline CLI for documenting permitted user journeys, recor
 
 ### [21%](https://github.com/TalonSQU/21percent) — digital ecosystem for a finance club
 
-An educational portal for School 21: lectures, financial calculators, learning cases, and a virtual portfolio scenario. Some ecosystem modules remain under development.
+An educational platform for the School 21 finance club. Release `v0.2.0` on December 13, 2026 combines SIGNAL ROOM and MAXIMUS: a responsive portal with the club feed, lectures, seven MATRIX tools and OASIS learning scenarios, plus a cloud-hosted Telegram bot on Cloudflare Worker with Mini App navigation. Preparing announcement and outcome drafts does not imply automatic publication.
 
-[Architecture and module status](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md)
+**Limits:** first cloud release, not version 1.0; ARENA and ZION are planned. Live trading, receipt of funds, personalized recommendations, universal access from Russia without a VPN, and full live-form acceptance are not claimed.
+
+[Architecture and module status](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
 ---
 

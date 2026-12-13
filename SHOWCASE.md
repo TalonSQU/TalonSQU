@@ -28,9 +28,15 @@
 
 [Открыть портал финансового клуба](https://talonsqu.github.io/21percent/)
 
-Каталог лекций, финансовые калькуляторы и учебные сценарии. В отчёте о выпуске 0.1.0 подтверждены семь инструментов практикума, обе темы и принятый каркас S1. Это работающий публичный сайт, а не утверждение о готовности всех модулей: реальные сделки, рейтинги, закрытый доступ и клиентский запуск Telegram-бота не подтверждены этим релизом.
+В опубликованном выпуске v0.2.0 (13 декабря 2026 года) SIGNAL ROOM и MAXIMUS объединяют адаптивный портал, ленту клуба, лекции, семь инструментов MATRIX, учебный OASIS и облачный Telegram-бот с переходами в Mini App. Бот: @MaximusMD_bot. Согласно заметкам выпуска, штатный webhook не требует работающего компьютера организатора. Это описание опубликованного объёма, а не самостоятельный тест бота.
 
-[Контроль готовности 0.1.0](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Описание экосистемы](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Опубликованный релиз](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0)
+**Границы:** первый облачный выпуск; ARENA и ZION в планах. Реальные сделки, рейтинги, закрытый доступ, приём средств, полностью проверенный откат после подключения webhook, отдельная живая приёмка форм и универсальная доступность из РФ без VPN не заявлены завершёнными.
+
+[Релиз v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · [Сценарий приёмки v0.2.0](https://github.com/TalonSQU/21percent/blob/f7ae11f0a916d169c7cacb85ae5fd2d8d8dcdfe7/docs/RELEASE_020_ACCEPTANCE.md)
+
+Исторические источники v0.1.0: 
+
+[Контроль готовности 0.1.0](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Описание экосистемы](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Релиз v0.1.0](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0)
 
 ## TESSERA — каталог и доверенная сборка
 

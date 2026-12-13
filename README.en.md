@@ -62,7 +62,7 @@ Read-only Python tooling for the T-Invest API: exact arithmetic, account-scope v
 
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — structured goals, scope, and acceptance criteria for Codex.
 - [FlowParity](https://github.com/TalonSQU/FlowParity) — functional analysis and evidence-based UX acceptance; structural validation does not replace application testing.
-- [21%](https://github.com/TalonSQU/21percent) — School 21 finance club learning portal; some modules are still under development.
+- [21%](https://github.com/TalonSQU/21percent) — School 21 finance club educational platform: SIGNAL ROOM and the cloud-hosted MAXIMUS Telegram bot ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)).
 
 ## 03 / Engineering competencies
 

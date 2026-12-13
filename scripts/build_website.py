@@ -82,8 +82,8 @@ COPY = {
              "Структура задания; автоматическая активация требует проверки в клиенте.", "/ScopeAnchor/blob/main/README.md"),
             ("FlowParity", "UX verification", "Разрешённые пользовательские сценарии и доказательная функциональная приёмка.",
              "Структурные проверки не заменяют запуск приложения.", "/FlowParity/blob/main/README.md"),
-            ("21%", "Educational portal", "Финансовый клуб Школы 21: материалы, калькуляторы и учебные сценарии.",
-             "Семь инструментов практикума; часть модулей развивается.", "/21percent/blob/main/docs/ECOSYSTEM.md"))
+            ("21%", "Educational platform", "SIGNAL ROOM и MAXIMUS: портал финансового клуба Школы 21 и облачный Telegram-бот.",
+             "Опубликован v0.2.0: лента, Mini App, MATRIX и OASIS; ARENA и ZION в планах.", "/21percent/releases/tag/v0.2.0"))
     },
     "en": {
         "title": "AI agents & backend engineering",
@@ -127,8 +127,8 @@ COPY = {
              "Task contract structure; automatic activation requires client verification.", "/ScopeAnchor/blob/main/README.md"),
             ("FlowParity", "UX verification", "Permitted user journeys and evidence-based functional acceptance.",
              "Structural checks do not replace running the application.", "/FlowParity/blob/main/README.md"),
-            ("21%", "Educational portal", "School 21 finance club: materials, calculators and learning scenarios.",
-             "Seven practice tools; some modules remain under development.", "/21percent/blob/main/docs/ECOSYSTEM.md"))
+            ("21%", "Educational platform", "SIGNAL ROOM and MAXIMUS: School 21 finance club portal and cloud-hosted Telegram bot.",
+             "Published v0.2.0: feed, Mini App, MATRIX and OASIS; ARENA and ZION are planned.", "/21percent/releases/tag/v0.2.0"))
     }
 }
 

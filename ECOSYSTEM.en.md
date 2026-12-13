@@ -45,7 +45,7 @@ graph TD
 | --- | --- |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | AI-assisted HTML5 game generation, isolated verification, and version storage. |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Reusable read-only financial API client, account-scope validation, and bounded pagination. |
-| [21%](https://github.com/TalonSQU/21percent) | Finance club learning portal: materials, calculators, and learning scenarios; some modules are still under development. |
+| [21%](https://github.com/TalonSQU/21percent) | Finance club educational platform: SIGNAL ROOM, cloud-hosted MAXIMUS Telegram bot, MATRIX and OASIS; ARENA and ZION are planned ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)). |
 
 ## Shared engineering approach
 

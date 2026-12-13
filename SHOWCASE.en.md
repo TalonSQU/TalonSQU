@@ -28,9 +28,15 @@ The original README documents screenshots from Ubuntu Lite v0.0.1 in an isolated
 
 [Open the finance club portal](https://talonsqu.github.io/21percent/)
 
-Lectures, financial calculators, and learning scenarios. The 0.1.0 release record confirms seven practice tools, both themes, and the accepted S1 framework. This is a published website, not a claim that every module is complete: live trades, rankings, closed access, and client-side Telegram bot deployment are not established by this release.
+In the published v0.2.0 release (December 13, 2026), SIGNAL ROOM and MAXIMUS combine a responsive portal, club feed, lectures, seven MATRIX tools, educational OASIS and a cloud-hosted Telegram bot with Mini App navigation. Bot: @MaximusMD_bot. According to the release notes, normal webhook operation does not require the organizer's computer to be running. This describes the published scope, not an independent bot test.
 
-[0.1.0 readiness record](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Ecosystem description](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Published release](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0)
+**Limits:** first cloud release; ARENA and ZION are planned. Live trading, rankings, closed access, receipt of funds, fully verified rollback after webhook registration, separate live-form acceptance and universal access from Russia without a VPN are not claimed as complete.
+
+[Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · [v0.2.0 acceptance procedure](https://github.com/TalonSQU/21percent/blob/f7ae11f0a916d169c7cacb85ae5fd2d8d8dcdfe7/docs/RELEASE_020_ACCEPTANCE.md)
+
+Historical v0.1.0 sources:
+
+[0.1.0 readiness record](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md) · [Ecosystem description](https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/ECOSYSTEM.md) · [Release v0.1.0](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0)
 
 ## TESSERA — catalog and trusted build
 
