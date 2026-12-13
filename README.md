@@ -32,6 +32,18 @@
 
 `Python · Agent Skills · GitHub Actions`
 
+### 21% — образовательная платформа финансового клуба
+
+<a href="https://github.com/TalonSQU/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Репозиторий 21%" width="440"></picture></a>
+
+SIGNAL ROOM и MAXIMUS: адаптивный портал, лента клуба, лекции, учебные инструменты и облачный Telegram-бот.
+
+**Результат:** опубликован `v0.2.0` 13 декабря 2026 года; навигация через Mini App и первый облачный выпуск на Cloudflare Worker. ARENA и ZION в планах; реальные сделки и универсальная доступность не заявлены.
+
+[Релиз v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · [Демонстрация](SHOWCASE.md)
+
+`GitHub Pages · Cloudflare Workers · Telegram Bot API · Mini App`
+
 ### YAPLIX — генерация игр с ИИ
 
 <a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="440"></picture></a>
@@ -44,25 +56,13 @@
 
 `TypeScript · Node.js · SQLite · Playwright`
 
-### tinvest-devkit — финансовые API
-
-<a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="440"></picture></a>
-
-Python-инструментарий T-Invest API в режиме чтения: точная арифметика, проверка области счёта, ограниченная пагинация и CLI.
-
-**Результат:** CI коммита `61ceddf` подтвердил модульные тесты и сборку wheel на Windows и Ubuntu (Python 3.11), без проверки реального брокерского счёта.
-
-[Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
-
-`Python · T-Invest SDK · Decimal · pytest`
-
 ---
 
 ## 02 / Другие публичные проекты
 
+- [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — инструментарий T-Invest API в режиме чтения: точная арифметика, проверка области счёта и CLI.
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация целей, границ и критериев приёмки для Codex.
 - [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и доказательная UX-приёмка; структурная проверка не заменяет тестирование приложения.
-- [21%](https://github.com/TalonSQU/21percent) — образовательная платформа финансового клуба Школы 21: SIGNAL ROOM и облачный Telegram-бот MAXIMUS ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)).
 
 ## 03 / Инженерные компетенции
 

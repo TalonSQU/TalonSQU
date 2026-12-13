@@ -23,15 +23,15 @@ I build tools for controlled AI-agent workflows, backend applications, and API i
 <table>
   <tr>
     <td width="50%"><a href="https://github.com/TalonSQU/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Repository TESSERA" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Repository YAPLIX" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Repository tinvest-devkit" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Repository ScopeAnchor" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Repository FlowParity" width="100%"></picture></a></td>
     <td width="50%"><a href="https://github.com/TalonSQU/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Repository 21%" width="100%"></picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Repository YAPLIX" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Repository tinvest-devkit" width="100%"></picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Repository ScopeAnchor" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Repository FlowParity" width="100%"></picture></a></td>
   </tr>
 </table>
 
@@ -51,6 +51,14 @@ A library of independent Agent Skills for managing the development lifecycle: au
 
 [Practical acceptance](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Reproducible build](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
+### [21%](https://github.com/TalonSQU/21percent) — digital ecosystem for a finance club
+
+An educational platform for the School 21 finance club. Release `v0.2.0` on December 13, 2026 combines SIGNAL ROOM and MAXIMUS: a responsive portal with the club feed, lectures, seven MATRIX tools and OASIS learning scenarios, plus a cloud-hosted Telegram bot on Cloudflare Worker with Mini App navigation. Preparing announcement and outcome drafts does not imply automatic publication.
+
+**Limits:** first cloud release, not version 1.0; ARENA and ZION are planned. Live trading, receipt of funds, personalized recommendations, universal access from Russia without a VPN, and full live-form acceptance are not claimed.
+
+[Architecture and module status](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
+
 ### [YAPLIX](https://github.com/TalonSQU/YAPLIX) — AI-assisted HTML5 game generation
 
 A team project for the 2026 IT Sprint hackathon. My role is **lead developer and integrator**, responsible for architecture, backend, generation workflows, and integration.
@@ -61,6 +69,10 @@ A team project for the 2026 IT Sprint hackathon. My role is **lead developer and
 `TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
 
 [Candidate verification report](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [Team contributions](https://github.com/TalonSQU/YAPLIX/blob/main/AUTHORS.md)
+
+---
+
+## 02 / Other public projects
 
 ### [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — financial API developer tooling
 
@@ -74,10 +86,6 @@ Reusable Python tooling for integrating with the T-Invest API **strictly in read
 
 [Security boundaries](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [CI results](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
----
-
-## 02 / Other public projects
-
 ### [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — structured engineering tasks
 
 A Codex skill and offline Python CLI for defining goals, scope, acceptance criteria, and stop conditions. Guidance on compute resource use is advisory.
@@ -85,14 +93,6 @@ A Codex skill and offline Python CLI for defining goals, scope, acceptance crite
 ### [FlowParity](https://github.com/TalonSQU/FlowParity) — functional analysis and UX acceptance
 
 A Codex skill with an offline CLI for documenting permitted user journeys, recording evidence, and checking criteria. Structural report validation does not replace actual application testing.
-
-### [21%](https://github.com/TalonSQU/21percent) — digital ecosystem for a finance club
-
-An educational platform for the School 21 finance club. Release `v0.2.0` on December 13, 2026 combines SIGNAL ROOM and MAXIMUS: a responsive portal with the club feed, lectures, seven MATRIX tools and OASIS learning scenarios, plus a cloud-hosted Telegram bot on Cloudflare Worker with Mini App navigation. Preparing announcement and outcome drafts does not imply automatic publication.
-
-**Limits:** first cloud release, not version 1.0; ARENA and ZION are planned. Live trading, receipt of funds, personalized recommendations, universal access from Russia without a VPN, and full live-form acceptance are not claimed.
-
-[Architecture and module status](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
 ---
 

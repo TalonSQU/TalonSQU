@@ -4,6 +4,11 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## Unreleased
+
+- Updated the 21% platform to reflect its published v0.2.0 cloud release and promoted it into the flagship group (TESSERA, 21%, YAPLIX); synchronized the bilingual profile, project grid, and website. tinvest-devkit remains in the portfolio.
+- Added a regression test for flagship order and card identity.
+
 ## v0.1.0
 
 The first stable release of the TalonSQU personal engineering portfolio.

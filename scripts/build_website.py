@@ -26,6 +26,7 @@ SOCIAL_SIZE = (1200, 630)
 SOCIAL_SHA256 = "5aacdac9885f12e856c06a586b4bb7563eff8990ebaa14e023da3531c52bebd5"
 SOCIAL_ALT = {"ru": "TalonSQU — инженерное портфолио, фирменная эмблема на тёмном фоне",
               "en": "TalonSQU — engineering portfolio, brand emblem on a dark background"}
+DISPLAY_ORDER = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity")
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "scopeanchor", "flowparity", "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
@@ -187,9 +188,11 @@ def render(lang, rows, activity):
     nav = "".join(anchor("#" + target, label) for target, label in zip(
         ("projects", "library", "activity"), c["nav"]))
     cards = []
-    for i, (row, info) in enumerate(zip(rows, c["projects"])):
-        name, category, desc, outcome, evidence = info
-        project = row["name"]
+    rows_by_project = {row["name"]: row for row in rows}
+    copy_by_project = dict(zip(projects.PROJECTS, c["projects"]))
+    for i, project in enumerate(DISPLAY_ORDER):
+        row = rows_by_project[project]
+        name, category, desc, outcome, evidence = copy_by_project[project]
         meta = f"{c['language_label']}: {row['language'] or c['unknown']} · {c['push']}: {row['last_push_utc']}"
         cards.append(
             f'<article class="project{" feature" if i < 3 else ""}">'

@@ -23,15 +23,15 @@
 <table>
   <tr>
     <td width="50%"><a href="https://github.com/TalonSQU/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
     <td width="50%"><a href="https://github.com/TalonSQU/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Репозиторий 21%" width="100%"></picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
+    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
   </tr>
 </table>
 
@@ -51,6 +51,14 @@
 
 [Практическая приёмка](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Воспроизводимая сборка](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
+### [21%](https://github.com/TalonSQU/21percent) — цифровая экосистема финансового клуба
+
+Образовательная платформа финансового клуба Школы 21. Выпуск `v0.2.0` от 13 декабря 2026 года объединяет SIGNAL ROOM и MAXIMUS: адаптивный портал с лентой, лекциями, семью инструментами MATRIX и учебными сценариями OASIS, а также облачный Telegram-бот на Cloudflare Worker с переходами в Mini App. Подготовка черновиков анонсов и итогов не означает автоматическую публикацию.
+
+**Границы:** первый облачный выпуск, не версия 1.0; ARENA и ZION в планах. Реальные сделки, приём средств, персональные рекомендации, универсальная доступность из РФ без VPN и полная приёмка живых форм не заявлены.
+
+[Архитектура и статус модулей](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Релиз v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
+
 ### [YAPLIX](https://github.com/TalonSQU/YAPLIX) — генерация HTML5-игр с помощью ИИ
 
 Командный проект хакатона «ИТ-спринт 2026». Моя роль — **основной разработчик и интегратор**: архитектура, серверная часть, генерация и интеграция изменений.
@@ -61,6 +69,10 @@
 `TypeScript` · `Node.js` · `Hono` · `SQLite` · `Playwright` · `Canvas/WebGL`
 
 [Отчёт о проверках кандидата](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [Вклад команды](https://github.com/TalonSQU/YAPLIX/blob/main/AUTHORS.md)
+
+---
+
+## 02 / Другие публичные проекты
 
 ### [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — инструменты для финансовых API
 
@@ -74,10 +86,6 @@
 
 [Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [Результаты CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
----
-
-## 02 / Другие публичные проекты
-
 ### [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация инженерных задач
 
 Навык Codex и автономный Python CLI для определения цели, границ, критериев приёмки и условий остановки. Рекомендации по расходу вычислительных ресурсов носят консультативный характер.
@@ -85,14 +93,6 @@
 ### [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и UX-приёмка
 
 Навык Codex с автономным CLI для описания разрешённых пользовательских сценариев, фиксации доказательств и проверки критериев. Проверка структуры отчёта не заменяет реального тестирования приложения.
-
-### [21%](https://github.com/TalonSQU/21percent) — цифровая экосистема финансового клуба
-
-Образовательная платформа финансового клуба Школы 21. Выпуск `v0.2.0` от 13 декабря 2026 года объединяет SIGNAL ROOM и MAXIMUS: адаптивный портал с лентой, лекциями, семью инструментами MATRIX и учебными сценариями OASIS, а также облачный Telegram-бот на Cloudflare Worker с переходами в Mini App. Подготовка черновиков анонсов и итогов не означает автоматическую публикацию.
-
-**Границы:** первый облачный выпуск, не версия 1.0; ARENA и ZION в планах. Реальные сделки, приём средств, персональные рекомендации, универсальная доступность из РФ без VPN и полная приёмка живых форм не заявлены.
-
-[Архитектура и статус модулей](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Релиз v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
 ---
 

@@ -10,7 +10,7 @@ These rules apply only to the `TalonSQU/TalonSQU` repository. This is a public d
 
 - Russian is the primary and canonical language. English is a complete synchronized translation, preserving facts, limitations, and links.
 - The main profile file is [README.md](README.md); the English version is [README.en.md](README.en.md). For new human-readable documents, use paired `NAME.md` and `NAME.en.md` files in the same directory. Put reciprocal language links at the beginning of each version.
-- The compact overview highlights three flagship projects; detailed evidence, competency map, Mermaid and refreshed statistics live in [PORTFOLIO.md](PORTFOLIO.md) and [PORTFOLIO.en.md](PORTFOLIO.en.md). Do not duplicate long-form material on the landing page; validator budget: up to 450 words and at most four graphic blocks.
+- The compact overview highlights three flagship projects in this order: TESSERA, 21%, YAPLIX; detailed evidence, competency map, Mermaid and refreshed statistics live in [PORTFOLIO.md](PORTFOLIO.md) and [PORTFOLIO.en.md](PORTFOLIO.en.md). Do not duplicate long-form material on the landing page; validator budget: up to 450 words and at most four graphic blocks.
 - This applies to descriptions, instructions, architecture documents, roadmaps, changelogs, and reports if they are added to the repository. Do not duplicate machine-readable data, code, technical identifiers, or raw logs.
 - Update both language versions in the same change. In case of discrepancies, consult the Russian original and correct the translation. `AGENTS.md` is the canonical instruction file; `AGENTS.en.md` is a reference translation.
 

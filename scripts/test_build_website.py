@@ -57,6 +57,29 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(site.doc_url(name, lang), parser.urls)
             self.assertIn("en.html" if lang == "ru" else "index.html", parser.urls)
 
+    def test_flagship_order_and_project_identity(self):
+        expected = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity")
+        self.assertEqual(set(expected), set(projects.PROJECTS))
+        for lang, suffix in (("ru", ".md"), ("en", ".en.md")):
+            page = site.render(lang, self.rows, self.activity)
+            cards = page.split('<article class="project')[1:]
+            self.assertEqual(len(cards), len(expected))
+            for i, (card, name) in enumerate(zip(cards, expected)):
+                self.assertEqual(card.startswith(' feature">'), i < 3)
+                self.assertIn(f'<h3><a href="{site.GITHUB}/{name}">', card)
+                self.assertIn(f'assets/projects/{site.SLUGS[name]}-dark.svg', card)
+            for doc in ("README", "PORTFOLIO"):
+                body = (site.ROOT / (doc + suffix)).read_text(encoding="utf-8")
+                featured = body.split("\n## 01 / ", 1)[1].split("\n## 02 / ", 1)[0]
+                for name in expected[:3]:
+                    self.assertIn(f"https://github.com/TalonSQU/{name}", featured)
+                self.assertNotIn("https://github.com/TalonSQU/tinvest-devkit", featured)
+                positions = [featured.index(f"https://github.com/TalonSQU/{name}") for name in expected[:3]]
+                self.assertEqual(positions, sorted(positions))
+                other = body.split("\n## 02 / ", 1)[1].split("\n## 03 / ", 1)[0]
+                positions = [other.index(f"https://github.com/TalonSQU/{name}") for name in expected[3:]]
+                self.assertEqual(positions, sorted(positions))
+
     def test_seo_metadata_and_sitemap(self):
         artifact = site.assemble(site.ROOT, SHA)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

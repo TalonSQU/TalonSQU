@@ -32,6 +32,18 @@ Independent Agent Skills for auditing, microversioning, Git/CI, and safe project
 
 `Python · Agent Skills · GitHub Actions`
 
+### 21% — finance club educational platform
+
+<a href="https://github.com/TalonSQU/21percent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/21percent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/21percent-light.svg"><img src="assets/projects/21percent-dark.svg" alt="Repository 21%" width="440"></picture></a>
+
+SIGNAL ROOM and MAXIMUS: responsive portal, club feed, lectures, learning tools and cloud-hosted Telegram bot.
+
+**Outcome:** published `v0.2.0` on December 13, 2026; Mini App navigation and a first cloud release on Cloudflare Worker. ARENA and ZION are planned; live trading and universal availability are not claimed.
+
+[Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · [Demo](SHOWCASE.en.md)
+
+`GitHub Pages · Cloudflare Workers · Telegram Bot API · Mini App`
+
 ### YAPLIX — AI game generation
 
 <a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Repository YAPLIX" width="440"></picture></a>
@@ -44,25 +56,13 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 
 `TypeScript · Node.js · SQLite · Playwright`
 
-### tinvest-devkit — financial APIs
-
-<a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Repository tinvest-devkit" width="440"></picture></a>
-
-Read-only Python tooling for the T-Invest API: exact arithmetic, account-scope validation, bounded pagination, and a CLI.
-
-**Outcome:** CI for commit `61ceddf` confirmed unit tests and wheel builds on Windows and Ubuntu (Python 3.11), without live brokerage account verification.
-
-[Security boundaries](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
-
-`Python · T-Invest SDK · Decimal · pytest`
-
 ---
 
 ## 02 / Other public projects
 
+- [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — read-only T-Invest API tooling: exact arithmetic, account-scope validation and CLI.
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — structured goals, scope, and acceptance criteria for Codex.
 - [FlowParity](https://github.com/TalonSQU/FlowParity) — functional analysis and evidence-based UX acceptance; structural validation does not replace application testing.
-- [21%](https://github.com/TalonSQU/21percent) — School 21 finance club educational platform: SIGNAL ROOM and the cloud-hosted MAXIMUS Telegram bot ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)).
 
 ## 03 / Engineering competencies
 

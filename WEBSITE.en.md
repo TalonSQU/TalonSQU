@@ -6,7 +6,7 @@
 
 ## Architecture
 
-Static bilingual showcase without an application server, external fonts, analytics, JavaScript libraries or new runtime dependencies. It uses existing SVGs, system fonts, responsive CSS and a small local theme switch. Without JavaScript, both language pages, system theme and all resources remain available. Projects, releases and dates come from two validated public snapshots; textual outcomes are based on the portfolio.
+Static bilingual showcase without an application server, external fonts, analytics, JavaScript libraries or new runtime dependencies. It uses existing SVGs, system fonts, responsive CSS and a small local theme switch. Without JavaScript, both language pages, system theme and all resources remain available. Projects, releases and dates come from two validated public snapshots; textual outcomes are based on the portfolio. Display order is independent of snapshot order: TESSERA, 21%, YAPLIX are featured; tinvest-devkit, ScopeAnchor and FlowParity follow.
 
 `scripts/build_website.py` creates only two HTML pages, CSS, JS, 14 SVG banners, a separate SVG favicon, one PNG social preview, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
 
