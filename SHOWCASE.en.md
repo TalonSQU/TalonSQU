@@ -42,6 +42,8 @@ Historical v0.1.0 sources:
 
 Instead of a fictional interface, the machine-readable catalog contains four independent skills with separate versions and exact refs: Microversion Release, Project Audit, Project Cleanup, and Repository Workflow.
 
+The first immutable public release v0.1.1 (December 9, 2026) contains these four skills and a downloadable catalog archive. [Release v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Release catalog at the exact commit](https://github.com/TalonSQU/TESSERA/blob/99128263d2b3d1202be6be5b4a93c49d02ea23ca/CATALOG.json). The earlier links below are historical evidence, not the current release.
+
 [Open CATALOG.json](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json) · [Documented process and limitations](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md) · [Historical v0.0.21 signing build](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593)
 
 The catalog describes contents, not verified automatic activation; a successful build of one tag does not establish a product release.

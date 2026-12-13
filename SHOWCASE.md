@@ -42,6 +42,8 @@
 
 Вместо вымышленного интерфейса — машиночитаемый каталог четырёх независимых навыков с отдельными версиями и точными refs: Microversion Release, Project Audit, Project Cleanup и Repository Workflow.
 
+Первый неизменяемый публичный релиз v0.1.1 (9 декабря 2026 года) содержит эти четыре навыка и доступный для загрузки архив каталога. [Релиз v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Каталог выпуска на точном коммите](https://github.com/TalonSQU/TESSERA/blob/99128263d2b3d1202be6be5b4a93c49d02ea23ca/CATALOG.json). Ссылки ниже — исторические доказательства, а не текущий выпуск.
+
 [Открыть CATALOG.json](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/CATALOG.json) · [Документированный процесс и ограничения](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md) · [Историческая проверка подписывающей сборки v0.0.21](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593)
 
 Каталог описывает содержимое, не подтверждает автоматическую активацию; успешная сборка конкретного тега не заменяет продуктовый релиз.
