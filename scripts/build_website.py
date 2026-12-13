@@ -398,8 +398,10 @@ def validate_page(page, lang):
                      "twitter:image:alt": SOCIAL_ALT[lang]}
     if len(parser.social_card) != len(expected_card) or dict(parser.social_card) != expected_card:
         raise ValueError("incorrect social card metadata")
-    if not parser.main_focus or parser.evidence_labels != [COPY[lang]["evidence"] + ": " + p[0]
-                                                           for p in COPY[lang]["projects"]]:
+    copy_by_project = dict(zip(projects.PROJECTS, COPY[lang]["projects"]))
+    expected_labels = [COPY[lang]["evidence"] + ": " + copy_by_project[name][0]
+                       for name in DISPLAY_ORDER]
+    if not parser.main_focus or parser.evidence_labels != expected_labels:
         raise ValueError("invalid accessible navigation")
     if parser.icons != ["favicon.svg"]:
         raise ValueError("missing or duplicate favicon")

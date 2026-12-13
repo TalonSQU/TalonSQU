@@ -231,9 +231,14 @@ class WebsiteTests(unittest.TestCase):
             page = site.render(lang, self.rows, self.activity)
             parser = site.validate_page(page, lang)
             self.assertTrue(parser.main_focus)
-            self.assertEqual(len(set(parser.evidence_labels)), 6)
+            labels = [site.COPY[lang]["evidence"] + ": " + name
+                      for name in ("TESSERA", "21%", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity")]
+            self.assertEqual(parser.evidence_labels, labels)
+            first, second = ('aria-label="' + label + '"' for label in labels[:2])
+            swapped = page.replace(first, 'aria-label="temporary"', 1).replace(second, first, 1)
+            swapped = swapped.replace('aria-label="temporary"', second, 1)
             for altered in (page.replace('tabindex="-1"', '', 1),
-                            page.replace('aria-label="' + parser.evidence_labels[0] + '"', '', 1)):
+                            page.replace(first, '', 1), swapped):
                 self.assertNotEqual(altered, page)
                 with self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
