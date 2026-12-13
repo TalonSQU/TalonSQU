@@ -11,6 +11,8 @@
 
 - Updated TESSERA's flagship description with the first immutable public release v0.1.1; preserved historical evidence and explicit verification boundaries.
 
+- Added an engineering case study on the controlled 21% v0.2.0 cloud release with exact acceptance evidence and scope limits.
+
 ## v0.1.0
 
 The first stable release of the TalonSQU personal engineering portfolio.

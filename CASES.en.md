@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering activity](ACTIVITY.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
-Four examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
+Five examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
 
 ## TESSERA — reproducible delivery of AI-agent skills
 
@@ -17,6 +17,18 @@ Four examples of engineering decisions: problem, approach, observed outcome, and
 **Limits.** An attested build of a specific tag is not a product release. Full automatic skill activation, mandatory execution across clients, and Project Cleanup have not been accepted. Stop evidence applies to gate 0.0.9; the changed gate requires targeted verification.
 
 [Trusted build architecture and report](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/TRUSTED_BUILD.md) · [Actual CI](https://github.com/TalonSQU/TESSERA/actions/runs/45348928593) · [Pilot record](https://github.com/TalonSQU/TESSERA/blob/6ca0673fe7929b58ee33fdb2b2502db8169edf66/docs/AGENT_PILOT.md)
+
+## 21% — controlled cloud release of SIGNAL ROOM and MAXIMUS
+
+**Problem.** The educational platform and Telegram bot must operate without the organizer's computer running continuously. Updating the cloud handler must not automatically change the webhook or publish unverified materials.
+
+**Approach.** SIGNAL ROOM and the Mini App are hosted on GitHub Pages; Telegram sends HTTPS updates to a Cloudflare Worker. Shared command logic uses the release registry. A SQLite Durable Object records a claim before sending a response, limiting retries without guaranteeing delivery. Webhook registration, staging, activation and independent readback are separated; release publication requires a dedicated gate on the exact commit and owner confirmation of release scope, user testing and privacy review.
+
+**Observed outcome.** Live stage, live activate and Release 0.2.0 acceptance succeeded for exact commit `f7ae11f`. The latter run independently verified webhook configuration, portal bytes and the active cloud version; it separately recorded owner attestation of /start, /help, the feed, Mini App and operation with the PC switched off. v0.2.0 was published on December 13, 2026.
+
+**Limits.** Owner attestation is not an independent client test by the author of this portfolio. Access from Russia without a VPN is unverified; live event forms, general automatic rollout and fully verified rollback after webhook registration are not claimed. Retries are bounded, but exactly-once delivery is not guaranteed. ARENA and ZION remain planned; live trading, payments and personalized investment advice are outside this release.
+
+[Architecture](https://github.com/TalonSQU/21percent/blob/f7ae11f0a916d169c7cacb85ae5fd2d8d8dcdfe7/docs/MAXIMUS_CLOUD.md) · [Acceptance procedure](https://github.com/TalonSQU/21percent/blob/f7ae11f0a916d169c7cacb85ae5fd2d8d8dcdfe7/docs/RELEASE_020_ACCEPTANCE.md) · [Live stage](https://github.com/TalonSQU/21percent/actions/runs/49076628974) · [Live activate](https://github.com/TalonSQU/21percent/actions/runs/49078588904) · [Acceptance](https://github.com/TalonSQU/21percent/actions/runs/49080462297) · [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
 ## YAPLIX — verifiable game generation and storage
 
