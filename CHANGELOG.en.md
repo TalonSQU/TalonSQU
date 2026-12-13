@@ -13,6 +13,8 @@
 
 - Added an engineering case study on the controlled 21% v0.2.0 cloud release with exact acceptance evidence and scope limits.
 
+- Added bounded read-only diagnostics for failed Pages deployments, distinguishing workflow and artifact source SHAs without changing deployment acceptance.
+
 ## v0.1.0
 
 The first stable release of the TalonSQU personal engineering portfolio.
