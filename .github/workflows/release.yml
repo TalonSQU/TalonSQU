@@ -49,8 +49,7 @@ jobs:
           test "$(git ls-remote --exit-code origin "refs/tags/$tag" | cut -f1)" = "$(git rev-parse "refs/tags/$tag")"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTANCE_RUN" | jq -e '.path == ".github/workflows/profile.yml" and .head_branch == "main" and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch" or .event == "schedule")'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTANCE_RUN/jobs?per_page=100&filter=latest" > "$RUNNER_TEMP/accepted-jobs.json"
-          jq -e '(.jobs | map(.name) | sort) == ["deploy-website","profile","refresh-statistics","verify-website","website"] and (.jobs | all(.conclusion == "success"))' "$RUNNER_TEMP/accepted-jobs.json"
-          job="$(jq -er '.jobs[] | select(.name == "verify-website") | .id' "$RUNNER_TEMP/accepted-jobs.json")"
+          job="$(python3 -B scripts/release_acceptance.py "$RUNNER_TEMP/accepted-jobs.json")"
           gh run view "$ACCEPTANCE_RUN" --repo "$GITHUB_REPOSITORY" --job "$job" --log > "$RUNNER_TEMP/accepted.log"
           grep -F "RELEASE_ACCEPTED_SOURCE=$GITHUB_SHA" "$RUNNER_TEMP/accepted.log"
           python3 -B scripts/build_website.py --source "$GITHUB_SHA" --verify-public

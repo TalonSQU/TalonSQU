@@ -4,7 +4,7 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
-## Unreleased
+## v0.1.1
 
 - Updated the 21% platform to reflect its published v0.2.0 cloud release and promoted it into the flagship group (TESSERA, 21%, YAPLIX); synchronized the bilingual profile, project grid, and website. tinvest-devkit remains in the portfolio.
 - Added a regression test for flagship order and card identity; aligned validated accessibility labels with display order and added a negative test for swapped labels.
@@ -14,6 +14,9 @@
 - Added an engineering case study on the controlled 21% v0.2.0 cloud release with exact acceptance evidence and scope limits.
 
 - Added bounded read-only diagnostics for failed Pages deployments, distinguishing workflow and artifact source SHAs without changing deployment acceptance.
+- Updated release admission: exactly five successful required jobs and one skipped failure-only diagnostic; reject extra, missing, duplicate or incomplete jobs.
+
+Historical acceptance of the preceding source: [CI run 55](https://github.com/TalonSQU/TalonSQU/actions/runs/49161754532). A separate successful CI run for the final 0.1.1 source, owner acceptance and attested release preparation remain required.
 
 ## v0.1.0
 
