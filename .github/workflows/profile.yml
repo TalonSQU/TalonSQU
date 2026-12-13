@@ -199,6 +199,26 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
+  diagnose-pages:
+    needs: [refresh-statistics, deploy-website]
+    if: always() && needs.refresh-statistics.result == 'success' && needs.deploy-website.result == 'failure' && github.repository == 'TalonSQU/TalonSQU' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Checkout exact artifact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh-statistics.outputs.source_sha }}
+          persist-credentials: false
+      - name: Observe Pages status and public manifest
+        env:
+          PAGES_READ_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ needs.refresh-statistics.outputs.source_sha }}
+        run: python3 -B scripts/diagnose_pages.py --deployment-sha "$GITHUB_SHA" --source "$SOURCE_SHA"
+
   verify-website:
     needs: [refresh-statistics, deploy-website]
     permissions:

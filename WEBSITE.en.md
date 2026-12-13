@@ -32,6 +32,10 @@ CI builds the site from verified sources in PR and main. The snapshot refresh jo
 
 Enablement: Settings → Pages → Build and deployment → Source → GitHub Actions. Then Actions → Profile checks → Run workflow → main. [Official instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Public address: [developer website](https://talonsqu.github.io/TalonSQU/). First deployment verified by [CI 48175870949](https://github.com/TalonSQU/TalonSQU/actions/runs/48175870949): all 19 files matched the exact source build.
 
+## Deployment diagnostics
+
+After a failed deployment, the separate read-only diagnose-pages job queries the Pages deployment status by workflow GITHUB_SHA (the pinned deploy-pages action uses it as the build version) and compares the public build.json advertised source with the exact artifact source SHA. These SHAs can differ after snapshot refresh. The diagnostic uses only GET, fixed destinations, no redirects and bounded responses; the API token is never sent to Pages. A matching manifest does not prove published bytes or acceptance. The original deployment failure remains blocking; no automatic retry, mutation or success override is introduced. CI 49159451966 failed twice at deployment status despite successful builds; the root cause is unconfirmed. See [issue #36](https://github.com/TalonSQU/TalonSQU/issues/36) and [Pages API](https://docs.github.com/en/rest/pages/pages).
+
 ## Acceptance
 
 Verify actual deployment and exact bytes, then both themes, language switch, navigation and narrow-screen layout. Structural and byte checks do not replace browser acceptance. Do not change settings in other repositories or add personal information without separate agreement.
