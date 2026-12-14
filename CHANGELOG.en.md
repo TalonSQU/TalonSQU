@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.17
+
+- Added the owner-supplied Google Search Console verification meta tag to both language pages, with strict value, count and placement checks. Ownership verification and indexing require separate confirmation.
+
 ## v0.1.16
 
 - Added bounded request-path context for aborted loopback response writes while preserving the original exception and checks. Corrected the SVG count in the Russian journey documentation.
