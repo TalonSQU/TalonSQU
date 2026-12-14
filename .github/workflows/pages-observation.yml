@@ -1,0 +1,41 @@
+name: Observe Pages deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_sha:
+        description: Workflow event SHA used to create the Pages deployment
+        required: true
+        type: string
+      source_sha:
+        description: Exact artifact source SHA to compare with the current public manifest
+        required: true
+        type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages-observation.yml'
+      - 'scripts/diagnose_pages.py'
+      - 'scripts/test_diagnose_pages.py'
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  observe:
+    if: github.repository == 'TalonSQU/TalonSQU' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test diagnostic helpers
+        run: python3 -B -m unittest discover -s scripts -p 'test_diagnose_pages.py' -v
+      - name: Observe existing deployment and current public manifest
+        env:
+          PAGES_READ_TOKEN: ${{ github.token }}
+          DEPLOYMENT_SHA: ${{ inputs.deployment_sha || github.event.pull_request.base.sha }}
+          SOURCE_SHA: ${{ inputs.source_sha || github.event.pull_request.base.sha }}
+        run: python3 -B scripts/diagnose_pages.py --deployment-sha "$DEPLOYMENT_SHA" --source "$SOURCE_SHA"
