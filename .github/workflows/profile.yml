@@ -95,6 +95,8 @@ jobs:
           python3 -B scripts/refresh_public.py --apply
           python3 -B scripts/check_profile.py
           git diff --check
+      - name: Verify refreshed website before publishing snapshots
+        run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-refresh-preview"
       - name: Publish only changed statistics
         run: |
           set -euo pipefail

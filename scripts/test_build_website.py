@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -198,6 +199,42 @@ class WebsiteTests(unittest.TestCase):
             self.assertNotIn(">", encoded)
             self.assertNotIn("&", encoded)
             self.assertEqual(json.loads(encoded)["description"], payload)
+
+    def test_schema_utf8_size_and_roundtrip(self):
+        for lang in ("ru", "en"):
+            encoded = site.schema_json(lang)
+            ascii_encoded = (json.dumps(site.profile_schema(lang), ensure_ascii=True,
+                                        separators=(",", ":"), allow_nan=False)
+                             .replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026"))
+            self.assertEqual(json.loads(encoded), json.loads(ascii_encoded))
+            self.assertLess(len(encoded.encode("utf-8")), len(ascii_encoded.encode("utf-8")))
+            self.assertIn(site.COPY[lang]["title"].replace("&", r"\u0026"), encoded)
+            self.assertFalse(any(c in encoded for c in "<>&"))
+
+    def test_refreshed_snapshot_website_budget(self):
+        # Exercise the same assembler used before the automatic snapshot commit.
+        # All mutations are confined to a disposable candidate directory.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ("data", "site", "assets"):
+                shutil.copytree(site.ROOT / name, root / name)
+            for name in ("PORTFOLIO.md", "PORTFOLIO.en.md", "ACTIVITY.md", "ACTIVITY.en.md"):
+                shutil.copyfile(site.ROOT / name, root / name)
+
+            def candidate(tags):
+                rows = releases.order([
+                    {"project": "tinvest-devkit", "tag": tag,
+                     "published_at": "2026-01-01T00:00:00Z", "prerelease": False}
+                    for tag in tags])
+                for name, value in releases.prepare(root, rows).items():
+                    (root / name).write_text(value, encoding="utf-8")
+                return site.assemble(root, SHA)
+
+            self.assertEqual(len(candidate([f"v0.1.{i}" for i in range(releases.LIMIT)])), len(site.OUTPUTS))
+            long_tags = [f"v{i}" + "a" * 78 + "/" + "b" * 80 + "/" + "c" * 80
+                         for i in range(releases.LIMIT)]
+            with self.assertRaisesRegex(ValueError, "page payload budget exceeded"):
+                candidate(long_tags)
 
     def test_page_payload_budget_and_image_loading(self):
         artifact = site.assemble(site.ROOT, SHA)

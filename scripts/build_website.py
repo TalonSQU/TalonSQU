@@ -179,8 +179,8 @@ def profile_schema(lang):
 
 
 def schema_json(lang):
-    # JSON-LD is inert data, but HTML script closing sequences must never be embedded.
-    return (json.dumps(profile_schema(lang), ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+    # HTML is UTF-8. Preserve Unicode while escaping HTML script delimiters.
+    return (json.dumps(profile_schema(lang), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
