@@ -7,7 +7,7 @@ from urllib.request import Request
 from urllib.error import URLError
 from check_profile import (validate, safe_external, internal, graph, svg_check,
                            heading_slug, validate_navigation, validate_case_navigation, SHOWCASE_IMAGES,
-                           SHOWCASE_SOURCES, PORTAL_URL, WEBSITE_URL, verify_showcase_image,
+                           SHOWCASE_SOURCES, PORTAL_URL, WEBSITE_URL, CONTACT_URL, CONTACT_LABELS, verify_showcase_image,
                            SafeRedirect, main)
 
 
@@ -43,6 +43,10 @@ class ProfileTests(unittest.TestCase):
                 f.write(f"\n[Top](#{top.lower()})\n")
 
         for suffix in (".md", ".en.md"):
+            for name in ("README", "PORTFOLIO", "CASES"):
+                label = CONTACT_LABELS["en" if suffix == ".en.md" else "ru"]
+                with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
+                    f.write(f"\n[{label}]({CONTACT_URL})\n")
             for name in ("README", "WEBSITE"):
                 with (self.root / (name + suffix)).open("a", encoding="utf-8") as f:
                     f.write(f"\n[Website]({WEBSITE_URL})\n")
@@ -399,6 +403,42 @@ class ProfileTests(unittest.TestCase):
         p.write_text(p.read_text(encoding="utf-8").replace("[Cases](CASES.en.md)", ""),
                      encoding="utf-8")
         self.assertTrue(any("missing research return navigation" in e for e in self.errors()))
+
+    def test_business_contact_exact_url_and_scope(self):
+        self.assertTrue(safe_external(CONTACT_URL))
+        for bad in (CONTACT_URL + "/", CONTACT_URL + "?x=1", CONTACT_URL + "#x",
+                    "https://vk.ru/talonsqu", "https://vk.com/talonsqu_dev",
+                    "https://vk.ru.evil.example/talonsqu_dev"):
+            self.assertFalse(safe_external(bad))
+        for source, target in ((CONTACT_URL, "https://github.com/TalonSQU"),
+                               ("https://github.com/TalonSQU", CONTACT_URL)):
+            with self.assertRaises(URLError):
+                SafeRedirect().redirect_request(Request(source), None, 302, "", {}, target)
+        p = self.root / "CASES.md"
+        original = p.read_text(encoding="utf-8")
+        for changed in (original.replace(CONTACT_URL, "https://vk.ru/talonsqu"),
+                        original + f"\n[Duplicate]({CONTACT_URL})\n",
+                        original.replace(CONTACT_LABELS["ru"], "Other")):
+            p.write_text(changed, encoding="utf-8")
+            self.assertTrue(any("CASES.md" in error for error in self.errors()))
+        p.write_text(original, encoding="utf-8")
+        with (self.root / "RESEARCH.md").open("a", encoding="utf-8") as f:
+            f.write(f"\n[Contact]({CONTACT_URL})\n")
+        self.assertTrue(any("business contact outside allowed pages" in error for error in self.errors()))
+
+    def test_business_contact_observation_preserves_existing_gate(self):
+        urls = {WEBSITE_URL, CONTACT_URL, PORTAL_URL}
+        with (patch("sys.argv", ["check_profile.py", "--external-before-deploy"]),
+              patch("check_profile.validate", return_value=([], urls, 0, 0)),
+              patch("check_profile.check_external", side_effect=[["UNVERIFIED contact"], ["BROKEN old link"]]) as check):
+            self.assertEqual(main(), 1)
+            self.assertEqual([call.args[0] for call in check.call_args_list],
+                             [{CONTACT_URL}, {PORTAL_URL}])
+        with (patch("sys.argv", ["check_profile.py", "--external"]),
+              patch("check_profile.validate", return_value=([], urls, 0, 0)),
+              patch("check_profile.check_external", return_value=["UNVERIFIED contact"]) as check):
+            self.assertEqual(main(), 1)
+            check.assert_called_once_with(urls)
 
     def test_public_website_exact_url(self):
         self.assertTrue(safe_external(WEBSITE_URL))

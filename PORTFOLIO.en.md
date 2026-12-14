@@ -14,6 +14,8 @@
 
 I build AI tools, backend applications, and API integrations: automating repeatable processes, connecting services, and delivering verifiable changes. My case studies show the solutions, tests, and verification limits.
 
+**[Discuss a project on VK](https://vk.ru/talonsqu_dev)**
+
 **Algorithm First:** deterministic procedures for repeatable operations, AI for research and complex tasks. Acceptance relies on specific evidence and explicitly stated limitations.
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)

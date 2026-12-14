@@ -87,4 +87,4 @@
 
 [Архитектура и ограничения (RU)](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.md) · [EN](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.en.md) · [CI №42](https://github.com/TalonSQU/TalonSQU/actions/runs/48340388580) · [Отказ №38](https://github.com/TalonSQU/TalonSQU/actions/runs/48309347040) · [Исправление №39](https://github.com/TalonSQU/TalonSQU/actions/runs/48315057080) · [Отказ №40](https://github.com/TalonSQU/TalonSQU/actions/runs/48317589751) · [Исправление №41](https://github.com/TalonSQU/TalonSQU/actions/runs/48338970046)
 
-[К началу кейсов](#инженерные-кейсы) · [Краткое портфолио](README.md)
+[Обсудить проект в ВК](https://vk.ru/talonsqu_dev) · [К началу кейсов](#инженерные-кейсы) · [Краткое портфолио](README.md)

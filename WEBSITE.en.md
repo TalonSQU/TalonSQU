@@ -10,7 +10,7 @@ Static bilingual showcase without an application server, external fonts, analyti
 
 `scripts/build_website.py` creates only two HTML pages, CSS, JS, 14 SVG banners, a separate SVG favicon, one PNG social preview, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
 
-The first screen retains links to projects and the GitHub profile and adds a direct “Solutions and results” link to the matching language version of CASES. The site introduction and both portfolio introductions describe documented work: automation, integrations and verifiable changes. This is a path to evidence, not a contact channel; conversion improvement has not been measured.
+Made “Discuss a project on VK” the primary action, linking to the owner-confirmed talonsqu_dev community. Kept projects and case studies beside it and moved the GitHub profile link to the footer. Retained three buttons, palette and CSS. The exact address is allowed only as a link, without a Referer from the site, external resources, forms or analytics; the browser checks keyboard focus without activation. HTTP observation does not establish messaging availability, which remains an owner check. Conversion improvement has not been measured.
 
 ## Search discoverability
 
