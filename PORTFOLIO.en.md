@@ -1,6 +1,6 @@
 [Русский](PORTFOLIO.md) · **English**
 
-[Portfolio overview](README.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md) · [Project standard](IDENTITY.en.md) · [Research](RESEARCH.en.md)
+[Portfolio overview](README.en.md) · [Activity](ACTIVITY.en.md) · [Solutions and results](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md) · [Project standard](IDENTITY.en.md) · [Research](RESEARCH.en.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/talonsqu-dark.svg">
@@ -12,7 +12,7 @@
 
 **Software Developer · AI Engineering · Backend · Automation**
 
-I build tools for controlled AI-agent workflows, backend applications, and API integrations. My focus is automation with explicit acceptance criteria, tests, and reproducible delivery.
+I build AI tools, backend applications, and API integrations: automating repeatable processes, connecting services, and delivering verifiable changes. My case studies show the solutions, tests, and verification limits.
 
 **Algorithm First:** deterministic procedures for repeatable operations, AI for research and complex tasks. Acceptance relies on specific evidence and explicitly stated limitations.
 
