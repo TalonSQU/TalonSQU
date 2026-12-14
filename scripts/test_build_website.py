@@ -164,6 +164,24 @@ class WebsiteTests(unittest.TestCase):
                 positions = [other.index(f"https://github.com/TalonSQU/{name}") for name in expected[3:]]
                 self.assertEqual(positions, sorted(positions))
 
+    def test_google_site_verification_metadata(self):
+        token = "3eRPXeufcc6al1MWBxl_pG3CPIm3uVNJnSIGvFX6GaE"
+        tag = f'<meta name="google-site-verification" content="{token}" />'
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            self.assertEqual(page.count(tag), 1)
+            self.assertEqual(site.validate_page(page, lang).google_verifications, [token])
+            for altered in (
+                page.replace(tag, "", 1),
+                page.replace(tag, tag + tag, 1),
+                page.replace(tag, tag.replace(token, "wrong-value"), 1),
+                page.replace(tag, "").replace("</body>", tag + "</body>", 1),
+                page.replace(tag, tag.replace(" />", ' id="unexpected" />'), 1),
+                page.replace(tag, tag.replace("google-site-verification", "GOOGLE-SITE-VERIFICATION"), 1),
+            ):
+                with self.subTest(lang=lang), self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_seo_metadata_and_sitemap(self):
         artifact = site.assemble(site.ROOT, SHA)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
