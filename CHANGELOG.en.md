@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.18
+
+- Added an observation of published sitemap.xml MIME type after verifying HTTP 200 and exact bytes. Sitemap contents and acceptance conditions are unchanged; Googlebot access is verified separately.
+
 ## v0.1.17
 
 - Added the owner-supplied Google Search Console verification meta tag to both language pages, with strict value, count and placement checks. Ownership verification and indexing require separate confirmation.
