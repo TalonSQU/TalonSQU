@@ -1,7 +1,9 @@
 import json
 import unittest
 
-from measure_website import paint_coverage, rule_observed, summarize_lab, validate_theme_journey
+from measure_website import (paint_coverage, rule_observed, summarize_lab,
+                             validate_theme_journey, validate_csp_probe, check_csp)
+from unittest.mock import Mock
 
 
 class PaintCoverageTests(unittest.TestCase):
@@ -104,6 +106,44 @@ class ThemeJourneyTests(unittest.TestCase):
                        {"scroll": 392}, {"display": "none"}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_theme_journey(dict(state, **change), state["url"], "en", "light", True)
+
+class CSPProbeTests(unittest.TestCase):
+    target = "http://127.0.0.1:1234/theme.js?csp_probe=1"
+
+    def result(self):
+        return {"script_executed": False, "style_applied": False,
+                "image_loaded": False, "fetch_resolved": False,
+                "events": [{"directive": directive, "blocked": blocked,
+                            "disposition": "enforce", "trusted": True}
+                           for directive, blocked in (
+                               ("script-src-elem", "inline"), ("style-src-elem", "inline"),
+                               ("img-src", "data"), ("connect-src", self.target))]}
+
+    def test_requires_effects_and_trusted_enforcement(self):
+        validate_csp_probe(self.result(), self.target)
+        for key in ("script_executed", "style_applied", "image_loaded", "fetch_resolved"):
+            for value in (True, None, 0):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    validate_csp_probe(dict(self.result(), **{key: value}), self.target)
+
+    def test_rejects_missing_or_wrong_violation_evidence(self):
+        for index in range(4):
+            result = self.result()
+            result["events"].pop(index)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                validate_csp_probe(result, self.target)
+        for change in ({"trusted": False}, {"disposition": "report"},
+                       {"blocked": "other"}, {"directive": "other"}):
+            result = self.result()
+            result["events"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_csp_probe(result, self.target)
+
+    def test_probes_are_loopback_only(self):
+        call = Mock()
+        with self.assertRaises(ValueError):
+            check_csp(call, "https://example.test/", "index.html")
+        call.assert_not_called()
 
 
 if __name__ == "__main__":
