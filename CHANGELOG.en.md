@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.15
+
+- Added public absence checks for the two retired FlowParity SVGs: HTTP 404/410 only, no redirects, existing bounded retries and negative tests.
+
 ## v0.1.14
 
 - Moved FlowParity into the TESSERA presentation, reduced the showcase to five standalone projects, updated bilingual documentation, snapshots, builder and checks, and removed two obsolete SVG cards. Preserved historical release evidence.
