@@ -30,6 +30,10 @@ The P03 baseline build (CI 48302094142) contained 21 files totaling 69,386 bytes
 
 For the URL-prefix property `https://talonsqu.github.io/TalonSQU/`, the builder includes the owner-supplied public google-site-verification meta tag in the head of both language pages. The validator requires the exact value and exactly one tag in the head; public byte verification remains in place. Retain the tag in subsequent builds. It loads no scripts, adds no analytics and does not establish ownership verification or indexing. The owner completes verification in Search Console, then submits sitemap.xml and inspects both pages. Do not publish credentials or API tokens.
 
+## Bing Webmaster Tools ownership verification
+
+For the same site, the builder includes the owner-supplied public msvalidate.01 meta tag in the head of both language pages. The validator requires the exact value and exactly one tag in the head while retaining Google verification checks. After publication, the owner verifies the property in Bing Webmaster Tools and submits the existing sitemap.xml if not already added. The meta tag does not establish successful authorization, indexing or API access and adds no scripts or analytics. Do not change the shared host DNS.
+
 ## Accessibility
 
 Targeted WCAG 2.2 checks: normal text contrast of at least 4.5:1, control borders and focus indicator contrast of at least 3:1, sequential keyboard navigation, skip-to-main, descriptive evidence link names, keyboard theme switching, reduced motion and no horizontal overflow at 320 CSS pixels. Primary controls have a minimum height of 44 px. CI checks the computed palettes of both themes, native WebDriver keyboard actions (Tab, Enter, Space), including a trusted click event check when toggling the theme, 320 px reflow, root font enlargement to 200% and text-spacing overrides. These are limited automated checks, not WCAG AA certification: manual screen-reader testing, actual browser zoom and the complete set of criteria remain separate tasks.

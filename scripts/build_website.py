@@ -22,6 +22,7 @@ PUBLIC = "https://talonsqu.github.io/TalonSQU/"
 PAGE_URLS = {"ru": PUBLIC, "en": PUBLIC + "en.html"}
 # Owner-provided public HTML verification value for this URL-prefix property.
 GOOGLE_SITE_VERIFICATION = "3eRPXeufcc6al1MWBxl_pG3CPIm3uVNJnSIGvFX6GaE"
+BING_SITE_VERIFICATION = "0413B7846DF9ED68F3E698463CB5F017"
 LANGUAGE_URLS = {**PAGE_URLS, "x-default": PUBLIC}
 SOCIAL_PATH = "assets/social.png"
 SOCIAL_URL = PUBLIC + SOCIAL_PATH
@@ -230,6 +231,7 @@ def render(lang, rows, activity):
 <meta name="description" content="{e(c["lead"])}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}" />
+<meta name="msvalidate.01" content="{e(BING_SITE_VERIFICATION)}" />
 <title>TalonSQU — {e(c["title"])}</title>
 <link rel="canonical" href="{PAGE_URLS[lang]}">
 {alternates}
@@ -293,6 +295,7 @@ class SiteParser(HTMLParser):
         self.csp = []
         self.resource_seen = False
         self.google_verifications = []
+        self.bing_verifications = []
         self.canonicals = []
         self.alternates = []
         self.open_graph = []
@@ -345,6 +348,11 @@ class SiteParser(HTMLParser):
                                              "content": GOOGLE_SITE_VERIFICATION}:
                 raise ValueError("unexpected Google site verification metadata")
             self.google_verifications.append(attrs["content"])
+        if tag == "meta" and (attrs.get("name") or "").lower() == "msvalidate.01":
+            if not self.in_head or attrs != {"name": "msvalidate.01",
+                                             "content": BING_SITE_VERIFICATION}:
+                raise ValueError("unexpected Bing site verification metadata")
+            self.bing_verifications.append(attrs["content"])
         if tag == "meta" and attrs.get("property", "").startswith("og:"):
             if not self.in_head:
                 raise ValueError("Open Graph metadata outside head")
@@ -409,6 +417,8 @@ def validate_page(page, lang):
     parser.close()
     if parser.google_verifications != [GOOGLE_SITE_VERIFICATION]:
         raise ValueError("missing or duplicate Google site verification metadata")
+    if parser.bing_verifications != [BING_SITE_VERIFICATION]:
+        raise ValueError("missing or duplicate Bing site verification metadata")
     if len(parser.csp) != 1:
         raise ValueError("missing or duplicate content security policy")
     if parser.schema_parts is not None or parser.schema_blocks != [schema_json(lang)]:

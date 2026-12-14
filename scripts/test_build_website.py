@@ -195,6 +195,26 @@ class WebsiteTests(unittest.TestCase):
                 with self.subTest(lang=lang), self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 
+    def test_bing_site_verification_metadata(self):
+        token = "0413B7846DF9ED68F3E698463CB5F017"
+        tag = f'<meta name="msvalidate.01" content="{token}" />'
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            self.assertEqual(page.count(tag), 1)
+            parser = site.validate_page(page, lang)
+            self.assertEqual(parser.bing_verifications, [token])
+            self.assertEqual(parser.google_verifications, [site.GOOGLE_SITE_VERIFICATION])
+            for altered in (
+                page.replace(tag, "", 1),
+                page.replace(tag, tag + tag, 1),
+                page.replace(tag, tag.replace(token, "wrong-value"), 1),
+                page.replace(tag, "").replace("</body>", tag + "</body>", 1),
+                page.replace(tag, tag.replace(" />", ' id="unexpected" />'), 1),
+                page.replace(tag, tag.replace("msvalidate.01", "MSVALIDATE.01"), 1),
+            ):
+                with self.subTest(lang=lang), self.assertRaises(ValueError):
+                    site.validate_page(altered, lang)
+
     def test_seo_metadata_and_sitemap(self):
         artifact = site.assemble(site.ROOT, SHA)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
