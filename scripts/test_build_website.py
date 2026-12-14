@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from xml.etree import ElementTree as ET
 
 import build_website as site
@@ -24,6 +25,7 @@ class WebsiteTests(unittest.TestCase):
         outputs = site.assemble(site.ROOT, SHA)
         expected = {site.PUBLIC + name: data for name, data in outputs.items()}
         expected[site.PUBLIC] = outputs["index.html"]
+        retired = {site.PUBLIC + path for path in site.RETIRED_PATHS}
 
         class Response(io.BytesIO):
             def __init__(self, data, mime, status=200):
@@ -35,6 +37,8 @@ class WebsiteTests(unittest.TestCase):
         def response(req, timeout):
             url = req.full_url
             self.assertEqual(timeout, 10)
+            if url in retired:
+                raise HTTPError(url, 404, "Not Found", Message(), io.BytesIO())
             mime = ("text/html; charset=utf-8" if url == site.PUBLIC or url.endswith(".html")
                     else "image/svg+xml" if url.endswith(".svg")
                     else "image/png" if url.endswith(".png") else "application/octet-stream")
@@ -44,8 +48,8 @@ class WebsiteTests(unittest.TestCase):
             opener.return_value.open.side_effect = response
             site.verify_public(site.ROOT, SHA)
             urls = [c.args[0].full_url for c in opener.return_value.open.call_args_list]
-            self.assertEqual(len(urls), 21)
-            self.assertEqual(set(urls), set(expected))
+            self.assertEqual(len(urls), 23)
+            self.assertEqual(set(urls), set(expected) | retired)
 
         for fault in ("bytes", "extra", "mime", "status", "unavailable"):
             def faulty(req, timeout):
@@ -66,6 +70,30 @@ class WebsiteTests(unittest.TestCase):
                 self.assertEqual(sum(c.args[0].full_url == site.PUBLIC
                                      for c in opener.return_value.open.call_args_list), 6)
                 self.assertEqual(sleep.call_count, 5)
+
+    def test_retired_assets_require_explicit_absence(self):
+        for status in (404, 410, 200, 302, 403, 429, 500, None):
+            with self.subTest(status=status), patch.object(site, "build_opener") as factory:
+                opener = factory.return_value
+                def response(req, timeout):
+                    self.assertEqual(timeout, 10)
+                    self.assertEqual(req.get_header("Cache-control"), "no-cache")
+                    if status is None:
+                        raise URLError("unavailable")
+                    if status == 200:
+                        result = io.BytesIO(b"stale")
+                        result.status = 200
+                        return result
+                    raise HTTPError(req.full_url, status, "test", Message(), io.BytesIO())
+                opener.open.side_effect = response
+                if status in (404, 410):
+                    site.verify_retired(opener)
+                    self.assertEqual([call.args[0].full_url for call in opener.open.call_args_list],
+                                     [site.PUBLIC + path for path in site.RETIRED_PATHS])
+                else:
+                    with self.assertRaises((ValueError, OSError)):
+                        site.verify_retired(opener)
+                    self.assertEqual(opener.open.call_count, 1)
 
     def test_exact_deterministic_artifact(self):
         a = site.assemble(site.ROOT, SHA)

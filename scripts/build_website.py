@@ -8,6 +8,7 @@ import time
 from xml.etree import ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 import check_profile
@@ -33,6 +34,8 @@ ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
 OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH} | {
     "assets/" + name for name in ASSETS}
+# Former standalone FlowParity cards must not remain publicly served.
+RETIRED_PATHS = ("assets/projects/flowparity-dark.svg", "assets/projects/flowparity-light.svg")
 MAX_BYTES = 160_000
 MAX_PAGE_BYTES = 45_000
 MAX_CRITICAL_BYTES = 32_000
@@ -533,8 +536,26 @@ def build(root, output, source):
     return outputs
 
 
+def verify_retired(opener):
+    for path in RETIRED_PATHS:
+        url = PUBLIC + path
+        req = Request(url, headers={"User-Agent": "TalonSQU-portfolio-verifier",
+                                    "Cache-Control": "no-cache"})
+        try:
+            with opener.open(req, timeout=10) as response:
+                status = response.status
+        except HTTPError as exc:
+            with exc:
+                status = exc.code
+        if status not in (404, 410):
+            raise ValueError(f"{url}: expected retired HTTP 404/410, got {status}")
+        print(f"Retired asset: {path} HTTP {status}; PASS")
+
+
 def verify_public(root, source):
     outputs = assemble(root, source)
+    if set(RETIRED_PATHS) & outputs.keys():
+        raise ValueError("retired asset present in current build")
     opener = build_opener(ProxyHandler({}), projects.NoRedirect())
     targets = [(PUBLIC + name, name, data) for name, data in sorted(outputs.items())]
     # The canonical landing URL is not the literal index.html artifact URL.
@@ -554,6 +575,7 @@ def verify_public(root, source):
                         raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:
                         raise ValueError(f"{url}: published bytes differ")
+            verify_retired(opener)
             print(f"Public website: {len(outputs)} exact files; PASS")
             print("Canonical homepage: exact HTML bytes and MIME; PASS")
             return
