@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.12
+
+- Extended TESSERA and TalonSQU case studies with dated evidence of tool execution, budget optimization and Pages diagnostics. Preserved historical results and bilingual parity.
+
 ## v0.1.11
 
 - Reduced raw JSON-LD size with UTF-8 while retaining data and HTML escaping. Added a precommit build gate for automatic snapshots and regression tests for normal and over-budget release feeds. Preserved visuals, CSP and dependencies.
