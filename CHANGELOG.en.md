@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.3
+
+- Added a separate mobile network lab: 12 repeated cold-cache navigations comparing two conditions, verifying the CDP network rule and reporting observation coverage, min, median and max. Preserved normal CI and the dependency-free stack.
+
 ## v0.1.2
 
 - Fixed lab FCP/LCP/CLS coverage: unavailable CLS observations are no longer substituted with zero; reports distinguish measured and missing values, show coverage across four scenarios and identify cache/network conditions. Added regression checks without speed thresholds or new dependencies.
