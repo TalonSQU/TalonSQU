@@ -41,12 +41,14 @@ class WebsiteTests(unittest.TestCase):
                 raise HTTPError(url, 404, "Not Found", Message(), io.BytesIO())
             mime = ("text/html; charset=utf-8" if url == site.PUBLIC or url.endswith(".html")
                     else "image/svg+xml" if url.endswith(".svg")
-                    else "image/png" if url.endswith(".png") else "application/octet-stream")
+                    else "image/png" if url.endswith(".png")
+                    else "application/xml" if url.endswith(".xml") else "application/octet-stream")
             return Response(expected[url], mime)
 
-        with patch.object(site, "build_opener") as opener:
+        with patch.object(site, "build_opener") as opener, patch("builtins.print") as printed:
             opener.return_value.open.side_effect = response
             site.verify_public(site.ROOT, SHA)
+            printed.assert_any_call("Public sitemap: HTTP 200; exact bytes; MIME=application/xml; observation only")
             urls = [c.args[0].full_url for c in opener.return_value.open.call_args_list]
             self.assertEqual(len(urls), 23)
             self.assertEqual(set(urls), set(expected) | retired)
@@ -70,6 +72,17 @@ class WebsiteTests(unittest.TestCase):
                 self.assertEqual(sum(c.args[0].full_url == site.PUBLIC
                                      for c in opener.return_value.open.call_args_list), 6)
                 self.assertEqual(sleep.call_count, 5)
+
+    def test_sitemap_mime_category(self):
+        for header, expected in ((None, "MISSING"), ("application/xml; charset=utf-8", "application/xml"),
+                                 ("text/xml", "text/xml"), ("text/plain", "text/plain"),
+                                 ("application/octet-stream", "application/octet-stream"),
+                                 ("text/html", "text/html"), ("application/x-unexpected", "OTHER")):
+            with self.subTest(header=header):
+                headers = Message()
+                if header is not None:
+                    headers["Content-Type"] = header
+                self.assertEqual(site.sitemap_mime_category(headers), expected)
 
     def test_retired_assets_require_explicit_absence(self):
         for status in (404, 410, 200, 302, 403, 429, 500, None):

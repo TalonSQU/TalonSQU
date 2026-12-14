@@ -563,6 +563,14 @@ def verify_retired(opener):
         print(f"Retired asset: {path} HTTP {status}; PASS")
 
 
+def sitemap_mime_category(headers):
+    if headers.get("Content-Type") is None:
+        return "MISSING"
+    mime = headers.get_content_type()
+    return mime if mime in ("application/xml", "text/xml", "text/plain",
+                            "application/octet-stream", "text/html") else "OTHER"
+
+
 def verify_public(root, source):
     outputs = assemble(root, source)
     if set(RETIRED_PATHS) & outputs.keys():
@@ -574,6 +582,7 @@ def verify_public(root, source):
     # Pages propagation may lag the deployment job; bounded retries, no token or redirects.
     for attempt in range(6):
         try:
+            sitemap_mime = None
             for url, name, data in targets:
                 req = Request(url, headers={"User-Agent": "TalonSQU-portfolio-verifier",
                                                        "Cache-Control": "no-cache"})
@@ -586,7 +595,10 @@ def verify_public(root, source):
                         raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:
                         raise ValueError(f"{url}: published bytes differ")
+                    if name == "sitemap.xml":
+                        sitemap_mime = sitemap_mime_category(response.headers)
             verify_retired(opener)
+            print(f"Public sitemap: HTTP 200; exact bytes; MIME={sitemap_mime}; observation only")
             print(f"Public website: {len(outputs)} exact files; PASS")
             print("Canonical homepage: exact HTML bytes and MIME; PASS")
             return
