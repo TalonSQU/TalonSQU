@@ -152,12 +152,12 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 
 | Project | Primary language | Last push (UTC) |
 | --- | --- | --- |
-| [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-13 |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-14 |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-11 |
-| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-11-30 |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-14 |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
 | [FlowParity](https://github.com/TalonSQU/FlowParity) | Python | 2026-11-02 |
-| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-13 |
+| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-14 |
 
 Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
 <!-- public-stats:end -->
