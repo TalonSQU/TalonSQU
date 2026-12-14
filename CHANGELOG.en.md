@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.9
+
+- Added task-oriented navigation to five engineering cases and a return-to-top link in both languages. Added checks against existing headings without changing evidence, external URLs or site structure.
+
 ## v0.1.8
 
 - Made the portfolio introduction more concrete and added a direct path to solutions and results from the first screen while retaining project and GitHub links. Synchronized both languages and added route checks; no unconfirmed contact was published.

@@ -6,7 +6,7 @@ from unittest.mock import patch
 from urllib.request import Request
 from urllib.error import URLError
 from check_profile import (validate, safe_external, internal, graph, svg_check,
-                           heading_slug, validate_navigation, SHOWCASE_IMAGES,
+                           heading_slug, validate_navigation, validate_case_navigation, SHOWCASE_IMAGES,
                            SHOWCASE_SOURCES, PORTAL_URL, WEBSITE_URL, verify_showcase_image,
                            SafeRedirect, main)
 
@@ -62,6 +62,14 @@ class ProfileTests(unittest.TestCase):
                     f.write(f"\n[Ecosystem](ECOSYSTEM{suffix})\n")
                     if name == "CASES":
                         f.write(f"[Demos](SHOWCASE{suffix})\n")
+                        cases = ("TESSERA", "21%", "YAPLIX", "tinvest-devkit", "TalonSQU")
+                        for case in cases:
+                            slug = case.lower().replace("%", "") + "--example"
+                            f.write(f"[Case {case}](#{slug})\n")
+                        for case in cases:
+                            f.write(f"\n## {case} — Example\n")
+                        top = "english" if suffix == ".en.md" else "русский"
+                        f.write(f"\n[Top](#{top})\n")
             en = suffix == ".en.md"
             with (self.root / ("ECOSYSTEM" + suffix)).open("a", encoding="utf-8") as f:
                 labels = ("TalonSQU", "Engineering tools" if en else "Инструменты разработки",
@@ -114,6 +122,21 @@ class ProfileTests(unittest.TestCase):
                 text.replace(urls[0], urls[1])):
             p.write_text(changed, encoding="utf-8")
             self.assertTrue(any("link targets differ" in e for e in self.errors()))
+
+    def test_case_index_navigation(self):
+        path = self.root / "CASES.md"
+        original = path.read_text(encoding="utf-8")
+        self.assertEqual(len(validate_case_navigation(original)), 6)
+        for changed in (
+                original.replace("#21--example", "#21%--example", 1),
+                original.replace("[Case YAPLIX](#yaplix--example)\n", "", 1),
+                original.replace("#tessera--example", "#yaplix--example", 1),
+                original.replace("## 21% — Example", "## YAPLIX — Example", 1),
+                original.replace("[Top](#русский)", "[Top](#missing)", 1)):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                validate_case_navigation(changed)
+        path.write_text(original.replace("#21--example", "#missing", 1), encoding="utf-8")
+        self.assertTrue(any("CASES.md" in error for error in self.errors()))
 
     def test_checked_in_profile(self):
         # Validate real documents in addition to the synthetic negative fixtures.

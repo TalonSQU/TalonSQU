@@ -6,6 +6,14 @@
 
 Five examples of engineering decisions: problem, approach, observed outcome, and evidence boundaries. Documentation links are pinned to specific commits; results apply to the stated checks, not automatically to current versions.
 
+**Find a case relevant to your task:**
+
+- [Controlled AI agents and skill delivery](#tessera--reproducible-delivery-of-ai-agent-skills)
+- [Cloud portal and Telegram bot](#21--controlled-cloud-release-of-signal-room-and-maximus)
+- [Game generation, storage and export](#yaplix--verifiable-game-generation-and-storage)
+- [Safe financial API integration](#tinvest-devkit--safe-financial-api-client)
+- [Fast static site and verifiable publication](#talonsqu--reproducible-engineering-portfolio-publication)
+
 ## TESSERA — reproducible delivery of AI-agent skills
 
 **Problem.** Automated agents need controlled task scope; installing a skill does not demonstrate its actual use. The delivered catalog must be independently verifiable outside the agent environment.
@@ -79,4 +87,4 @@ Five examples of engineering decisions: problem, approach, observed outcome, and
 
 [Architecture and limitations (RU)](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.md) · [EN](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.en.md) · [CI run 42](https://github.com/TalonSQU/TalonSQU/actions/runs/48340388580) · [Failure 38](https://github.com/TalonSQU/TalonSQU/actions/runs/48309347040) · [Fix 39](https://github.com/TalonSQU/TalonSQU/actions/runs/48315057080) · [Failure 40](https://github.com/TalonSQU/TalonSQU/actions/runs/48317589751) · [Fix 41](https://github.com/TalonSQU/TalonSQU/actions/runs/48338970046)
 
-[Portfolio overview](README.en.md)
+[Back to case index](#engineering-case-studies) · [Portfolio overview](README.en.md)

@@ -84,6 +84,27 @@ def navigation_targets(text):
                      "#section-04", "#section-05", "#top")))
 
 
+def validate_case_navigation(text):
+    """Check native headings and stable bilingual case identities, without broadening URL policy."""
+    top = TOP_HEADING.findall(text)
+    headings = re.findall(r"^## ([^\n]+)$", text, re.M)
+    expected = ("TESSERA", "21%", "YAPLIX", "tinvest-devkit", "TalonSQU")
+    if len(top) != 1 or tuple(h.partition(" — ")[0] for h in headings) != expected:
+        raise ValueError("missing, duplicate or reordered case heading")
+    if any(not h.partition(" — ")[2] for h in headings):
+        raise ValueError("missing case heading description")
+    slugs = [heading_slug(h.replace("—", "").replace("%", "")) for h in headings]
+    slugs.append(heading_slug(top[0]))
+    if len(slugs) != len(set(slugs)):
+        raise ValueError("duplicate case heading slug")
+    targets = dict(zip(("#" + slug for slug in slugs),
+                       tuple("#case-" + case for case in expected) + ("#case-top",)))
+    fragments = [link for link in links(text) if link.startswith("#")]
+    if [fragment_target(targets, link) for link in fragments] != list(targets.values()):
+        raise ValueError("case index must link to five cases in order and return to top")
+    return targets
+
+
 def fragment_target(targets, link):
     if link not in targets:
         raise ValueError("missing navigation heading")
@@ -267,6 +288,11 @@ def validate(root):
                 try:
                     fragments = validate_navigation(body)
                     validate_portfolio_page(body, doc.name)
+                except ValueError as exc:
+                    errors.append(f"{doc.relative_to(root)}: {exc}")
+            if doc.relative_to(root).as_posix() in ("CASES.md", "CASES.en.md"):
+                try:
+                    fragments = validate_case_navigation(body)
                 except ValueError as exc:
                     errors.append(f"{doc.relative_to(root)}: {exc}")
             if doc.relative_to(root).as_posix() in ("ECOSYSTEM.md", "ECOSYSTEM.en.md"):
