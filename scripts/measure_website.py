@@ -119,6 +119,80 @@ return {text_min: textMin, control_min: controlMin, button_min: buttonMin,
 """
 
 
+def validate_theme_journey(state, expected_url, lang, scheme, explicit):
+    """Check observable state rather than just the requested preference."""
+    expected_theme = scheme if explicit else None
+    if (state["url"] != expected_url or state["lang"] != lang
+            or state["scheme"] != scheme or state["theme"] != expected_theme
+            or state["hidden"] != (not explicit)
+            or state["display"] == "none" and explicit
+            or state["display"] != "none" and not explicit
+            or state["projects"] != 6 or not state["main_visible"]
+            or state["scroll"] > state["client"] + 1):
+        raise ValueError(f"theme/navigation journey failed: {state}")
+
+
+def check_theme_journey(call, cdp, lang, theme, origin, page):
+    """Exercise native navigation, persistent override and missing theme script."""
+    opposite = "light" if theme == "dark" else "dark"
+    other_page = "en.html" if lang == "ru" else "index.html"
+    other_lang = "en" if lang == "ru" else "ru"
+    def execute(script):
+        return call("/execute/sync", {"script": script, "args": []})
+
+    def click(selector):
+        element = call("/element", {"using": "css selector", "value": selector})
+        call("/element/" + element["element-6066-11e4-a52e-4f735466cecf"] + "/click", {})
+
+    def verify(expected_url, expected_lang, scheme, explicit):
+        state = execute("""const r=document.documentElement, b=document.querySelector('[data-theme-toggle]');
+          return {url:location.href,lang:r.lang,theme:r.dataset.theme||null,
+            scheme:getComputedStyle(r).colorScheme,hidden:b.hidden,
+            display:getComputedStyle(b).display,projects:document.querySelectorAll('.project').length,
+            main_visible:document.querySelector('main').getBoundingClientRect().height>0,
+            scroll:r.scrollWidth,client:r.clientWidth};""")
+        validate_theme_journey(state, expected_url, expected_lang, scheme, explicit)
+        images = call("/execute/async", {"script": LOAD_IMAGES, "args": []})
+        if (not isinstance(images, list) or len(images) != 7
+                or any(not item["width"] or item["url"] != origin + "assets/"
+                       + item["stem"] + "-" + scheme + ".svg" for item in images)):
+            raise ValueError(f"theme journey images failed: {images}")
+        execute("window.scrollTo(0,0)")
+
+    # The preceding native keyboard test stored the original theme. Change the
+    # simulated system preference so a missing persistence mechanism cannot pass.
+    cdp("Emulation.setEmulatedMedia", {"features": [
+        {"name": "prefers-color-scheme", "value": opposite},
+        {"name": "prefers-reduced-motion", "value": "reduce"}]})
+    call("/url", {"url": origin + page + "?journey=persist"})
+    verify(origin + page + "?journey=persist", lang, theme, True)
+    click(".controls a[hreflang]")
+    verify(origin + other_page, other_lang, theme, True)
+    if execute("return localStorage.getItem('talonsqu-theme')") != theme:
+        raise ValueError("theme preference was not persisted")
+
+    # Block only the application's sole executable script; WebDriver remains
+    # available for inspecting the real fallback DOM. Keep the saved override
+    # as a negative control: the site must now follow the system preference.
+    cdp("Network.setBlockedURLs", {"urls": [origin + "theme.js"]})
+    try:
+        call("/url", {"url": origin + other_page + "?journey=fallback"})
+        verify(origin + other_page + "?journey=fallback", other_lang, opposite, False)
+        click("nav a[href='#projects']")
+        if execute("return location.hash") != "#projects":
+            raise ValueError("fragment navigation failed without theme script")
+        click(".controls a[hreflang]")
+        verify(origin + page, lang, opposite, False)
+    finally:
+        cdp("Network.setBlockedURLs", {"urls": []})
+    print("Theme journey: " + json.dumps({
+        "lang": lang, "system_theme": opposite, "stored_theme": theme,
+        "reload": "PASS", "language_navigation": "PASS",
+        "script_unavailable": "PASS", "fallback_language_navigation": "PASS",
+        "fallback_fragment_navigation": "PASS", "images": "PASS",
+        "scope": "public" if origin == PUBLIC else "loopback"}, sort_keys=True), flush=True)
+
+
 def check_accessibility(call, cdp, lang, theme, origin, page):
     def execute(script, args=None):
         return call("/execute/sync", {"script": script, "args": args or []})
@@ -223,6 +297,7 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
     """)
     if spaced["client"] != 320 or spaced["scroll"] > 321:
         raise ValueError(f"text spacing reflow failed: {spaced}")
+    check_theme_journey(call, cdp, lang, theme, origin, page)
     print("Accessibility: " + json.dumps({"lang": lang, "theme": theme,
           "palette": palette, "alternate_theme": other_palette,
           "keyboard": "PASS", "theme_enter_space": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
@@ -425,6 +500,7 @@ def run(origin):
         {"scenarios": len(coverage), "measured": measured}, sort_keys=True))
     print("Browser performance: 4/4 navigation and image checks; PASS")
     print("Accessibility: 4/4 targeted browser checks; PASS")
+    print("Theme journey: 4/4 persistence and script fallback checks; PASS")
 
 
 def run_mobile_lab(origin):

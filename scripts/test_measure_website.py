@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from measure_website import paint_coverage, rule_observed, summarize_lab
+from measure_website import paint_coverage, rule_observed, summarize_lab, validate_theme_journey
 
 
 class PaintCoverageTests(unittest.TestCase):
@@ -76,6 +76,34 @@ class MobileLabTests(unittest.TestCase):
             summarize_lab([sample])
         with self.assertRaises(ValueError):
             summarize_lab([dict(sample, load_ms=-1)] * 3)
+
+class ThemeJourneyTests(unittest.TestCase):
+    def state(self):
+        return {"url": "https://example.test/en.html", "lang": "en",
+                "scheme": "light", "theme": "light", "hidden": False,
+                "display": "block", "projects": 6, "main_visible": True,
+                "scroll": 390, "client": 390}
+
+    def test_explicit_and_fallback_states(self):
+        state = self.state()
+        validate_theme_journey(state, state["url"], "en", "light", True)
+        fallback = dict(state, theme=None, hidden=True, display="none")
+        validate_theme_journey(fallback, state["url"], "en", "light", False)
+
+    def test_rejects_lost_persistence_and_visible_dead_control(self):
+        state = self.state()
+        with self.assertRaises(ValueError):
+            validate_theme_journey(dict(state, theme=None), state["url"], "en", "light", True)
+        with self.assertRaises(ValueError):
+            validate_theme_journey(dict(state, theme=None, hidden=True), state["url"], "en", "light", False)
+
+    def test_rejects_wrong_page_theme_or_missing_content(self):
+        state = self.state()
+        for change in ({"url": "https://example.test/index.html"}, {"lang": "ru"},
+                       {"scheme": "dark"}, {"projects": 5}, {"main_visible": False},
+                       {"scroll": 392}, {"display": "none"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_theme_journey(dict(state, **change), state["url"], "en", "light", True)
 
 
 if __name__ == "__main__":
