@@ -540,20 +540,26 @@ def build(root, output, source):
 def verify_public(root, source):
     outputs = assemble(root, source)
     opener = build_opener(ProxyHandler({}), projects.NoRedirect())
+    targets = [(PUBLIC + name, name, data) for name, data in sorted(outputs.items())]
+    # The canonical landing URL is not the literal index.html artifact URL.
+    targets.append((PUBLIC, "index.html", outputs["index.html"]))
     # Pages propagation may lag the deployment job; bounded retries, no token or redirects.
     for attempt in range(6):
         try:
-            for name, data in sorted(outputs.items()):
-                req = Request(PUBLIC + name, headers={"User-Agent": "TalonSQU-portfolio-verifier",
+            for url, name, data in targets:
+                req = Request(url, headers={"User-Agent": "TalonSQU-portfolio-verifier",
                                                        "Cache-Control": "no-cache"})
                 with opener.open(req, timeout=10) as response:
+                    if name in ("index.html", "en.html") and response.headers.get_content_type() != "text/html":
+                        raise ValueError(f"{url}: unexpected published HTML MIME type")
                     if name == "favicon.svg" and response.headers.get_content_type() != "image/svg+xml":
                         raise ValueError("unexpected published favicon MIME type")
                     if name == SOCIAL_PATH and response.headers.get_content_type() != "image/png":
                         raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:
-                        raise ValueError(f"{name}: published bytes differ")
+                        raise ValueError(f"{url}: published bytes differ")
             print(f"Public website: {len(outputs)} exact files; PASS")
+            print("Canonical homepage: exact HTML bytes and MIME; PASS")
             return
         except (OSError, ValueError):
             if attempt == 5:

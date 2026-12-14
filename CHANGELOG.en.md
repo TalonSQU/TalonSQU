@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.13
+
+- Added exact-byte and MIME verification of the canonical homepage, retaining all 22 file checks and bounded retries. Added negative HTTP verification scenarios.
+
 ## v0.1.12
 
 - Extended TESSERA and TalonSQU case studies with dated evidence of tool execution, budget optimization and Pages diagnostics. Preserved historical results and bilingual parity.
