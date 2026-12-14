@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md)
 
-Actual interfaces, usage examples, and primary evidence for the six public projects. YAPLIX screenshots come from the published source repository and are pinned to a specific commit. CLI and skill examples are not simulated successful runs.
+Actual interfaces, usage examples, and primary evidence for the five public projects. YAPLIX screenshots come from the published source repository and are pinned to a specific commit. CLI and skill examples are not simulated successful runs.
 
 ## YAPLIX — from idea to browser game
 
@@ -64,11 +64,11 @@ The export error example turns a request into a contract: goal, scope, non-goals
 
 The example illustrates contract structure, not an actual repair or automatic skill invocation.
 
-## FlowParity — verifiable user journey
+## TESSERA / FlowParity — verifiable user journey
 
 A synthetic CSV example demonstrates a scenario and its links to checks: a header and one row containing Unicode text.
 
-[Synthetic fixture description](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md) · [Machine-readable example](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo.json)
+[Synthetic fixture description](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/tests/demo-spec.md) · [Machine-readable example](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/tests/demo.json)
 
 This is a local schema demonstration, not an external product or evidence of testing another application.
 

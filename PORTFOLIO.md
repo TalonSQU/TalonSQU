@@ -33,7 +33,6 @@
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Репозиторий FlowParity" width="100%"></picture></a></td>
   </tr>
 </table>
 
@@ -46,6 +45,7 @@
 Библиотека независимых Agent Skills для управления жизненным циклом разработки: аудит, микроверсионирование, Git/CI и безопасная очистка проектов.
 
 - Переносимые инструкции, алгоритмические скрипты, автоматизированные проверки и независимое версионирование навыков.
+- Актуальный каталог (14.12.2026): семь навыков, включая [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) для разрешённых пользовательских сценариев и функциональной приёмки. Структурная проверка не заменяет тестирование приложения. [Снимок каталога](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
 - Первый неизменяемый публичный релиз `v0.1.1` (9 декабря 2026 года): четыре навыка, архив каталога и опубликованные метаданные SHA-256. Guarded Run/Stop, production update/rollback, автоматическая активация и реальное удаление остаются экспериментальными.
 - В документации зафиксирована приёмка сценария TD17 в Windows Codex CLI; полная автоматическая активация навыков не подтверждена.
 - Для тега `v0.0.21` подтверждены сборка каталога, GitHub attestation и независимая проверка SHA-256. Это историческое доказательство поставки конкретной версии, а не заявление о готовности текущего релиза.
@@ -93,10 +93,6 @@
 
 Навык Codex и автономный Python CLI для определения цели, границ, критериев приёмки и условий остановки. Рекомендации по расходу вычислительных ресурсов носят консультативный характер.
 
-### [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и UX-приёмка
-
-Навык Codex с автономным CLI для описания разрешённых пользовательских сценариев, фиксации доказательств и проверки критериев. Проверка структуры отчёта не заменяет реального тестирования приложения.
-
 ---
 
 ## 03 / Инженерные компетенции
@@ -108,7 +104,7 @@
 | **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 | **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/architecture.md) |
 | **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) |
-| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/FlowParity) |
+| **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) |
 | **Интерактивные приложения**<br>JavaScript · HTML5 · Canvas/WebGL | Браузерные игры, автономный HTML-экспорт, финансовые калькуляторы и учебные сценарии. [YAPLIX](https://github.com/TalonSQU/YAPLIX) · [21%](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) |
 | **Инженерные процессы**<br>Git · GitHub Actions · Linux · Bash · CLI | Автоматизированные проверки, микроверсионирование, воспроизводимая упаковка и сценарии установки. [Сборка TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 
@@ -150,7 +146,7 @@ graph TD
 <!-- public-stats:start -->
 ## 05 / Публичное портфолио в цифрах
 
-**Проектов: 6** · Основной язык репозитория (GitHub): Python: 5 · TypeScript: 1.
+**Проектов: 5** · Основной язык репозитория (GitHub): Python: 4 · TypeScript: 1.
 
 | Проект | Основной язык | Последний push (UTC) |
 | --- | --- | --- |
@@ -158,7 +154,6 @@ graph TD
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-11 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-14 |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
-| [FlowParity](https://github.com/TalonSQU/FlowParity) | Python | 2026-11-02 |
 | [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-14 |
 
 Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.

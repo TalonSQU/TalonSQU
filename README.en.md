@@ -26,7 +26,7 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 <a href="https://github.com/TalonSQU/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Repository TESSERA" width="440"></picture></a>
 
-Independent Agent Skills for auditing, microversioning, Git/CI, and safe project cleanup.
+Independent Agent Skills for auditing, microversioning, Git/CI, cleanup and functional acceptance ([FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md)).
 
 **Outcome:** first immutable public release `v0.1.1`, four skills and a catalog archive. Historical TD17 acceptance in Windows Codex CLI; automatic activation remains unverified.
 
@@ -64,7 +64,6 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 
 - [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — read-only T-Invest API tooling: exact arithmetic, account-scope validation and CLI.
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — structured goals, scope, and acceptance criteria for Codex.
-- [FlowParity](https://github.com/TalonSQU/FlowParity) — functional analysis and evidence-based UX acceptance; structural validation does not replace application testing.
 
 ## 03 / Engineering competencies
 
@@ -80,7 +79,7 @@ Algorithm First: deterministic tools for repeatable operations, AI for research 
 
 ## 05 / Public portfolio in numbers
 
-The showcase covers six public projects. A snapshot of primary languages and push dates is checked automatically through GitHub Actions; these are repository metadata, not skill ratings.
+The showcase covers five public projects. A snapshot of primary languages and push dates is checked automatically through GitHub Actions; these are repository metadata, not skill ratings.
 
 [Detailed projects, evidence, engineering workflow, and statistics →](PORTFOLIO.en.md)
 

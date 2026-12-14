@@ -26,7 +26,7 @@
 
 <a href="https://github.com/TalonSQU/TESSERA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tessera-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tessera-light.svg"><img src="assets/projects/tessera-dark.svg" alt="Репозиторий TESSERA" width="440"></picture></a>
 
-Независимые Agent Skills для аудита, микроверсионирования, Git/CI и безопасной очистки проектов.
+Независимые Agent Skills для аудита, микроверсионирования, Git/CI, очистки и функциональной приёмки ([FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md)).
 
 **Результат:** первый неизменяемый публичный релиз `v0.1.1`, четыре навыка и архив каталога. Историческая приёмка TD17 в Windows Codex CLI; автоматическая активация не подтверждена.
 
@@ -64,7 +64,6 @@ SIGNAL ROOM и MAXIMUS: адаптивный портал, лента клуба
 
 - [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — инструментарий T-Invest API в режиме чтения: точная арифметика, проверка области счёта и CLI.
 - [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация целей, границ и критериев приёмки для Codex.
-- [FlowParity](https://github.com/TalonSQU/FlowParity) — функциональный анализ и доказательная UX-приёмка; структурная проверка не заменяет тестирование приложения.
 
 ## 03 / Инженерные компетенции
 
@@ -80,7 +79,7 @@ Algorithm First: детерминированные инструменты дл�
 
 ## 05 / Публичное портфолио в цифрах
 
-В витрине шесть публичных проектов. Снимок основных языков и дат push автоматически проверяется через GitHub Actions; это метаданные репозиториев, не оценка навыков.
+В витрине пять публичных проектов. Снимок основных языков и дат push автоматически проверяется через GitHub Actions; это метаданные репозиториев, не оценка навыков.
 
 [Подробные проекты, доказательства, схема разработки и статистика →](PORTFOLIO.md)
 

@@ -81,11 +81,11 @@ Read-only snapshot on 9 December 2026: six public repositories. Links pin README
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) | — | RU | Retain the product demo and team attribution; clarify licensing and add topics. |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) | Apache-2.0 | EN | Retain the read-only contract and quick start; add topics and assess translation needs. |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/README.md) | MIT | EN / RU | Retain separate skill and CLI instructions; do not substitute examples for activation evidence. |
-| [FlowParity](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/README.md) | MIT | EN / RU | Retain the boundaries of permitted journeys and synthetic examples. |
+| FlowParity (historical; now a [TESSERA skill](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/references/PROVENANCE.md)) | MIT | EN / RU | Preserve permitted journeys and synthetic examples. |
 | [21percent](https://github.com/TalonSQU/21percent/blob/320ada313c45a93de0fd5cf951ed21564d593191/README.md) | — | RU | Retain the club identity and portal entry; clarify rights to code and content separately. |
 
 All six trees contain a README, GitHub Actions workflow, and security document (at root or in docs). Four have a root LICENSE and detected license; YAPLIX and 21percent have no root LICENSE/COPYING/NOTICE and the API reported no license. This is a bounded inventory, not a legal review of all materials. Three projects have a second root README; three do not. TESSERA, YAPLIX, and tinvest-devkit had no topics at inspection time; TESSERA also had no GitHub description.
 
-Other repositories were read but not modified. Recheck their actual state and agree on the scope before adoption.
+Update, 14 December 2026: the table above is the historical six-repository inventory; the standalone FlowParity repository has been removed. The current showcase has five repositories. Other repositories were read but not modified. Recheck their actual state and agree on the scope before adoption.
 
 [Full portfolio](PORTFOLIO.en.md)

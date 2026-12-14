@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 OWNER = "TalonSQU"
-PROJECTS = ("TESSERA", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity", "21percent")
+PROJECTS = ("TESSERA", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "21percent")
 START = "<!-- public-stats:start -->"
 END = "<!-- public-stats:end -->"
 SNAPSHOT = "data/public-projects.json"

@@ -39,7 +39,7 @@ SHOWCASE_SOURCES = {
     "https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md",
     "https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/examples/accounts.py",
     "https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md",
-    "https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/examples/demo-spec.md",
+    "https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/tests/demo-spec.md",
     "https://github.com/TalonSQU/21percent/blob/182766ffb346aeffff685908f0f3b3fa1dbea5a7/docs/RELEASE_010.md",
 }
 
@@ -60,6 +60,9 @@ def canonical(path):
 
 def safe_external(url):
     p = urlsplit(url)
+    # The former standalone project is no longer an active public source.
+    if p.netloc == "github.com" and p.path.lower().rstrip("/").split("/")[:3] == ["", "talonsqu", "flowparity"]:
+        return False
     return (url in SHOWCASE_EXTERNAL or url in {WEBSITE_URL, CONTACT_URL} or
             (p.scheme == "https" and p.netloc in HOSTS
              and not p.query and not p.fragment))
@@ -177,9 +180,9 @@ def graph(text):
 
 def validate_ecosystem(body, name):
     """Check the fixed thematic tree, not hypothetical project dependencies."""
-    expected_nodes = list("ABCDEFGHI")
+    expected_nodes = list("ABCDEGHI")
     expected_edges = [("A", "B"), ("A", "C"), ("B", "D"), ("B", "E"),
-                      ("B", "F"), ("C", "G"), ("C", "H"), ("C", "I")]
+                      ("C", "G"), ("C", "H"), ("C", "I")]
     if graph(body) != [(expected_nodes, expected_edges)]:
         raise ValueError("unexpected ecosystem grouping")
     block = re.findall(r'(?m)^' + "\x60"*3 + r'mermaid\n([\s\S]*?)\n' + "\x60"*3, body)[0]
@@ -188,7 +191,7 @@ def validate_ecosystem(body, name):
     expected = dict(zip(expected_nodes, ("TalonSQU",
                     "Engineering tools" if en else "Инструменты разработки",
                     "Applied projects" if en else "Прикладные проекты",
-                    "TESSERA", "ScopeAnchor", "FlowParity", "YAPLIX",
+                    "TESSERA", "ScopeAnchor", "YAPLIX",
                     "tinvest-devkit", "21%")))
     if labels != expected:
         raise ValueError("unexpected ecosystem labels")

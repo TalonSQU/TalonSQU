@@ -26,9 +26,9 @@ SOCIAL_SIZE = (1200, 630)
 SOCIAL_SHA256 = "5aacdac9885f12e856c06a586b4bb7563eff8990ebaa14e023da3531c52bebd5"
 SOCIAL_ALT = {"ru": "TalonSQU — инженерное портфолио, фирменная эмблема на тёмном фоне",
               "en": "TalonSQU — engineering portfolio, brand emblem on a dark background"}
-DISPLAY_ORDER = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor", "FlowParity")
+DISPLAY_ORDER = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor")
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
-                                    "scopeanchor", "flowparity", "21percent")))
+                                    "scopeanchor", "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
 OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH} | {
@@ -70,9 +70,9 @@ COPY = {
         "note": "Снимки публичного GitHub API обновляются проверяемым CI. Язык и дата push — метаданные репозитория, не оценка личного вклада. Релиз не доказывает производственную готовность.",
         "source": "Исходники сайта", "top": "К началу",
         "projects": (
-            ("TESSERA", "AI-agent infrastructure", "Независимые Agent Skills для аудита, микроверсий, Git/CI и очистки.",
-             "Первый immutable-релиз v0.1.1: четыре навыка и архив каталога. Автоматическая активация не проверена.",
-             "/TESSERA/releases/tag/v0.1.1"),
+            ("TESSERA", "AI-agent infrastructure", "Agent Skills для аудита, микроверсий, Git/CI, очистки и функциональной приёмки.",
+             "В текущем каталоге семь навыков, включая FlowParity для UX-приёмки. Автоматическая активация не проверена.",
+             "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
             ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта.",
              "Документирована генерация через Ollama Cloud и отдельная проверка SQLite/HTML. Не все модели и устройства проверены.",
              "/YAPLIX/blob/main/docs/submission-verification.md"),
@@ -81,8 +81,6 @@ COPY = {
              "/tinvest-devkit/actions/runs/41541475722"),
             ("ScopeAnchor", "Task contracts", "Формализация целей, границ и критериев приёмки Codex.",
              "Структура задания; автоматическая активация требует проверки в клиенте.", "/ScopeAnchor/blob/main/README.md"),
-            ("FlowParity", "UX verification", "Разрешённые пользовательские сценарии и доказательная функциональная приёмка.",
-             "Структурные проверки не заменяют запуск приложения.", "/FlowParity/blob/main/README.md"),
             ("21%", "Educational platform", "SIGNAL ROOM и MAXIMUS: портал финансового клуба Школы 21 и облачный Telegram-бот.",
              "Опубликован v0.2.0: лента, Mini App, MATRIX и OASIS; ARENA и ZION в планах.", "/21percent/releases/tag/v0.2.0"))
     },
@@ -115,9 +113,9 @@ COPY = {
         "note": "Public GitHub API snapshots are refreshed by verified CI. Language and push date are repository metadata, not personal contribution ratings. A release does not establish production readiness.",
         "source": "Website source", "top": "Back to top",
         "projects": (
-            ("TESSERA", "AI-agent infrastructure", "Independent Agent Skills for auditing, microversions, Git/CI and cleanup.",
-             "First immutable release v0.1.1: four skills and a catalog archive. Automatic activation remains unverified.",
-             "/TESSERA/releases/tag/v0.1.1"),
+            ("TESSERA", "AI-agent infrastructure", "Agent Skills for auditing, microversions, Git/CI, cleanup and functional acceptance.",
+             "The current catalog has seven skills, including FlowParity for UX acceptance. Automatic activation remains unverified.",
+             "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
             ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export.",
              "Ollama Cloud generation and a separate SQLite/HTML check documented. Not all models and devices verified.",
              "/YAPLIX/blob/main/docs/submission-verification.md"),
@@ -126,8 +124,6 @@ COPY = {
              "/tinvest-devkit/actions/runs/41541475722"),
             ("ScopeAnchor", "Task contracts", "Structured goals, scope and acceptance criteria for Codex.",
              "Task contract structure; automatic activation requires client verification.", "/ScopeAnchor/blob/main/README.md"),
-            ("FlowParity", "UX verification", "Permitted user journeys and evidence-based functional acceptance.",
-             "Structural checks do not replace running the application.", "/FlowParity/blob/main/README.md"),
             ("21%", "Educational platform", "SIGNAL ROOM and MAXIMUS: School 21 finance club portal and cloud-hosted Telegram bot.",
              "Published v0.2.0: feed, Mini App, MATRIX and OASIS; ARENA and ZION are planned.", "/21percent/releases/tag/v0.2.0"))
     }
@@ -266,7 +262,7 @@ def render(lang, rows, activity):
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
 <p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>
-<h2 class="subheading">{e(c["others"])}</h2><div class="grid">{"".join(cards[3:])}</div></section>
+<h2 class="subheading">{e(c["others"])}</h2><div class="grid secondary-grid">{"".join(cards[3:])}</div></section>
 <section class="section" id="library"><p class="eyebrow">02 / Evidence &amp; knowledge</p><h2>{e(c["docs_title"])}</h2>
 <p class="section-intro">{e(c["docs_intro"])}</p><div class="library">{docs}</div></section>
 <section class="section" id="activity"><p class="eyebrow">03 / Engineering activity</p><h2>{e(c["activity"])}</h2>
