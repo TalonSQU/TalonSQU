@@ -22,7 +22,7 @@ These rules apply only to the `TalonSQU/TalonSQU` repository. This is a public d
 
 ## Releases
 
-- `VERSION` records the version; the [changelog](CHANGELOG.en.md) and Russian version remain synchronized. Ordinary updates do not create Releases. After exact source acceptance by CI, owner verification of immutable releases and creation of an annotated tag, run the separate Prepare attested website release workflow from main with the successful Profile checks run ID. It verifies source and tag, reruns tests, independently rebuilds the ZIP, compares SHA-256 and creates a GitHub attestation. Publish only verified archive and checksum through a draft; never move an existing tag. Use existing GitHub CLI authentication, without new PATs. Do not commit generated ZIPs.
+- `VERSION` records the version; the [changelog](CHANGELOG.en.md) and Russian version remain synchronized. Each independent meaningful change increments PATCH by one alongside the bilingual changelog. Ordinary microversions do not create a tag or Release; publication requires a separate owner decision. After exact source acceptance by CI, owner verification of immutable releases and creation of an annotated tag, run the separate Prepare attested website release workflow from main with the successful Profile checks run ID. It verifies source and tag, reruns tests, independently rebuilds the ZIP, compares SHA-256 and creates a GitHub attestation. Publish only verified archive and checksum through a draft; never move an existing tag. Use existing GitHub CLI authentication, without new PATs. Do not commit generated ZIPs.
 
 ## Git and acceptance
 
