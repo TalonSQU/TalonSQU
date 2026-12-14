@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Engineering case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md)
 
-This page lists actual published GitHub Releases from the six public showcase projects. Individual verification results that are not releases are documented in the engineering case studies.
+This page lists actual published GitHub Releases from the five public showcase projects. Individual verification results that are not releases are documented in the engineering case studies.
 
 <!-- release-activity:start -->
 ## Public releases
@@ -15,7 +15,6 @@ This page lists actual published GitHub Releases from the six public showcase pr
 | 2026-12-09 | [TESSERA v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) | Release |
 | 2026-12-03 | [21percent v0.1.0](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0) | Release |
 | 2026-11-02 | [tinvest-devkit v0.1.1](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.1.1) | Release |
-| 2026-11-02 | [FlowParity v0.0.1](https://github.com/TalonSQU/FlowParity/releases/tag/v0.0.1) | Prerelease |
 | 2026-10-29 | [YAPLIX v0.0.1](https://github.com/TalonSQU/YAPLIX/releases/tag/v0.0.1) | Release |
 <!-- release-activity:end -->
 

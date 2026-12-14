@@ -81,11 +81,11 @@
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/README.md) | — | RU | Сохранить продуктовую демонстрацию и авторство команды; согласовать условия лицензии, добавить topics. |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit/blob/61ceddfcadca58aa9cd246694efac42b4b000ee7/README.md) | Apache-2.0 | EN | Сохранить read-only контракт и быстрый старт; добавить topics, проверить необходимость перевода. |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/README.md) | MIT | EN / RU | Сохранить отдельные инструкции навыка и CLI; доказательства активации не подменять примерами. |
-| [FlowParity](https://github.com/TalonSQU/FlowParity/blob/4dabbb1b865869e833ef3a4fcb28dd06fb3d94c5/README.md) | MIT | EN / RU | Сохранить ограничения разрешённых сценариев и синтетических примеров. |
+| FlowParity (исторически; теперь [навык TESSERA](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/references/PROVENANCE.md)) | MIT | EN / RU | Сохранить ограничения разрешённых сценариев и синтетических примеров. |
 | [21percent](https://github.com/TalonSQU/21percent/blob/320ada313c45a93de0fd5cf951ed21564d593191/README.md) | — | RU | Сохранить айдентику клуба и вход в портал; отдельно согласовать права на код и материалы. |
 
 Во всех шести деревьях найдены README, workflow GitHub Actions и документ безопасности (в корне или docs). У четырёх найдены корневые LICENSE и распознанная лицензия; у YAPLIX и 21percent — нет корневого LICENSE/COPYING/NOTICE и API не указал лицензию. Это ограниченная инвентаризация, не юридическая экспертиза всех материалов. У трёх проектов присутствует второй корневой README; у трёх — нет. TESSERA, YAPLIX и tinvest-devkit не имели topics на момент чтения; TESSERA также не имела описания GitHub.
 
-Другие репозитории прочитаны, но не изменены. Перед внедрением повторно сверить их фактическое состояние и согласовать объём правок.
+Уточнение от 14.12.2026: таблица выше — историческая инвентаризация шести репозиториев; самостоятельный FlowParity удалён. Сейчас в витрине пять репозиториев. Другие репозитории прочитаны, но не изменены. Перед внедрением повторно сверить их фактическое состояние и согласовать объём правок.
 
 [Полное портфолио](PORTFOLIO.md)

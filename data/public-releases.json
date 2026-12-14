@@ -24,12 +24,6 @@
     "prerelease": false
   },
   {
-    "project": "FlowParity",
-    "tag": "v0.0.1",
-    "published_at": "2026-11-02T16:10:10Z",
-    "prerelease": true
-  },
-  {
     "project": "YAPLIX",
     "tag": "v0.0.1",
     "published_at": "2026-10-29T19:08:28Z",

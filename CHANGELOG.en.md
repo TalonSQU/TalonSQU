@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.14
+
+- Moved FlowParity into the TESSERA presentation, reduced the showcase to five standalone projects, updated bilingual documentation, snapshots, builder and checks, and removed two obsolete SVG cards. Preserved historical release evidence.
+
 ## v0.1.13
 
 - Added exact-byte and MIME verification of the canonical homepage, retaining all 22 file checks and bounded retries. Added negative HTTP verification scenarios.

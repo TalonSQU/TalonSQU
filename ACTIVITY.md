@@ -4,7 +4,7 @@
 
 [Краткое портфолио](README.md) · [Полное портфолио](PORTFOLIO.md) · [Инженерные кейсы](CASES.md) · [Экосистема](ECOSYSTEM.md)
 
-Здесь собраны фактически опубликованные GitHub Releases шести публичных проектов витрины. Результаты отдельных проверок, которые не являются релизами, описаны в инженерных кейсах.
+Здесь собраны фактически опубликованные GitHub Releases пяти публичных проектов витрины. Результаты отдельных проверок, которые не являются релизами, описаны в инженерных кейсах.
 
 <!-- release-activity:start -->
 ## Публичные релизы
@@ -15,7 +15,6 @@
 | 2026-12-09 | [TESSERA v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) | Релиз |
 | 2026-12-03 | [21percent v0.1.0](https://github.com/TalonSQU/21percent/releases/tag/v0.1.0) | Релиз |
 | 2026-11-02 | [tinvest-devkit v0.1.1](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.1.1) | Релиз |
-| 2026-11-02 | [FlowParity v0.0.1](https://github.com/TalonSQU/FlowParity/releases/tag/v0.0.1) | Предварительный |
 | 2026-10-29 | [YAPLIX v0.0.1](https://github.com/TalonSQU/YAPLIX/releases/tag/v0.0.1) | Релиз |
 <!-- release-activity:end -->
 

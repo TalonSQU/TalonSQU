@@ -83,7 +83,7 @@ class ThemeJourneyTests(unittest.TestCase):
     def state(self):
         return {"url": "https://example.test/en.html", "lang": "en",
                 "scheme": "light", "theme": "light", "hidden": False,
-                "display": "block", "projects": 6, "main_visible": True,
+                "display": "block", "projects": 5, "main_visible": True,
                 "scroll": 390, "client": 390}
 
     def test_explicit_and_fallback_states(self):
@@ -102,7 +102,7 @@ class ThemeJourneyTests(unittest.TestCase):
     def test_rejects_wrong_page_theme_or_missing_content(self):
         state = self.state()
         for change in ({"url": "https://example.test/index.html"}, {"lang": "ru"},
-                       {"scheme": "dark"}, {"projects": 5}, {"main_visible": False},
+                       {"scheme": "dark"}, {"projects": 6}, {"main_visible": False},
                        {"scroll": 392}, {"display": "none"}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_theme_journey(dict(state, **change), state["url"], "en", "light", True)

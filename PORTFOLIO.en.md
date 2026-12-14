@@ -33,7 +33,6 @@ I build AI tools, backend applications, and API integrations: automating repeata
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Repository ScopeAnchor" width="100%"></picture></a></td>
-    <td width="50%"><a href="https://github.com/TalonSQU/FlowParity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/flowparity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/flowparity-light.svg"><img src="assets/projects/flowparity-dark.svg" alt="Repository FlowParity" width="100%"></picture></a></td>
   </tr>
 </table>
 
@@ -46,6 +45,7 @@ Select a card to open its repository. Project details are below.
 A library of independent Agent Skills for managing the development lifecycle: auditing, microversioning, Git/CI, and safe project cleanup.
 
 - Portable instructions, deterministic scripts, automated checks, and independent skill versioning.
+- Current catalog (14 December 2026): seven skills, including [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) for permitted user journeys and functional acceptance. Structural validation does not replace actual application testing. [Catalog snapshot](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
 - First immutable public release `v0.1.1` (December 9, 2026): four skills, catalog archive and published SHA-256 metadata. Guarded Run/Stop, production update/rollback, automatic activation and actual deletion remain experimental.
 - The documentation records acceptance of the TD17 scenario in Windows Codex CLI; full automatic skill activation has not been verified.
 - Catalog packaging, GitHub attestation, and independent SHA-256 verification were confirmed for tag `v0.0.21`. This is historical evidence of delivery for that specific version, not a claim of current release readiness.
@@ -93,10 +93,6 @@ Reusable Python tooling for integrating with the T-Invest API **strictly in read
 
 A Codex skill and offline Python CLI for defining goals, scope, acceptance criteria, and stop conditions. Guidance on compute resource use is advisory.
 
-### [FlowParity](https://github.com/TalonSQU/FlowParity) — functional analysis and UX acceptance
-
-A Codex skill with an offline CLI for documenting permitted user journeys, recording evidence, and checking criteria. Structural report validation does not replace actual application testing.
-
 ---
 
 ## 03 / Engineering competencies
@@ -108,7 +104,7 @@ I consider technologies in the context of the problems they solve. The examples 
 | **AI Engineering and automation**<br>Python · Agent Skills · LLM API | AI-agent skills, structured task definition, and controlled content generation. [TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 | **Backend and data storage**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Server APIs, generation pipelines, version storage and reopening saved versions. [YAPLIX architecture](https://github.com/TalonSQU/YAPLIX/blob/main/docs/architecture.md) |
 | **Financial integrations**<br>Python · T-Invest SDK · Decimal | Typed models, exact arithmetic, account-scope validation, and read-only access. [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) |
-| **Testing and UX acceptance**<br>pytest · Playwright · Node.js | Sandboxed browser checks, regression tests, and documented acceptance criteria. [YAPLIX verification](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/FlowParity) |
+| **Testing and UX acceptance**<br>pytest · Playwright · Node.js | Sandboxed browser checks, regression tests, and documented acceptance criteria. [YAPLIX verification](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) |
 | **Interactive applications**<br>JavaScript · HTML5 · Canvas/WebGL | Browser games, standalone HTML export, financial calculators, and learning scenarios. [YAPLIX](https://github.com/TalonSQU/YAPLIX) · [21%](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) |
 | **Engineering workflows**<br>Git · GitHub Actions · Linux · Bash · CLI | Automated checks, microversioning, reproducible packaging, and installation workflows. [TESSERA build](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 
@@ -150,7 +146,7 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 <!-- public-stats:start -->
 ## 05 / Public portfolio in numbers
 
-**Projects: 6** · Primary repository language (GitHub): Python: 5 · TypeScript: 1.
+**Projects: 5** · Primary repository language (GitHub): Python: 4 · TypeScript: 1.
 
 | Project | Primary language | Last push (UTC) |
 | --- | --- | --- |
@@ -158,7 +154,6 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-11 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-14 |
 | [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
-| [FlowParity](https://github.com/TalonSQU/FlowParity) | Python | 2026-11-02 |
 | [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-14 |
 
 Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
