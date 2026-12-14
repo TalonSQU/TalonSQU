@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.5
+
+- Added a check for the unchanged CSP and its placement, rejected meta redirects and inline style elements. Added negative scenarios for both languages; visual design, browser policy and dependencies are unchanged.
+
 ## v0.1.4
 
 - Added end-to-end coverage of persisted theme selection across reload and language switching, and navigation/system-theme fallback when `theme.js` is unavailable. Added three regression tests; visual design and dependencies unchanged.
