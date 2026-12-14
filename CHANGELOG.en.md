@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.11
+
+- Reduced raw JSON-LD size with UTF-8 while retaining data and HTML escaping. Added a precommit build gate for automatic snapshots and regression tests for normal and over-budget release feeds. Preserved visuals, CSP and dependencies.
+
 ## v0.1.10
 
 - Added the owner-confirmed VK business inquiry channel to the site and RU/EN README, PORTFOLIO and CASES. Kept three hero actions, moved GitHub to the footer, and added exact URL and keyboard focus checks. No forms, analytics, new dependencies or external resources.
