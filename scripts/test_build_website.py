@@ -203,8 +203,9 @@ class WebsiteTests(unittest.TestCase):
     def test_schema_utf8_size_and_roundtrip(self):
         for lang in ("ru", "en"):
             encoded = site.schema_json(lang)
-            ascii_encoded = json.dumps(site.profile_schema(lang), ensure_ascii=True,
-                                       separators=(",", ":"), allow_nan=False)
+            ascii_encoded = (json.dumps(site.profile_schema(lang), ensure_ascii=True,
+                                        separators=(",", ":"), allow_nan=False)
+                             .replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026"))
             self.assertEqual(json.loads(encoded), json.loads(ascii_encoded))
             self.assertLess(len(encoded.encode("utf-8")), len(ascii_encoded.encode("utf-8")))
             self.assertIn(site.COPY[lang]["title"].replace("&", r"\u0026"), encoded)
