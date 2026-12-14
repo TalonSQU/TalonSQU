@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import shutil
 import socket
+from statistics import median
 import subprocess
 import threading
 import time
@@ -21,6 +22,11 @@ from urllib.request import ProxyHandler, Request, build_opener
 from build_website import PUBLIC
 
 OPENER = build_opener(ProxyHandler({}))
+
+LAB_NETWORK = {"urlPattern": "", "latency": 150,
+               "downloadThroughput": 200_000, "uploadThroughput": 93_750}
+LAB_REPEATS = 3
+LAB_METRICS = ("fcp_ms", "lcp_ms", "cls", "response_start_ms", "load_ms")
 
 OBSERVE = """
 window.__portfolioPerf = {lcp: null, cls: null};
@@ -301,16 +307,51 @@ def paint_coverage(stats):
     return coverage
 
 
-def measure(base, origin, page, viewport, theme):
+def rule_observed(entries, target, rule_id):
+    """Match the main-document request to its extra info regardless of event order."""
+    document_ids, throttled_ids = set(), set()
+    for entry in entries:
+        event = json.loads(entry["message"])["message"]
+        params = event.get("params", {})
+        if (event["method"] == "Network.requestWillBeSent"
+                and params.get("type") == "Document"
+                and params.get("request", {}).get("url") == target):
+            document_ids.add(params["requestId"])
+        elif (event["method"] == "Network.requestWillBeSentExtraInfo"
+              and params.get("appliedNetworkConditionsId") == rule_id):
+            throttled_ids.add(params["requestId"])
+    return len(document_ids) == 1 and document_ids <= throttled_ids
+
+
+def summarize_lab(samples):
+    if len(samples) != LAB_REPEATS:
+        raise ValueError("unexpected mobile lab sample count")
+    result = {}
+    for key in LAB_METRICS:
+        values = [sample[key] for sample in samples if sample[key] is not None]
+        if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0
+               for value in values):
+            raise ValueError(f"invalid mobile lab metric: {key}")
+        result[key] = {"measured": len(values), "samples": len(samples),
+                       "min": min(values) if values else None,
+                       "median": median(values) if values else None,
+                       "max": max(values) if values else None}
+    return result
+
+
+def measure(base, origin, page, viewport, theme, *, lab=False, throttled=False):
     width, height, mobile = viewport
     args = ["--headless", "--disable-dev-shm-usage", "--disable-background-networking",
             "--no-first-run", "--no-default-browser-check", "--no-proxy-server"]
     if getattr(os, "geteuid", lambda: 1)() == 0:
         raise RuntimeError("Run browser measurements as a non-root user")
-    session = driver_request(base, "/session", {"capabilities": {"alwaysMatch": {
-        "browserName": "chrome", "goog:chromeOptions": {"args": args},
-        "timeouts": {"pageLoad": 30000, "script": 30000, "implicit": 0}
-    }}})
+    if throttled and not lab:
+        raise ValueError("network throttling is restricted to the mobile lab")
+    capabilities = {"browserName": "chrome", "goog:chromeOptions": {"args": args},
+                    "timeouts": {"pageLoad": 30000, "script": 30000, "implicit": 0}}
+    if lab:
+        capabilities["goog:loggingPrefs"] = {"performance": "ALL"}
+    session = driver_request(base, "/session", {"capabilities": {"alwaysMatch": capabilities}})
     prefix = "/session/" + session["sessionId"]
 
     def call(path, payload=None):
@@ -325,6 +366,13 @@ def measure(base, origin, page, viewport, theme):
         cdp("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": theme}]})
         cdp("Network.enable", {})
         cdp("Network.setCacheDisabled", {"cacheDisabled": True})
+        rule_id = None
+        if throttled:
+            rules = cdp("Network.emulateNetworkConditionsByRule", {
+                "offline": False, "matchedNetworkConditions": [LAB_NETWORK]})["ruleIds"]
+            if len(rules) != 1 or not rules[0]:
+                raise ValueError("mobile lab network rule not registered")
+            rule_id = rules[0]
         cdp("Page.addScriptToEvaluateOnNewDocument", {"source": OBSERVE})
         target = origin + page
         call("/url", {"url": target})
@@ -339,17 +387,24 @@ def measure(base, origin, page, viewport, theme):
                 or stats["unexpected_resources"] or stats["fcp_ms"] is None
                 or stats["load_ms"] <= 0):
             raise ValueError(f"browser page check failed: {stats}")
-        images = call("/execute/async", {"script": LOAD_IMAGES, "args": []})
-        if (not isinstance(images, list) or len(images) != 7
-                or any(not item["width"] or item["url"] != origin + "assets/"
-                       + item["stem"] + "-" + theme + ".svg" for item in images)):
-            raise ValueError(f"browser image check failed: {images}")
+        if not lab:
+            images = call("/execute/async", {"script": LOAD_IMAGES, "args": []})
+            if (not isinstance(images, list) or len(images) != 7
+                    or any(not item["width"] or item["url"] != origin + "assets/"
+                           + item["stem"] + "-" + theme + ".svg" for item in images)):
+                raise ValueError(f"browser image check failed: {images}")
+        if throttled and not rule_observed(call("/se/log", {"type": "performance"}), target, rule_id):
+            raise ValueError("mobile lab network rule not observed on document request")
         coverage = paint_coverage(stats)
         stats.update({"paint_coverage": coverage, "browser_cache_disabled": True,
-                      "network_throttled": False,
+                      "network_throttled": throttled,
                       "page": page, "theme": theme, "viewport": [width, height],
                       "mobile_viewport": mobile, "browser": session["capabilities"]["browserVersion"],
                       "scope": "public" if origin == PUBLIC else "loopback"})
+        if lab:
+            stats["network_rule_verified"] = throttled
+            print("Mobile lab sample: " + json.dumps(stats, sort_keys=True), flush=True)
+            return stats
         print("Browser performance: " + json.dumps(stats, sort_keys=True), flush=True)
         call("/url", {"url": target + "?a11y=skip"})
         check_accessibility(call, cdp, "ru" if page == "index.html" else "en", theme, origin, page)
@@ -372,12 +427,36 @@ def run(origin):
     print("Accessibility: 4/4 targeted browser checks; PASS")
 
 
+def run_mobile_lab(origin):
+    """Separate navigation-only loopback experiment; no timing acceptance thresholds."""
+    print("Mobile lab configuration: " + json.dumps({
+        "repeats_per_page_and_condition": LAB_REPEATS, "network": LAB_NETWORK,
+        "cpu_throttled": False, "viewport": [390, 844], "theme": "light",
+        "scope": "loopback", "browser_cache_disabled": True}, sort_keys=True), flush=True)
+    with chrome_driver() as base:
+        for page in ("index.html", "en.html"):
+            samples = {False: [], True: []}
+            for repeat in range(LAB_REPEATS):
+                for throttled in ((False, True) if repeat % 2 == 0 else (True, False)):
+                    samples[throttled].append(measure(base, origin, page, (390, 844, True),
+                                                       "light", lab=True, throttled=throttled))
+            for throttled, values in samples.items():
+                print("Mobile lab summary: " + json.dumps({
+                    "page": page, "network_throttled": throttled,
+                    "metrics": summarize_lab(values)}, sort_keys=True), flush=True)
+    print("Mobile lab: 12/12 navigation samples; PASS (diagnostic, not field CWV)")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--directory", type=Path)
     mode.add_argument("--public", action="store_true")
+    parser.add_argument("--mobile-lab", action="store_true",
+                        help="run a separate repeated network lab on a local build")
     args = parser.parse_args()
+    if args.mobile_lab and args.public:
+        parser.error("--mobile-lab requires --directory")
     if args.public:
         run(PUBLIC)
     else:
@@ -385,7 +464,10 @@ def main():
         if not (directory / "build.json").is_file():
             raise ValueError("expected a built portfolio directory")
         with local_site(str(directory)) as origin:
-            run(origin)
+            if args.mobile_lab:
+                run_mobile_lab(origin)
+            else:
+                run(origin)
 
 
 if __name__ == "__main__":

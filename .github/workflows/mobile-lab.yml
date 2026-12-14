@@ -1,0 +1,35 @@
+name: Mobile network lab
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/mobile-lab.yml'
+      - 'scripts/measure_website.py'
+      - 'scripts/test_measure_website.py'
+      - 'scripts/build_website.py'
+      - 'site/**'
+      - 'assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-lab-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mobile-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test lab helpers
+        run: python3 -B -m unittest discover -s scripts -p 'test_measure_website.py' -v
+      - name: Build exact local site
+        run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-mobile-lab"
+      - name: Measure repeated mobile network scenarios
+        run: python3 -B scripts/measure_website.py --directory "$RUNNER_TEMP/portfolio-mobile-lab" --mobile-lab
