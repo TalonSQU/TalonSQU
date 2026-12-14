@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -22,7 +23,7 @@ from build_website import PUBLIC
 OPENER = build_opener(ProxyHandler({}))
 
 OBSERVE = """
-window.__portfolioPerf = {lcp: null, cls: 0};
+window.__portfolioPerf = {lcp: null, cls: null};
 if (PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')) {
   new PerformanceObserver(list => {
     for (const entry of list.getEntries()) window.__portfolioPerf.lcp = entry.startTime;
@@ -42,6 +43,7 @@ if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) {
       window.__portfolioPerf.cls = Math.max(window.__portfolioPerf.cls, score);
     }
   }).observe({type: 'layout-shift', buffered: true});
+  window.__portfolioPerf.cls = 0;
 }
 """
 
@@ -57,7 +59,7 @@ return {
   complete: document.readyState === 'complete', hero_loaded: !!hero?.naturalWidth,
   fcp_ms: fcp ? Math.round(fcp.startTime) : null,
   lcp_ms: window.__portfolioPerf.lcp === null ? null : Math.round(window.__portfolioPerf.lcp),
-  cls: Math.round(window.__portfolioPerf.cls * 10000) / 10000,
+  cls: window.__portfolioPerf.cls === null ? null : Math.round(window.__portfolioPerf.cls * 10000) / 10000,
   load_ms: Math.round(n.loadEventEnd),
   response_start_ms: Math.round(n.responseStart),
   resources: 1 + entries.length,
@@ -285,6 +287,20 @@ def chrome_driver():
                 process.wait()
 
 
+def paint_coverage(stats):
+    """Distinguish unavailable observations from real zero; never gate on speed."""
+    coverage = {}
+    for key in ("fcp_ms", "lcp_ms", "cls"):
+        value = stats[key]
+        if value is None:
+            coverage[key] = "NOT_MEASURED"
+        elif type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError(f"invalid browser metric {key}: {value!r}")
+        else:
+            coverage[key] = "MEASURED"
+    return coverage
+
+
 def measure(base, origin, page, viewport, theme):
     width, height, mobile = viewport
     args = ["--headless", "--disable-dev-shm-usage", "--disable-background-networking",
@@ -328,21 +344,30 @@ def measure(base, origin, page, viewport, theme):
                 or any(not item["width"] or item["url"] != origin + "assets/"
                        + item["stem"] + "-" + theme + ".svg" for item in images)):
             raise ValueError(f"browser image check failed: {images}")
-        stats.update({"page": page, "theme": theme, "viewport": [width, height],
+        coverage = paint_coverage(stats)
+        stats.update({"paint_coverage": coverage, "browser_cache_disabled": True,
+                      "network_throttled": False,
+                      "page": page, "theme": theme, "viewport": [width, height],
                       "mobile_viewport": mobile, "browser": session["capabilities"]["browserVersion"],
                       "scope": "public" if origin == PUBLIC else "loopback"})
         print("Browser performance: " + json.dumps(stats, sort_keys=True), flush=True)
         call("/url", {"url": target + "?a11y=skip"})
         check_accessibility(call, cdp, "ru" if page == "index.html" else "en", theme, origin, page)
+        return coverage
     finally:
         driver_request(base, prefix, method="DELETE")
 
 
 def run(origin):
+    coverage = []
     with chrome_driver() as base:
         for page in ("index.html", "en.html"):
             for viewport, theme in (((1440, 900, False), "dark"), ((390, 844, True), "light")):
-                measure(base, origin, page, viewport, theme)
+                coverage.append(measure(base, origin, page, viewport, theme))
+    measured = {key: sum(item[key] == "MEASURED" for item in coverage)
+                for key in ("fcp_ms", "lcp_ms", "cls")}
+    print("Paint metric coverage: " + json.dumps(
+        {"scenarios": len(coverage), "measured": measured}, sort_keys=True))
     print("Browser performance: 4/4 navigation and image checks; PASS")
     print("Accessibility: 4/4 targeted browser checks; PASS")
 
