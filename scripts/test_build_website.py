@@ -1,4 +1,6 @@
 import json
+import io
+from email.message import Message
 import shutil
 import tempfile
 import unittest
@@ -17,6 +19,53 @@ class WebsiteTests(unittest.TestCase):
     def setUp(self):
         self.rows = json.loads((site.ROOT / projects.SNAPSHOT).read_text(encoding="utf-8"))
         self.activity = json.loads((site.ROOT / releases.SNAPSHOT).read_text(encoding="utf-8"))
+
+    def test_public_canonical_homepage_verification(self):
+        outputs = site.assemble(site.ROOT, SHA)
+        expected = {site.PUBLIC + name: data for name, data in outputs.items()}
+        expected[site.PUBLIC] = outputs["index.html"]
+
+        class Response(io.BytesIO):
+            def __init__(self, data, mime, status=200):
+                super().__init__(data)
+                self.status = status
+                self.headers = Message()
+                self.headers["Content-Type"] = mime
+
+        def response(req, timeout):
+            url = req.full_url
+            self.assertEqual(timeout, 10)
+            mime = ("text/html; charset=utf-8" if url == site.PUBLIC or url.endswith(".html")
+                    else "image/svg+xml" if url.endswith(".svg")
+                    else "image/png" if url.endswith(".png") else "application/octet-stream")
+            return Response(expected[url], mime)
+
+        with patch.object(site, "build_opener") as opener:
+            opener.return_value.open.side_effect = response
+            site.verify_public(site.ROOT, SHA)
+            urls = [c.args[0].full_url for c in opener.return_value.open.call_args_list]
+            self.assertEqual(len(urls), 23)
+            self.assertEqual(set(urls), set(expected))
+
+        for fault in ("bytes", "extra", "mime", "status", "unavailable"):
+            def faulty(req, timeout):
+                if req.full_url != site.PUBLIC:
+                    return response(req, timeout)
+                if fault == "unavailable":
+                    raise OSError("unavailable")
+                return Response(
+                    b"wrong" if fault == "bytes" else outputs["index.html"] + b"x"
+                    if fault == "extra" else outputs["index.html"],
+                    "text/plain" if fault == "mime" else "text/html",
+                    302 if fault == "status" else 200)
+            with self.subTest(fault=fault), patch.object(site, "build_opener") as opener, \
+                    patch.object(site.time, "sleep") as sleep:
+                opener.return_value.open.side_effect = faulty
+                with self.assertRaises((ValueError, OSError)):
+                    site.verify_public(site.ROOT, SHA)
+                self.assertEqual(sum(c.args[0].full_url == site.PUBLIC
+                                     for c in opener.return_value.open.call_args_list), 6)
+                self.assertEqual(sleep.call_count, 5)
 
     def test_exact_deterministic_artifact(self):
         a = site.assemble(site.ROOT, SHA)
