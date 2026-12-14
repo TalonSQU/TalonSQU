@@ -43,10 +43,10 @@ IMAGE_SIZES = {"talonsqu": (1000, 240),
 COPY = {
     "ru": {
         "title": "AI-агенты и серверная разработка",
-        "lead": "Разрабатываю инструменты для управляемой работы AI-агентов, серверные приложения и API-интеграции. Мой фокус — автоматизация с явными критериями приёмки, тестами и воспроизводимой поставкой.",
+        "lead": "Разрабатываю AI-инструменты, серверные приложения и API-интеграции: автоматизирую повторяемые процессы, связываю сервисы и довожу изменения до проверяемого результата. В кейсах показываю решения, тесты и границы проверки.",
         "nav": ("Проекты", "Материалы", "Релизы"), "skip": "К содержанию",
         "language": "English", "light": "Светлая тема", "dark": "Тёмная тема",
-        "primary": "Смотреть проекты", "secondary": "Профиль GitHub",
+        "primary": "Смотреть проекты", "secondary": "Решения и результаты", "profile_cta": "Профиль GitHub",
         "system": ("Algorithm First", "Проверяемая архитектура", "Доказательная приёмка"),
         "metrics": ("Публичных проектов", "Релизов в выборке", "Языковые версии"),
         "featured": "Флагманские проекты",
@@ -88,10 +88,10 @@ COPY = {
     },
     "en": {
         "title": "AI agents & backend engineering",
-        "lead": "I build tools for controlled AI-agent workflows, backend applications, and API integrations. My focus is automation with explicit acceptance criteria, tests, and reproducible delivery.",
+        "lead": "I build AI tools, backend applications, and API integrations: automating repeatable processes, connecting services, and delivering verifiable changes. My case studies show the solutions, tests, and verification limits.",
         "nav": ("Projects", "Resources", "Releases"), "skip": "Skip to content",
         "language": "Русский", "light": "Light theme", "dark": "Dark theme",
-        "primary": "Explore projects", "secondary": "GitHub profile",
+        "primary": "Explore projects", "secondary": "Solutions and results", "profile_cta": "GitHub profile",
         "system": ("Algorithm First", "Verifiable architecture", "Evidence-based acceptance"),
         "metrics": ("Public projects", "Releases in sample", "Language versions"),
         "featured": "Featured projects",
@@ -256,7 +256,7 @@ def render(lang, rows, activity):
 <section class="hero"><div>
 <p class="eyebrow">Software Developer / AI Engineering / Backend / Automation</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
-<div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(GITHUB, c["secondary"], "button")}</div>
+<div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(doc_url("CASES", lang), c["secondary"], "button")}{anchor(GITHUB, c["profile_cta"], "button")}</div>
 </div><div class="identity">{picture("talonsqu", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>

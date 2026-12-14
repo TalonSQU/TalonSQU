@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.8
+
+- Made the portfolio introduction more concrete and added a direct path to solutions and results from the first screen while retaining project and GitHub links. Synchronized both languages and added route checks; no unconfirmed contact was published.
+
 ## v0.1.7
 
 - Added a separate read-only workflow to observe existing Pages deployments without manufacturing a failure, with an explicit SHA pair for manual runs and a scoped PR run. Preserved regular CI and release admission.

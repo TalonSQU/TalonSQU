@@ -275,6 +275,18 @@ class WebsiteTests(unittest.TestCase):
             self.assertNotIn("Engineering directions", page)
             self.assertNotIn("Инженерных направлений", page)
 
+    def test_case_study_entry_points(self):
+        for lang, suffix, label in (("ru", "", "Решения и результаты"),
+                                    ("en", ".en", "Solutions and results")):
+            page = site.render(lang, self.rows, self.activity)
+            hero = page.split('<div class="actions">', 1)[1].split("</div>", 1)[0]
+            self.assertIn(site.anchor("#projects", site.COPY[lang]["primary"], "button primary"), hero)
+            self.assertIn(site.anchor(site.doc_url("CASES", lang), label, "button"), hero)
+            self.assertIn(site.anchor(site.GITHUB, site.COPY[lang]["profile_cta"], "button"), hero)
+            for name in ("README", "PORTFOLIO"):
+                doc = (site.ROOT / (name + suffix + ".md")).read_text(encoding="utf-8")
+                self.assertIn(f"[{label}](CASES{suffix}.md)", doc)
+
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"

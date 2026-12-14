@@ -10,6 +10,8 @@ Static bilingual showcase without an application server, external fonts, analyti
 
 `scripts/build_website.py` creates only two HTML pages, CSS, JS, 14 SVG banners, a separate SVG favicon, one PNG social preview, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
 
+The first screen retains links to projects and the GitHub profile and adds a direct “Solutions and results” link to the matching language version of CASES. The site introduction and both portfolio introductions describe documented work: automation, integrations and verifiable changes. This is a path to evidence, not a contact channel; conversion improvement has not been measured.
+
 ## Search discoverability
 
 Both language pages contain self-referential absolute canonical URLs, reciprocal absolute hreflang links for ru and en, and x-default pointing to the Russian landing page. sitemap.xml lists the two canonical URLs. Open Graph and X card metadata reference a shared 1200×630 branded PNG (6,610 bytes), localized alternative text and page metadata. The preview uses the accepted dark palette and TalonSQU emblem. The build verifies dimensions, PNG header and exact SHA-256; public verification also checks MIME type and bytes. Actual preview rendering depends on the platform and its cache. The generator and tests validate metadata, and the public check verifies exact sitemap bytes. This establishes technical readiness for indexing, not a guarantee of inclusion or ranking. The shared host's root robots.txt is outside this repository's control.
