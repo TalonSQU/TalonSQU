@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.16
+
+- Added bounded request-path context for aborted loopback response writes while preserving the original exception and checks. Corrected the SVG count in the Russian journey documentation.
+
 ## v0.1.15
 
 - Added public absence checks for the two retired FlowParity SVGs: HTTP 404/410 only, no redirects, existing bounded retries and negative tests.

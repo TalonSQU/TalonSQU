@@ -15,11 +15,12 @@ import shutil
 import socket
 from statistics import median
 import subprocess
+import sys
 import threading
 import time
 from urllib.request import ProxyHandler, Request, build_opener
 
-from build_website import PUBLIC
+from build_website import OUTPUTS, PUBLIC
 from check_profile import CONTACT_URL, CONTACT_LABELS
 
 OPENER = build_opener(ProxyHandler({}))
@@ -320,17 +321,33 @@ def driver_request(base, path, payload=None, method=None):
         return json.load(response)["value"]
 
 
+class LoopbackHandler(SimpleHTTPRequestHandler):
+    """Serve the disposable local build and retain context for response aborts."""
+
+    def log_message(self, *_):
+        pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def copyfile(self, source, outputfile):
+        try:
+            return super().copyfile(source, outputfile)
+        except BrokenPipeError:
+            # Only known artifact paths are logged; no query, headers or body.
+            path = self.path.partition("?")[0]
+            if path != "/" and path not in {"/" + name for name in OUTPUTS}:
+                path = "UNEXPECTED_PATH"
+            print("Loopback response aborted: " + json.dumps(
+                {"path": path, "error": "BrokenPipeError"}, sort_keys=True),
+                file=sys.stderr, flush=True)
+            raise
+
+
 @contextmanager
 def local_site(directory):
-    class Handler(SimpleHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-        def end_headers(self):
-            self.send_header("Cache-Control", "no-store")
-            super().end_headers()
-
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory)) as server:
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(LoopbackHandler, directory=directory)) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:

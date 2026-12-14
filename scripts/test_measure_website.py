@@ -1,9 +1,52 @@
+import io
 import json
 import unittest
+from contextlib import redirect_stderr
+from http.server import SimpleHTTPRequestHandler
 
 from measure_website import (paint_coverage, rule_observed, summarize_lab,
-                             validate_theme_journey, validate_csp_probe, check_csp)
-from unittest.mock import Mock
+                             validate_theme_journey, validate_csp_probe, check_csp,
+                             LoopbackHandler)
+from unittest.mock import Mock, patch
+
+
+class LoopbackHandlerTests(unittest.TestCase):
+    def handler(self, path):
+        # Exercise only the copy hook, without binding a socket.
+        handler = object.__new__(LoopbackHandler)
+        handler.path = path
+        return handler
+
+    def test_normal_copy_is_unchanged(self):
+        handler = self.handler("/index.html")
+        source, target = io.BytesIO(b"payload"), io.BytesIO()
+        with redirect_stderr(io.StringIO()) as log:
+            handler.copyfile(source, target)
+        self.assertEqual(target.getvalue(), b"payload")
+        self.assertEqual(log.getvalue(), "")
+
+    def test_broken_pipe_keeps_original_error_and_only_known_path(self):
+        for path, expected in (("/index.html?private=do-not-log", "/index.html"),
+                               ("/unknown/private?secret=x", "UNEXPECTED_PATH"),
+                               ("/", "/")):
+            error = BrokenPipeError("simulated closed connection")
+            handler = self.handler(path)
+            with self.subTest(path=path), redirect_stderr(io.StringIO()) as log, \
+                    patch.object(SimpleHTTPRequestHandler, "copyfile", side_effect=error):
+                with self.assertRaises(BrokenPipeError) as raised:
+                    handler.copyfile(io.BytesIO(), io.BytesIO())
+                self.assertIs(raised.exception, error)
+                self.assertEqual(json.loads(log.getvalue().split(": ", 1)[1]),
+                                 {"error": "BrokenPipeError", "path": expected})
+
+    def test_unrelated_error_is_not_intercepted(self):
+        error = OSError("unrelated simulated error")
+        with redirect_stderr(io.StringIO()) as log, \
+                patch.object(SimpleHTTPRequestHandler, "copyfile", side_effect=error):
+            with self.assertRaises(OSError) as raised:
+                self.handler("/index.html").copyfile(io.BytesIO(), io.BytesIO())
+        self.assertIs(raised.exception, error)
+        self.assertEqual(log.getvalue(), "")
 
 
 class PaintCoverageTests(unittest.TestCase):
