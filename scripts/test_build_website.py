@@ -113,7 +113,7 @@ class WebsiteTests(unittest.TestCase):
     def test_content_security_policy_contract(self):
         for lang in ("ru", "en"):
             page = site.render(lang, self.rows, self.activity)
-            policy = '<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">'
+            policy = '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">'''
             self.assertIn(policy, page)
             for altered in (
                 page.replace(policy, "", 1),
