@@ -22,6 +22,9 @@ SHOWCASE_PAGES = {"SHOWCASE.md", "SHOWCASE.en.md"}
 PORTAL_URL = "https://talonsqu.github.io/21percent/"
 WEBSITE_URL = "https://talonsqu.github.io/TalonSQU/"
 WEBSITE_LINK_PAGES = {"README.md", "README.en.md", "WEBSITE.md", "WEBSITE.en.md"}
+CONTACT_URL = "https://vk.ru/talonsqu_dev"
+CONTACT_LABELS = {"ru": "Обсудить проект в ВК", "en": "Discuss a project on VK"}
+CONTACT_PAGES = PORTFOLIOS | {"CASES.md", "CASES.en.md"}
 SHOWCASE_IMAGES = {
     "https://raw.githubusercontent.com/TalonSQU/YAPLIX/bfacc2a3ca8b032935ad5b5b1f8786f8afc4ad71/docs/images/create-desktop.png":
         ("f10f03c4db39bb89f2a4be8a030ddf6d336f11dd", 123098, 1440, 1000, 800),
@@ -57,7 +60,7 @@ def canonical(path):
 
 def safe_external(url):
     p = urlsplit(url)
-    return (url in SHOWCASE_EXTERNAL or url == WEBSITE_URL or
+    return (url in SHOWCASE_EXTERNAL or url in {WEBSITE_URL, CONTACT_URL} or
             (p.scheme == "https" and p.netloc in HOSTS
              and not p.query and not p.fragment))
 
@@ -336,6 +339,11 @@ def validate(root):
                     errors.append(f"{doc.relative_to(root)}: missing website documentation navigation")
             if doc.relative_to(root).as_posix() in WEBSITE_LINK_PAGES and WEBSITE_URL not in links(body):
                 errors.append(f"{doc.relative_to(root)}: missing public website link")
+            relative = doc.relative_to(root).as_posix()
+            if relative in CONTACT_PAGES:
+                label = CONTACT_LABELS["en" if doc.name.endswith(".en.md") else "ru"]
+                if links(body).count(CONTACT_URL) != 1 or f"[{label}]({CONTACT_URL})" not in body:
+                    errors.append(f"{relative}: missing or duplicate business contact")
             for link in links(body):
                 try:
                     if link.startswith("#"):
@@ -347,6 +355,8 @@ def validate(root):
                             raise ValueError("showcase URL outside showcase page")
                         if link == WEBSITE_URL and doc.relative_to(root).as_posix() not in WEBSITE_LINK_PAGES:
                             raise ValueError("website URL outside allowed pages")
+                        if link == CONTACT_URL and relative not in CONTACT_PAGES:
+                            raise ValueError("business contact outside allowed pages")
                         external.add(link)
                         normalized.append(link)
                     else:
@@ -409,7 +419,8 @@ def validate(root):
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if (req.full_url in SHOWCASE_EXTERNAL or newurl in SHOWCASE_EXTERNAL
-                or WEBSITE_URL in (req.full_url, newurl) or not safe_external(newurl)):
+                or WEBSITE_URL in (req.full_url, newurl)
+                or CONTACT_URL in (req.full_url, newurl) or not safe_external(newurl)):
             raise URLError("redirect outside allowed public URLs")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -439,7 +450,7 @@ def main():
     parser.add_argument("--external", action="store_true")
     parser.add_argument("--showcase-external", action="store_true")
     parser.add_argument("--external-before-deploy", action="store_true",
-                        help="Check public links except the website awaiting this deployment")
+                        help="Check public links; defer own site and observe the business contact separately")
     args = parser.parse_args()
     errors, urls, docs, assets = validate(args.root)
     print(f"Documents: {docs}; SVG: {assets}; unique external URLs: {len(urls)}")
@@ -447,8 +458,15 @@ def main():
         if args.external:
             targets = urls
         elif args.external_before_deploy:
-            targets = urls - {WEBSITE_URL}
+            targets = urls - {WEBSITE_URL, CONTACT_URL}
             print("Website HTTP check: DEFERRED to verify-website after deployment")
+            if CONTACT_URL in urls:
+                observations = check_external({CONTACT_URL})
+                if observations:
+                    for observation in observations:
+                        print("Business contact observation (non-gating): " + observation)
+                else:
+                    print("Business contact HTTP response: OK (identity and messaging not tested)")
         else:
             targets = urls & SHOWCASE_EXTERNAL
         errors.extend(check_external(targets))

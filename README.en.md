@@ -12,6 +12,8 @@
 
 I build AI tools, backend applications, and API integrations: automating repeatable processes, connecting services, and delivering verifiable changes. My case studies show the solutions, tests, and verification limits.
 
+**[Discuss a project on VK](https://vk.ru/talonsqu_dev)**
+
 [Developer website](https://talonsqu.github.io/TalonSQU/) · [Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Solutions and results](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)

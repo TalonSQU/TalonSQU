@@ -142,6 +142,11 @@ def anchor(url, label, cls=""):
     return f'<a href="{e(url)}"' + (f' class="{e(cls)}"' if cls else "") + f'>{e(label)}</a>'
 
 
+def contact_anchor(lang):
+    return (f'<a href="{check_profile.CONTACT_URL}" class="button primary" '
+            f'referrerpolicy="no-referrer">{e(check_profile.CONTACT_LABELS[lang])}</a>')
+
+
 def picture(stem, alt):
     # Explicit theme override is implemented by the local theme script below; default is system preference.
     width, height = IMAGE_SIZES[stem]
@@ -256,7 +261,7 @@ def render(lang, rows, activity):
 <section class="hero"><div>
 <p class="eyebrow">Software Developer / AI Engineering / Backend / Automation</p>
 <h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p>
-<div class="actions">{anchor("#projects", c["primary"], "button primary")}{anchor(doc_url("CASES", lang), c["secondary"], "button")}{anchor(GITHUB, c["profile_cta"], "button")}</div>
+<div class="actions">{contact_anchor(lang)}{anchor("#projects", c["primary"], "button")}{anchor(doc_url("CASES", lang), c["secondary"], "button")}</div>
 </div><div class="identity">{picture("talonsqu", "TalonSQU — Engineering portfolio")}<div class="system">{system}</div></div></section>
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
@@ -270,7 +275,7 @@ def render(lang, rows, activity):
 <section class="section"><p class="eyebrow">04 / Engineering principles</p><h2>{e(c["principles_title"])}</h2>
 <div class="principles">{principles}</div></section>
 </main><footer><div class="wrap foot"><span>TalonSQU · AI Engineering / Backend / Automation</span>
-<span>{anchor(PROFILE, c["source"])} · {anchor("#top", c["top"])}</span></div></footer>
+<span>{anchor(GITHUB, c["profile_cta"])} · {anchor(PROFILE, c["source"])} · {anchor("#top", c["top"])}</span></div></footer>
 </body></html>
 """
 
@@ -300,6 +305,11 @@ class SiteParser(HTMLParser):
         attrs = dict(pairs)
         if len(attrs) != len(pairs):
             raise ValueError("duplicate HTML attribute")
+        if check_profile.CONTACT_URL in attrs.values():
+            if tag != "a" or attrs != {"href": check_profile.CONTACT_URL,
+                                        "class": "button primary",
+                                        "referrerpolicy": "no-referrer"}:
+                raise ValueError("unexpected business contact attributes")
         if any(k.startswith("on") or k == "style" for k in attrs):
             raise ValueError("unexpected inline active content")
         if tag in {"iframe", "object", "embed", "form", "base", "style", "audio", "video", "track"}:
@@ -419,7 +429,11 @@ def validate_page(page, lang):
         raise ValueError("missing or duplicate favicon")
     if set(parser.images) != set(IMAGE_SIZES):
         raise ValueError("missing website picture")
+    if parser.urls.count(check_profile.CONTACT_URL) != 1 or contact_anchor(lang) not in page:
+        raise ValueError("missing or duplicate business contact")
     for url in parser.urls:
+        if url == check_profile.CONTACT_URL:
+            continue
         if url.startswith("#"):
             if url[1:] not in parser.ids:
                 raise ValueError("missing page fragment")

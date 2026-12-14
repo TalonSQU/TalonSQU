@@ -20,6 +20,7 @@ import time
 from urllib.request import ProxyHandler, Request, build_opener
 
 from build_website import PUBLIC
+from check_profile import CONTACT_URL, CONTACT_LABELS
 
 OPENER = build_opener(ProxyHandler({}))
 
@@ -208,7 +209,7 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
     def focus():
         return execute("""const a=document.activeElement, s=getComputedStyle(a);
           return {id:a.id, href:a.getAttribute('href'), theme:a.hasAttribute('data-theme-toggle'),
-                  label:a.getAttribute('aria-label'), visible:a.matches(':focus-visible'),
+                  label:a.getAttribute('aria-label'), text:a.textContent.trim(), visible:a.matches(':focus-visible'),
                   outline:parseFloat(s.outlineWidth), clip:s.clipPath};""")
 
     cdp("Emulation.setEmulatedMedia", {"features": [
@@ -274,6 +275,12 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
             or min(other_palette["text_min"], other_palette["button_min"]) < 4.5
             or min(other_palette["control_min"], other_palette["focus_min"]) < 3):
         raise ValueError(f"alternate theme contrast failed: {other_palette}")
+    key("Tab")
+    active = focus()
+    if (active["href"] != CONTACT_URL or active["text"] != CONTACT_LABELS[lang]
+            or not active["visible"] or active["outline"] < 3):
+        raise ValueError(f"business contact keyboard focus failed: {active}")
+    # Do not activate the link: external messaging is owner-attested, not a browser CI action.
     cdp("Emulation.setDeviceMetricsOverride",
         {"width": 320, "height": 720, "deviceScaleFactor": 1, "mobile": True})
     for scale in ("100%", "200%"):
@@ -300,7 +307,7 @@ def check_accessibility(call, cdp, lang, theme, origin, page):
     check_theme_journey(call, cdp, lang, theme, origin, page)
     print("Accessibility: " + json.dumps({"lang": lang, "theme": theme,
           "palette": palette, "alternate_theme": other_palette,
-          "keyboard": "PASS", "theme_enter_space": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
+          "keyboard": "PASS", "contact_focus": "PASS", "theme_enter_space": "PASS", "skip_link": "PASS", "reflow_320": "PASS",
           "text_resize_200": "PASS", "text_spacing": "PASS",
           "scope": "public" if origin == PUBLIC else "loopback"}, sort_keys=True), flush=True)
 

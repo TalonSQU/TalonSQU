@@ -87,4 +87,4 @@ Five examples of engineering decisions: problem, approach, observed outcome, and
 
 [Architecture and limitations (RU)](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.md) · [EN](https://github.com/TalonSQU/TalonSQU/blob/1d3061f31d40fda6a3a7d10325d2fd167b5c412f/WEBSITE.en.md) · [CI run 42](https://github.com/TalonSQU/TalonSQU/actions/runs/48340388580) · [Failure 38](https://github.com/TalonSQU/TalonSQU/actions/runs/48309347040) · [Fix 39](https://github.com/TalonSQU/TalonSQU/actions/runs/48315057080) · [Failure 40](https://github.com/TalonSQU/TalonSQU/actions/runs/48317589751) · [Fix 41](https://github.com/TalonSQU/TalonSQU/actions/runs/48338970046)
 
-[Back to case index](#engineering-case-studies) · [Portfolio overview](README.en.md)
+[Discuss a project on VK](https://vk.ru/talonsqu_dev) · [Back to case index](#engineering-case-studies) · [Portfolio overview](README.en.md)

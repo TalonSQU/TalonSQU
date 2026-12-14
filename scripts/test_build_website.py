@@ -280,12 +280,26 @@ class WebsiteTests(unittest.TestCase):
                                     ("en", ".en", "Solutions and results")):
             page = site.render(lang, self.rows, self.activity)
             hero = page.split('<div class="actions">', 1)[1].split("</div>", 1)[0]
-            self.assertIn(site.anchor("#projects", site.COPY[lang]["primary"], "button primary"), hero)
+            self.assertIn(site.anchor("#projects", site.COPY[lang]["primary"], "button"), hero)
             self.assertIn(site.anchor(site.doc_url("CASES", lang), label, "button"), hero)
-            self.assertIn(site.anchor(site.GITHUB, site.COPY[lang]["profile_cta"], "button"), hero)
+            self.assertIn(site.contact_anchor(lang), hero)
+            self.assertIn(site.anchor(site.GITHUB, site.COPY[lang]["profile_cta"]), page.split("<footer>", 1)[1])
             for name in ("README", "PORTFOLIO"):
                 doc = (site.ROOT / (name + suffix + ".md")).read_text(encoding="utf-8")
                 self.assertIn(f"[{label}](CASES{suffix}.md)", doc)
+
+    def test_business_contact_contract(self):
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            anchor = site.contact_anchor(lang)
+            self.assertIn(anchor, page)
+            for changed in (page.replace(anchor, "", 1),
+                            page.replace(anchor, anchor + anchor, 1),
+                            page.replace(anchor, anchor.replace('referrerpolicy="no-referrer"', 'target="_blank"'), 1),
+                            page.replace(anchor, anchor.replace("vk.ru/talonsqu_dev", "vk.ru/talonsqu"), 1),
+                            page.replace(anchor, anchor.replace(site.check_profile.CONTACT_LABELS[lang], "Click"), 1)):
+                with self.subTest(lang=lang), self.assertRaises(ValueError):
+                    site.validate_page(changed, lang)
 
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
