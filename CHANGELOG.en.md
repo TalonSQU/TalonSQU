@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.6
+
+- Added 16 actual CSP enforcement checks across four loopback Chrome scenarios and three regression tests for evidence validation. Preserved the existing policy, public build and stack.
+
 ## v0.1.5
 
 - Added a check for the unchanged CSP and its placement, rejected meta redirects and inline style elements. Added negative scenarios for both languages; visual design, browser policy and dependencies are unchanged.

@@ -414,6 +414,72 @@ def summarize_lab(samples):
     return result
 
 
+CSP_PROBE = """
+const done = arguments[arguments.length - 1], target = arguments[0];
+const events = [], root = document.documentElement;
+const listener = e => events.push({directive:e.effectiveDirective, blocked:e.blockedURI,
+                                    disposition:e.disposition, trusted:e.isTrusted});
+document.addEventListener('securitypolicyviolation', listener);
+const script = document.createElement('script'), style = document.createElement('style');
+window.__cspProbeExecuted = false;
+script.textContent = 'window.__cspProbeExecuted = true';
+style.textContent = ':root { --csp-probe-marker: executed; }';
+(async () => {
+    document.head.append(script, style);
+    const img = new Image();
+    const imageLoaded = new Promise(resolve => {
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    });
+    const fetched = fetch(target).then(() => true, () => false);
+    const timeout = new Promise(resolve => setTimeout(() => resolve(null), 3000));
+    const [image, connect] = await Promise.race([
+        Promise.all([imageLoaded, fetched]), timeout
+    ]) || [null, null];
+    const expected = new Set(['script-src-elem','style-src-elem','img-src','connect-src']);
+    for (let n = 0; n < 20 && ![...expected].every(d => events.some(e => e.directive === d)); n++) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    return {script_executed:window.__cspProbeExecuted,
+            style_applied:getComputedStyle(root).getPropertyValue('--csp-probe-marker').trim() !== '',
+            image_loaded:image, fetch_resolved:connect, events};
+})().then(result => done(result), error => done({error:String(error)})).finally(() => {
+    document.removeEventListener('securitypolicyviolation', listener);
+    script.remove(); style.remove(); delete window.__cspProbeExecuted;
+});
+"""
+
+
+def validate_csp_probe(result, target):
+    """Require the blocked effect AND browser-originated enforcing evidence."""
+    outcomes = ("script_executed", "style_applied", "image_loaded", "fetch_resolved")
+    if not isinstance(result, dict) or any(result.get(key) is not False for key in outcomes):
+        raise ValueError(f"CSP operation not demonstrably blocked: {result}")
+    events = result.get("events", [])
+    expected = {"script-src-elem": "inline", "style-src-elem": "inline",
+                "img-src": "data", "connect-src": target}
+    for directive, blocked in expected.items():
+        if not any(event.get("directive") == directive and event.get("blocked") == blocked
+                   and event.get("disposition") == "enforce" and event.get("trusted") is True
+                   for event in events):
+            raise ValueError(f"missing enforced CSP evidence for {directive}: {events}")
+
+
+def check_csp(call, origin, page):
+    # All active probes are restricted to our disposable loopback browser.
+    if not origin.startswith("http://127.0.0.1:"):
+        raise ValueError("CSP probes require loopback")
+    call("/url", {"url": origin + page + "?csp=probe"})
+    target = origin + "theme.js?csp_probe=1"
+    result = call("/execute/async", {"script": CSP_PROBE, "args": [target]})
+    validate_csp_probe(result, target)
+    print("CSP enforcement: " + json.dumps({
+        "page": page, "scope": "loopback", "inline_script": "PASS",
+        "inline_style": "PASS", "data_image": "PASS", "connect": "PASS"
+    }, sort_keys=True), flush=True)
+
+
 def measure(base, origin, page, viewport, theme, *, lab=False, throttled=False):
     width, height, mobile = viewport
     args = ["--headless", "--disable-dev-shm-usage", "--disable-background-networking",
@@ -483,6 +549,8 @@ def measure(base, origin, page, viewport, theme, *, lab=False, throttled=False):
         print("Browser performance: " + json.dumps(stats, sort_keys=True), flush=True)
         call("/url", {"url": target + "?a11y=skip"})
         check_accessibility(call, cdp, "ru" if page == "index.html" else "en", theme, origin, page)
+        if origin != PUBLIC:
+            check_csp(call, origin, page)
         return coverage
     finally:
         driver_request(base, prefix, method="DELETE")
@@ -501,6 +569,8 @@ def run(origin):
     print("Browser performance: 4/4 navigation and image checks; PASS")
     print("Accessibility: 4/4 targeted browser checks; PASS")
     print("Theme journey: 4/4 persistence and script fallback checks; PASS")
+    if origin != PUBLIC:
+        print("CSP enforcement: 16/16 blocked operations with trusted events; PASS")
 
 
 def run_mobile_lab(origin):
