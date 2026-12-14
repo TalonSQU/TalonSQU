@@ -283,6 +283,8 @@ class SiteParser(HTMLParser):
         self.lang = None
         self.h1 = 0
         self.in_head = False
+        self.csp = []
+        self.resource_seen = False
         self.canonicals = []
         self.alternates = []
         self.open_graph = []
@@ -300,10 +302,18 @@ class SiteParser(HTMLParser):
             raise ValueError("duplicate HTML attribute")
         if any(k.startswith("on") or k == "style" for k in attrs):
             raise ValueError("unexpected inline active content")
-        if tag in {"iframe", "object", "embed", "form", "base"}:
+        if tag in {"iframe", "object", "embed", "form", "base", "style", "audio", "video", "track"}:
             raise ValueError("unexpected HTML element")
         if tag == "head":
             self.in_head = True
+        if tag == "meta" and "http-equiv" in attrs:
+            if (not self.in_head or self.resource_seen or
+                    attrs != {"http-equiv": "Content-Security-Policy",
+                              "content": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"}):
+                raise ValueError("unexpected or late HTTP-equivalent metadata")
+            self.csp.append(attrs["content"])
+        if tag in {"link", "script", "img", "source", "style", "audio", "video", "track"}:
+            self.resource_seen = True
         if tag == "link" and attrs.get("rel") == "icon":
             if not self.in_head or attrs != {"rel": "icon", "type": "image/svg+xml",
                                              "href": "favicon.svg", "sizes": "any"}:
@@ -379,6 +389,8 @@ def validate_page(page, lang):
     parser = SiteParser()
     parser.feed(page)
     parser.close()
+    if len(parser.csp) != 1:
+        raise ValueError("missing or duplicate content security policy")
     if parser.schema_parts is not None or parser.schema_blocks != [schema_json(lang)]:
         raise ValueError("incorrect structured profile data")
     if parser.lang != lang or parser.h1 != 1 or not {"main", "top", "projects", "library", "activity"} <= parser.ids:

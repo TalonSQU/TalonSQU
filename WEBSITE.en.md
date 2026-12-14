@@ -16,7 +16,7 @@ Both language pages contain self-referential absolute canonical URLs, reciprocal
 
 ## Structured data
 
-Each HTML page contains one inert Schema.org JSON-LD block of type ProfilePage, with Person as its main entity and a WebSite relation. The TalonSQU name and verified GitHub profile link match visible content; person and website identifiers are shared across languages, while page title, description and URL are localized. The markup adds no personal contact details, real name, employer, ratings or unverified achievements. The validator requires exact JSON-LD content and rejects duplicate or substituted data and unexpected scripts. CSP is unchanged. Search engine support for the markup does not guarantee a rich result.
+Each HTML page contains one inert Schema.org JSON-LD block of type ProfilePage, with Person as its main entity and a WebSite relation. The TalonSQU name and verified GitHub profile link match visible content; person and website identifiers are shared across languages, while page title, description and URL are localized. The markup adds no personal contact details, real name, employer, ratings or unverified achievements. The validator requires exact JSON-LD content and rejects duplicate or substituted data and unexpected scripts. CSP is unchanged. The builder requires exactly one matching meta CSP in head before links and resource elements, rejects missing, weakened, duplicate or late policies, other http-equiv metadata (including refresh), and inline style elements. This is a static contract check, not proof of all browser security properties; meta CSP does not support frame-ancestors. Search engine support for the markup does not guarantee a rich result.
 
 ## Performance
 

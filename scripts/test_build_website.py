@@ -110,6 +110,24 @@ class WebsiteTests(unittest.TestCase):
                 with self.subTest(lang=lang, altered=altered[:80]), self.assertRaises(ValueError):
                     site.validate_page(altered, lang)
 
+    def test_content_security_policy_contract(self):
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            policy = '<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">'
+            self.assertIn(policy, page)
+            for altered in (
+                page.replace(policy, "", 1),
+                page.replace(policy, policy + policy, 1),
+                page.replace("script-src 'self'", "script-src *", 1),
+                page.replace(policy, "", 1).replace("</head>", policy + "</head>", 1),
+                page.replace(policy, "", 1).replace("</body>", policy + "</body>", 1),
+                page.replace("</head>", '<meta http-equiv="refresh" content="0;url=https://github.com/TalonSQU"></head>', 1),
+                page.replace("</head>", '<style>body{display:none}</style></head>', 1),
+            ):
+                with self.subTest(lang=lang, altered=altered[:150]):
+                    with self.assertRaises(ValueError):
+                        site.validate_page(altered, lang)
+
     def test_social_preview(self):
         artifact = site.assemble(site.ROOT, SHA)
         data = artifact[site.SOCIAL_PATH]
