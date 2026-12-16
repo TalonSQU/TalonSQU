@@ -140,7 +140,7 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 <!-- public-stats:start -->
 ## 05 / Public portfolio in numbers
 
-**Projects: 5** · Primary repository language (GitHub): Python: 4 · TypeScript: 1.
+**Projects: 4** · Primary repository language (GitHub): Python: 3 · TypeScript: 1.
 
 | Project | Primary language | Last push (UTC) |
 | --- | --- | --- |
