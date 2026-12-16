@@ -63,7 +63,7 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 ## 02 / Other public projects
 
 - [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) — read-only T-Invest API tooling: exact arithmetic, account-scope validation and CLI.
-- [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — structured goals, scope, and acceptance criteria for Codex.
+- ScopeAnchor is now a [task-contract component of TESSERA](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md), not a separate project.
 
 ## 03 / Engineering competencies
 
@@ -79,7 +79,7 @@ Algorithm First: deterministic tools for repeatable operations, AI for research 
 
 ## 05 / Public portfolio in numbers
 
-The showcase covers five public projects. A snapshot of primary languages and push dates is checked automatically through GitHub Actions; these are repository metadata, not skill ratings.
+The showcase covers four public projects. A snapshot of primary languages and push dates is checked automatically through GitHub Actions; these are repository metadata, not skill ratings.
 
 [Detailed projects, evidence, engineering workflow, and statistics →](PORTFOLIO.en.md)
 

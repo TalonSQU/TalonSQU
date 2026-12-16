@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.20
+
+- Moved ScopeAnchor into the TESSERA presentation as a Repository Workflow task-contract component; reduced the showcase to four independent projects and aligned source links, statistics, site and regression checks. Original Git history backed up and restored independently; native activation remains unverified.
+
 ## v0.1.19
 
 - Added the owner-supplied public Bing Webmaster Tools verification meta tag to both language pages, retaining the Google tag and strict validation of both. Bing ownership, indexing and API access require separate confirmation.

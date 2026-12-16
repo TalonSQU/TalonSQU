@@ -30,15 +30,16 @@ SOCIAL_SIZE = (1200, 630)
 SOCIAL_SHA256 = "5aacdac9885f12e856c06a586b4bb7563eff8990ebaa14e023da3531c52bebd5"
 SOCIAL_ALT = {"ru": "TalonSQU — инженерное портфолио, фирменная эмблема на тёмном фоне",
               "en": "TalonSQU — engineering portfolio, brand emblem on a dark background"}
-DISPLAY_ORDER = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor")
+DISPLAY_ORDER = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit")
 SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
-                                    "scopeanchor", "21percent")))
+                                    "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
 OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH} | {
     "assets/" + name for name in ASSETS}
-# Former standalone FlowParity cards must not remain publicly served.
-RETIRED_PATHS = ("assets/projects/flowparity-dark.svg", "assets/projects/flowparity-light.svg")
+# Retired standalone project cards must not remain publicly served.
+RETIRED_PATHS = ("assets/projects/flowparity-dark.svg", "assets/projects/flowparity-light.svg",
+                 "assets/projects/scopeanchor-dark.svg", "assets/projects/scopeanchor-light.svg")
 MAX_BYTES = 160_000
 MAX_PAGE_BYTES = 45_000
 MAX_CRITICAL_BYTES = 32_000
@@ -77,7 +78,7 @@ COPY = {
         "source": "Исходники сайта", "top": "К началу",
         "projects": (
             ("TESSERA", "AI-agent infrastructure", "Agent Skills для аудита, микроверсий, Git/CI, очистки и функциональной приёмки.",
-             "В текущем каталоге семь навыков, включая FlowParity для UX-приёмки. Автоматическая активация не проверена.",
+             "Каталог от 14.12.2026 включает семь навыков, в том числе FlowParity. ScopeAnchor интегрирован в Repository Workflow; автоматическая активация не проверена.",
              "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
             ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта.",
              "Документирована генерация через Ollama Cloud и отдельная проверка SQLite/HTML. Не все модели и устройства проверены.",
@@ -85,8 +86,6 @@ COPY = {
             ("tinvest-devkit", "Financial API tooling", "Read-only инструментарий T-Invest API: Decimal, account scope, ограниченная пагинация.",
              "CI для 61ceddf: тесты и wheel на Windows/Ubuntu; не проверка реального брокерского счёта.",
              "/tinvest-devkit/actions/runs/41541475722"),
-            ("ScopeAnchor", "Task contracts", "Формализация целей, границ и критериев приёмки Codex.",
-             "Структура задания; автоматическая активация требует проверки в клиенте.", "/ScopeAnchor/blob/main/README.md"),
             ("21%", "Educational platform", "SIGNAL ROOM и MAXIMUS: портал финансового клуба Школы 21 и облачный Telegram-бот.",
              "Опубликован v0.2.0: лента, Mini App, MATRIX и OASIS; ARENA и ZION в планах.", "/21percent/releases/tag/v0.2.0"))
     },
@@ -120,7 +119,7 @@ COPY = {
         "source": "Website source", "top": "Back to top",
         "projects": (
             ("TESSERA", "AI-agent infrastructure", "Agent Skills for auditing, microversions, Git/CI, cleanup and functional acceptance.",
-             "The current catalog has seven skills, including FlowParity for UX acceptance. Automatic activation remains unverified.",
+             "The 14 December 2026 catalog includes seven skills, including FlowParity. ScopeAnchor is integrated into Repository Workflow; automatic activation remains unverified.",
              "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
             ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export.",
              "Ollama Cloud generation and a separate SQLite/HTML check documented. Not all models and devices verified.",
@@ -128,8 +127,6 @@ COPY = {
             ("tinvest-devkit", "Financial API tooling", "Read-only T-Invest API tooling: Decimal, account scope and bounded pagination.",
              "CI for 61ceddf: tests and wheel builds on Windows/Ubuntu; no live brokerage account verification.",
              "/tinvest-devkit/actions/runs/41541475722"),
-            ("ScopeAnchor", "Task contracts", "Structured goals, scope and acceptance criteria for Codex.",
-             "Task contract structure; automatic activation requires client verification.", "/ScopeAnchor/blob/main/README.md"),
             ("21%", "Educational platform", "SIGNAL ROOM and MAXIMUS: School 21 finance club portal and cloud-hosted Telegram bot.",
              "Published v0.2.0: feed, Mini App, MATRIX and OASIS; ARENA and ZION are planned.", "/21percent/releases/tag/v0.2.0"))
     }

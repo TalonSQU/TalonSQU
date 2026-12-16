@@ -78,17 +78,17 @@ class ProfileTests(unittest.TestCase):
             with (self.root / ("ECOSYSTEM" + suffix)).open("a", encoding="utf-8") as f:
                 labels = ("TalonSQU", "Engineering tools" if en else "Инструменты разработки",
                           "Applied projects" if en else "Прикладные проекты",
-                          "TESSERA", "ScopeAnchor", "YAPLIX", "tinvest-devkit", "21%")
+                          "TESSERA", "YAPLIX", "tinvest-devkit", "21%")
                 f.write("\n" + chr(96)*3 + "mermaid\ngraph TD\n")
-                for node, label in zip("ABCDEGHI", labels):
+                for node, label in zip("ABCDGHI", labels):
                     f.write(f'    {node}["{label}"]\n')
-                for edge in ("A --> B", "A --> C", "B --> D", "B --> E",
+                for edge in ("A --> B", "A --> C", "B --> D",
                              "C --> G", "C --> H", "C --> I"):
                     f.write(f"    {edge}\n")
                 f.write(chr(96)*3 + "\n")
                 for page in ("README", "PORTFOLIO", "ACTIVITY", "CASES"):
                     f.write(f"[{page}]({page}{suffix})\n")
-                for project in ("TESSERA", "ScopeAnchor", "YAPLIX",
+                for project in ("TESSERA", "YAPLIX",
                                 "tinvest-devkit", "21percent"):
                     f.write(f"[{project}](https://github.com/TalonSQU/{project})\n")
 
@@ -145,7 +145,9 @@ class ProfileTests(unittest.TestCase):
     def test_retired_project_links_rejected(self):
         for url in ("https://github.com/TalonSQU/FlowParity",
                     "https://github.com/talonsqu/flowparity/blob/main/README.md",
-                    "https://github.com/TalonSQU/FlowParity/releases/tag/v0.0.1"):
+                    "https://github.com/TalonSQU/FlowParity/releases/tag/v0.0.1",
+                    "https://github.com/TalonSQU/ScopeAnchor",
+                    "https://github.com/talonsqu/scopeanchor/blob/main/README.md"):
             self.assertFalse(safe_external(url))
         self.assertTrue(safe_external("https://github.com/TalonSQU/TESSERA/tree/main/skills/flow-parity"))
 

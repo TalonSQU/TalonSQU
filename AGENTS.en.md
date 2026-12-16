@@ -43,15 +43,15 @@ Before deployment, the website's own URL is checked structurally; the verify-web
 
 ## Public statistics
 
-- `data/public-projects.json` is the metadata snapshot of the five featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. Local `--refresh` retrieves public metadata anonymously. In CI, `scripts/refresh_public.py --collect` uses the short-lived built-in GitHub Actions token with `contents: read` only in the read-only job; fixed HTTPS GETs without redirects, checking public visibility of all five projects first. Only bounded JSON, not the token, passes to the write job; `--apply` validates both snapshots before writing. No PAT or new secrets are required. Do not edit generated blocks manually.
+- `data/public-projects.json` is the metadata snapshot of the five featured public projects; `scripts/public_stats.py` checks both generated full portfolio blocks. Local `--refresh` retrieves public metadata anonymously. In CI, `scripts/refresh_public.py --collect` uses the short-lived built-in GitHub Actions token with `contents: read` only in the read-only job; fixed HTTPS GETs without redirects, checking public visibility of all four projects first. Only bounded JSON, not the token, passes to the write job; `--apply` validates both snapshots before writing. No PAT or new secrets are required. Do not edit generated blocks manually.
 - Refresh on main pushes, manual runs and the weekly schedule; only trusted main after successful checks may publish changed data as `github-actions[bot]`. Writes are limited to PORTFOLIO.md, PORTFOLIO.en.md, ACTIVITY.md, ACTIVITY.en.md and the two JSON snapshots, with no force push. Do not publish a new snapshot on API failure or create a commit when unchanged. Do not expose private repositories or interpret push dates or primary languages as personal contribution ratings.
 
 ## Engineering activity and cases
 
-- [ACTIVITY.md](ACTIVITY.md) and [ACTIVITY.en.md](ACTIVITY.en.md) contain an automatically refreshed sample of published GitHub Releases from five public projects; `scripts/release_activity.py` bounds the sample and checks metadata, URLs, release type, and bilingual blocks. Do not add standalone tags, drafts, or unverified achievements.
+- [ACTIVITY.md](ACTIVITY.md) and [ACTIVITY.en.md](ACTIVITY.en.md) contain an automatically refreshed sample of published GitHub Releases from four public projects; `scripts/release_activity.py` bounds the sample and checks metadata, URLs, release type, and bilingual blocks. Do not add standalone tags, drafts, or unverified achievements.
 - [CASES.md](CASES.md) and [CASES.en.md](CASES.en.md) are engineering case studies with exact public sources, attribution, and evidence boundaries. Update manually only with verified data; do not infer new outcomes from push dates or releases.
 
-- [ECOSYSTEM.md](ECOSYSTEM.md) and [ECOSYSTEM.en.md](ECOSYSTEM.en.md) map the thematic directions of the five public projects. Arrows mean grouping only; do not add unverified dependencies. When the showcase changes, update the map, text links, and regression checks together.
+- [ECOSYSTEM.md](ECOSYSTEM.md) and [ECOSYSTEM.en.md](ECOSYSTEM.en.md) map the thematic directions of the four public projects. Arrows mean grouping only; do not add unverified dependencies. When the showcase changes, update the map, text links, and regression checks together.
 
 - [SHOWCASE.md](SHOWCASE.md) and [SHOWCASE.en.md](SHOWCASE.en.md) contain demonstrations from primary public sources. Do not copy binary screenshots or fabricate interfaces; record source version, viewport type, and limitations. Replacing screenshots requires inspection of the originals and coordinated updates to exact URLs, blob SHAs, dimensions, and tests.
 

@@ -28,7 +28,7 @@ Both files are editable static 1000 × 240 SVGs, without scripts, external fonts
 
 ## Project cards
 
-Five cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the overview and full portfolio pages. The geometric icons are original, with no third-party logos. Three flagship cards are integrated into outcome blocks on the overview; the five-card grid remains in the full portfolio. Graphics do not replace text and evidence. The flagship cards use distinct geometric motifs: TESSERA's modular grid, the 21% percent symbol, and YAPLIX's pixel form. The other cards retain their original motifs. Short technical subtitles are shared across languages. TESSERA has an accent border; overview cards are 440 px wide and scale through GitHub. Essential information and limitations remain in text even at narrow image widths.
+Four cards in `projects/` link directly to the respective public repositories. Each has a dark and light SVG variant, 440 × 112. Project names are not translated; text alternatives are localized in the overview and full portfolio pages. The geometric icons are original, with no third-party logos. Three flagship cards are integrated into outcome blocks on the overview; the five-card grid remains in the full portfolio. Graphics do not replace text and evidence. The flagship cards use distinct geometric motifs: TESSERA's modular grid, the 21% percent symbol, and YAPLIX's pixel form. The other cards retain their original motifs. Short technical subtitles are shared across languages. TESSERA has an accent border; overview cards are 440 px wide and scale through GitHub. Essential information and limitations remain in text even at narrow image widths.
 
 | Project | Dark theme | Light theme |
 | --- | --- | --- |
@@ -36,7 +36,6 @@ Five cards in `projects/` link directly to the respective public repositories. E
 | 21% | [SVG](projects/21percent-dark.svg) | [SVG](projects/21percent-light.svg) |
 | YAPLIX | [SVG](projects/yaplix-dark.svg) | [SVG](projects/yaplix-light.svg) |
 | tinvest-devkit | [SVG](projects/tinvest-devkit-dark.svg) | [SVG](projects/tinvest-devkit-light.svg) |
-| ScopeAnchor | [SVG](projects/scopeanchor-dark.svg) | [SVG](projects/scopeanchor-light.svg) |
 
 ## Maintenance
 

@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md)
 
-Five public projects share an engineering approach while addressing different problems. The map shows thematic membership: arrows represent grouping, not technical dependencies, API calls, or data transfers.
+Four public projects share an engineering approach while addressing different problems. The map shows thematic membership: arrows represent grouping, not technical dependencies, API calls, or data transfers.
 
 ## Engineering directions
 
@@ -14,14 +14,12 @@ graph TD
     B["Engineering tools"]
     C["Applied projects"]
     D["TESSERA"]
-    E["ScopeAnchor"]
     G["YAPLIX"]
     H["tinvest-devkit"]
     I["21%"]
     A --> B
     A --> C
     B --> D
-    B --> E
     C --> G
     C --> H
     C --> I
@@ -33,8 +31,7 @@ graph TD
 
 | Project | Engineering problem |
 | --- | --- |
-| [TESSERA](https://github.com/TalonSQU/TESSERA) | Portable Agent Skills: auditing, microversioning, Git/CI, and safe cleanup. Includes [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) for functional acceptance. |
-| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Formalizing goals, task scope, acceptance criteria, and stop conditions. |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | Portable Agent Skills: auditing, microversioning, Git/CI, and safe cleanup. Includes [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) for functional acceptance. Includes [ScopeAnchor](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md) for task contracts. |
 
 **Applied projects**
 
@@ -55,6 +52,6 @@ These principles describe a professional approach, not a claim that every projec
 
 ## Map boundaries
 
-The projects are independent. FlowParity is now a TESSERA skill, not an independent repository. Its inclusion does not establish automatic invocation or mandatory enforcement in a particular agent client. The financial focus shared by tinvest-devkit and 21% does not mean the portal uses a live brokerage API. YAPLIX is a team project; attribution is recorded in its repository. Consult each project's primary sources for its current status and limitations.
+The projects are independent. FlowParity is a TESSERA skill; ScopeAnchor is an optional Repository Workflow component. Neither is counted as a separate project. Its inclusion does not establish automatic invocation or mandatory enforcement in a particular agent client. The financial focus shared by tinvest-devkit and 21% does not mean the portal uses a live brokerage API. YAPLIX is a team project; attribution is recorded in its repository. Consult each project's primary sources for its current status and limitations.
 
 [Portfolio overview](README.en.md)

@@ -69,7 +69,7 @@ class RefreshTests(unittest.TestCase):
                                   "published_at": "2026-02-01T00:00:00Z",
                                   "prerelease": False}]
         self.assertEqual(set(refresh.apply(self.root, json.dumps(self.data))), refresh.FILES)
-        self.assertEqual(projects.check(self.root), 5)
+        self.assertEqual(projects.check(self.root), 4)
         self.assertEqual(releases.check(self.root), 1)
         self.assertEqual((self.root / "README.md").read_text(), "Overview\n")
 
