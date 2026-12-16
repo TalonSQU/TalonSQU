@@ -4,7 +4,7 @@
 
 [Portfolio overview](README.en.md) · [Full portfolio](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Case studies](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md)
 
-Actual interfaces, usage examples, and primary evidence for the five public projects. YAPLIX screenshots come from the published source repository and are pinned to a specific commit. CLI and skill examples are not simulated successful runs.
+Actual interfaces, usage examples, and primary evidence for the four public projects. YAPLIX screenshots come from the published source repository and are pinned to a specific commit. CLI and skill examples are not simulated successful runs.
 
 ## YAPLIX — from idea to browser game
 
@@ -56,11 +56,11 @@ The published Python example constructs a read-only client from settings, calls 
 
 This is a source code demonstration; CI does not establish live brokerage account verification.
 
-## ScopeAnchor — structure a task
+## TESSERA / ScopeAnchor — structure a task
 
 The export error example turns a request into a contract: goal, scope, non-goals, invariants, acceptance criteria, tests, stop conditions, and reporting.
 
-[Complete task example](https://github.com/TalonSQU/ScopeAnchor/blob/cf03dd8a7f68d4409194e3574816f955b930fdb6/examples/complete-task.md)
+[Complete task example](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/examples/complete-task.md)
 
 The example illustrates contract structure, not an actual repair or automatic skill invocation.
 

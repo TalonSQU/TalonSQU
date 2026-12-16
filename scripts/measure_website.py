@@ -129,7 +129,7 @@ def validate_theme_journey(state, expected_url, lang, scheme, explicit):
             or state["hidden"] != (not explicit)
             or state["display"] == "none" and explicit
             or state["display"] != "none" and not explicit
-            or state["projects"] != 5 or not state["main_visible"]
+            or state["projects"] != 4 or not state["main_visible"]
             or state["scroll"] > state["client"] + 1):
         raise ValueError(f"theme/navigation journey failed: {state}")
 
@@ -155,7 +155,7 @@ def check_theme_journey(call, cdp, lang, theme, origin, page):
             scroll:r.scrollWidth,client:r.clientWidth};""")
         validate_theme_journey(state, expected_url, expected_lang, scheme, explicit)
         images = call("/execute/async", {"script": LOAD_IMAGES, "args": []})
-        if (not isinstance(images, list) or len(images) != 6
+        if (not isinstance(images, list) or len(images) != 5
                 or any(not item["width"] or item["url"] != origin + "assets/"
                        + item["stem"] + "-" + scheme + ".svg" for item in images)):
             raise ValueError(f"theme journey images failed: {images}")
@@ -554,7 +554,7 @@ def measure(base, origin, page, viewport, theme, *, lab=False, throttled=False):
             raise ValueError(f"browser page check failed: {stats}")
         if not lab:
             images = call("/execute/async", {"script": LOAD_IMAGES, "args": []})
-            if (not isinstance(images, list) or len(images) != 6
+            if (not isinstance(images, list) or len(images) != 5
                     or any(not item["width"] or item["url"] != origin + "assets/"
                            + item["stem"] + "-" + theme + ".svg" for item in images)):
                 raise ValueError(f"browser image check failed: {images}")

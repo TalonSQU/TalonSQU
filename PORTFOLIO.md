@@ -31,9 +31,6 @@
     <td width="50%"><a href="https://github.com/TalonSQU/YAPLIX"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/yaplix-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/yaplix-light.svg"><img src="assets/projects/yaplix-dark.svg" alt="Репозиторий YAPLIX" width="100%"></picture></a></td>
     <td width="50%"><a href="https://github.com/TalonSQU/tinvest-devkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/tinvest-devkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tinvest-devkit-light.svg"><img src="assets/projects/tinvest-devkit-dark.svg" alt="Репозиторий tinvest-devkit" width="100%"></picture></a></td>
   </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/TalonSQU/ScopeAnchor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/scopeanchor-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/scopeanchor-light.svg"><img src="assets/projects/scopeanchor-dark.svg" alt="Репозиторий ScopeAnchor" width="100%"></picture></a></td>
-  </tr>
 </table>
 
 Выберите карточку, чтобы открыть репозиторий. Подробнее о проектах — ниже.
@@ -46,6 +43,7 @@
 
 - Переносимые инструкции, алгоритмические скрипты, автоматизированные проверки и независимое версионирование навыков.
 - Актуальный каталог (14.12.2026): семь навыков, включая [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) для разрешённых пользовательских сценариев и функциональной приёмки. Структурная проверка не заменяет тестирование приложения. [Снимок каталога](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
+- ScopeAnchor интегрирован как опциональный [контракт задачи](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md) внутри Repository Workflow; прежние команды реестра решений и нативная активация не входят в эту приёмку.
 - Первый неизменяемый публичный релиз `v0.1.1` (9 декабря 2026 года): четыре навыка, архив каталога и опубликованные метаданные SHA-256. Guarded Run/Stop, production update/rollback, автоматическая активация и реальное удаление остаются экспериментальными.
 - В документации зафиксирована приёмка сценария TD17 в Windows Codex CLI; полная автоматическая активация навыков не подтверждена.
 - Для тега `v0.0.21` подтверждены сборка каталога, GitHub attestation и независимая проверка SHA-256. Это историческое доказательство поставки конкретной версии, а не заявление о готовности текущего релиза.
@@ -89,10 +87,6 @@
 
 [Границы безопасности](https://github.com/TalonSQU/tinvest-devkit/blob/main/docs/SECURITY.md) · [Результаты CI](https://github.com/TalonSQU/tinvest-devkit/actions/runs/41541475722)
 
-### [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) — формализация инженерных задач
-
-Навык Codex и автономный Python CLI для определения цели, границ, критериев приёмки и условий остановки. Рекомендации по расходу вычислительных ресурсов носят консультативный характер.
-
 ---
 
 ## 03 / Инженерные компетенции
@@ -101,7 +95,7 @@
 
 | Направление | Практическое применение |
 | --- | --- |
-| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
+| **AI Engineering и автоматизация**<br>Python · Agent Skills · LLM API | Навыки для AI-агентов, формализация задач и управляемая генерация контента. [TESSERA](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [ScopeAnchor](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md) · [YAPLIX](https://github.com/TalonSQU/YAPLIX) |
 | **Backend и хранение данных**<br>TypeScript · Node.js · Hono · REST API · SQL · SQLite | Серверные API, конвейер генерации, хранение и повторное открытие версий. [Архитектура YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/architecture.md) |
 | **Финансовые интеграции**<br>Python · T-Invest SDK · Decimal | Типизированные модели, точная арифметика, проверка области счёта и доступ только для чтения. [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) |
 | **Тестирование и UX-приёмка**<br>pytest · Playwright · Node.js | Изолированные браузерные проверки, регрессионные тесты и фиксация критериев приёмки. [Проверки YAPLIX](https://github.com/TalonSQU/YAPLIX/blob/main/docs/submission-verification.md) · [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) |
@@ -153,7 +147,6 @@ graph TD
 | [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-14 |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-11 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-14 |
-| [ScopeAnchor](https://github.com/TalonSQU/ScopeAnchor) | Python | 2026-11-02 |
 | [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-14 |
 
 Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.

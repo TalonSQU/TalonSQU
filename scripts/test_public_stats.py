@@ -24,7 +24,7 @@ class PublicStatsTests(unittest.TestCase):
                                           encoding="utf-8")
 
     def test_check(self):
-        self.assertEqual(stats.check(self.root), 5)
+        self.assertEqual(stats.check(self.root), 4)
 
     def test_no_change(self):
         with patch.object(stats, "collect", return_value=self.rows):
@@ -34,7 +34,7 @@ class PublicStatsTests(unittest.TestCase):
         self.rows[0]["last_push_utc"] = "2026-02-01"
         with patch.object(stats, "collect", return_value=self.rows):
             self.assertEqual(set(stats.refresh(self.root)), {stats.SNAPSHOT, "PORTFOLIO.md", "PORTFOLIO.en.md"})
-        self.assertEqual(stats.check(self.root), 5)
+        self.assertEqual(stats.check(self.root), 4)
         for name in ("PORTFOLIO.md", "PORTFOLIO.en.md"):
             self.assertTrue((self.root / name).read_text(encoding="utf-8").endswith("\nAfter\n"))
 
@@ -44,7 +44,7 @@ class PublicStatsTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 stats.refresh(self.root)
         self.assertEqual((self.root / stats.SNAPSHOT).read_bytes(), before)
-        self.assertEqual(stats.check(self.root), 5)
+        self.assertEqual(stats.check(self.root), 4)
 
     def test_private_rejected(self):
         with self.assertRaises(ValueError):

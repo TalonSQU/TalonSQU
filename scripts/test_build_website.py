@@ -113,8 +113,8 @@ class WebsiteTests(unittest.TestCase):
         b = site.assemble(site.ROOT, SHA)
         self.assertEqual(a, b)
         self.assertEqual(set(a), site.OUTPUTS)
-        self.assertEqual(len(a), 20)
-        self.assertFalse(any("flowparity-" in name for name in a))
+        self.assertEqual(len(a), 18)
+        self.assertFalse(any(any(slug in name for slug in ("flowparity-", "scopeanchor-")) for name in a))
         self.assertLessEqual(sum(map(len, a.values())), site.MAX_BYTES)
         manifest = json.loads(a["build.json"])
         self.assertEqual(manifest["source"], SHA)
@@ -143,8 +143,11 @@ class WebsiteTests(unittest.TestCase):
             page = site.render(lang, self.rows, self.activity)
             parser = site.validate_page(page, lang)
             self.assertEqual(parser.lang, lang)
-            self.assertEqual(page.count('<article class="project'), 5)
+            self.assertEqual(page.count('<article class="project'), 4)
             self.assertNotIn(site.GITHUB + "/FlowParity", page)
+            self.assertNotIn(site.GITHUB + "/ScopeAnchor", page)
+            self.assertNotIn("assets/projects/scopeanchor-", page)
+            self.assertIn("ScopeAnchor", page)
             self.assertNotIn("assets/projects/flowparity-", page)
             self.assertIn("FlowParity", page)
             self.assertIn('class="grid secondary-grid"', page)
@@ -155,7 +158,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertIn("en.html" if lang == "ru" else "index.html", parser.urls)
 
     def test_flagship_order_and_project_identity(self):
-        expected = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit", "ScopeAnchor")
+        expected = ("TESSERA", "21percent", "YAPLIX", "tinvest-devkit")
         self.assertEqual(set(expected), set(projects.PROJECTS))
         for lang, suffix in (("ru", ".md"), ("en", ".en.md")):
             page = site.render(lang, self.rows, self.activity)
@@ -376,7 +379,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(len(report), 4)
         for row in report:
             self.assertEqual(row["critical_resources"], 5)
-            self.assertEqual(row["full_resources"], 10)
+            self.assertEqual(row["full_resources"], 9)
             self.assertLessEqual(row["critical_bytes"], site.MAX_CRITICAL_BYTES)
             self.assertLessEqual(row["full_bytes"], site.MAX_PAGE_BYTES)
             self.assertEqual(row["full_bytes"] - row["critical_bytes"], sum(
@@ -389,9 +392,9 @@ class WebsiteTests(unittest.TestCase):
         for lang, page_name in (("ru", "index.html"), ("en", "en.html")):
             page = artifact[page_name].decode("utf-8")
             parser = site.validate_page(page, lang)
-            self.assertEqual(len(parser.images), 6)
+            self.assertEqual(len(parser.images), 5)
             self.assertEqual(parser.images["talonsqu"]["fetchpriority"], "high")
-            self.assertEqual(sum(img["loading"] == "lazy" for img in parser.images.values()), 5)
+            self.assertEqual(sum(img["loading"] == "lazy" for img in parser.images.values()), 4)
             for altered in (page.replace('width="1000"', 'width="1"', 1),
                             page.replace('loading="lazy"', 'loading="eager"', 1),
                             page.replace('height="112"', '', 1),
@@ -421,7 +424,7 @@ class WebsiteTests(unittest.TestCase):
             parser = site.validate_page(page, lang)
             self.assertTrue(parser.main_focus)
             labels = [site.COPY[lang]["evidence"] + ": " + name
-                      for name in ("TESSERA", "21%", "YAPLIX", "tinvest-devkit", "ScopeAnchor")]
+                      for name in ("TESSERA", "21%", "YAPLIX", "tinvest-devkit")]
             self.assertEqual(parser.evidence_labels, labels)
             first, second = ('aria-label="' + label + '"' for label in labels[:2])
             swapped = page.replace(first, 'aria-label="temporary"', 1).replace(second, first, 1)
@@ -475,11 +478,11 @@ class WebsiteTests(unittest.TestCase):
     def test_changed_data_and_prerelease(self):
         rows = [dict(row) for row in self.rows]
         rows[0]["last_push_utc"] = "2026-01-02"
-        feed = [{"project": "ScopeAnchor", "tag": "v0.0.9", "published_at": "2026-01-02T00:00:00Z",
+        feed = [{"project": "YAPLIX", "tag": "v0.0.9", "published_at": "2026-01-02T00:00:00Z",
                  "prerelease": True}]
         page = site.render("en", rows, feed)
         self.assertIn("2026-01-02", page)
-        self.assertIn("ScopeAnchor v0.0.9", page)
+        self.assertIn("YAPLIX v0.0.9", page)
         self.assertIn("Prerelease", page)
         self.assertNotIn("21percent v0.1.0", page)
 
