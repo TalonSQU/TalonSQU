@@ -1,4 +1,4 @@
-"""Owner-run Windows collector. No network without explicit collect --live.
+"""Owner-run Windows collector. No network without explicit --live.
 
 Manual import accepts an already authorized refresh credential from a local
 terminal. It does not obtain consent, prove granted scope or revoke old grants.
@@ -19,6 +19,7 @@ import warnings
 from search_visibility import InvalidObservation, _day, _timestamp
 from search_visibility_api import ReadFailure
 from search_visibility_oauth import refresh_access
+from search_visibility_consent import authorize_google
 from search_visibility_report import PROVIDERS, _prior, _window, collect_provider, report_state
 from search_visibility_store import (
     StoreFailure, _SCOPES, _entry, _identity, _set_current_owner, _tree, _validate, open_store,
@@ -35,7 +36,8 @@ _CODES = frozenset({
     "INVALID_STORE_RECORD", "INVALID_STORE_SLOT", "STORE_INSIDE_GIT",
     "RUN_LOCKED", "LOCK_FAILED", "SECRET_TERMINAL_REQUIRED",
     "EXISTING_CREDENTIALS", "INVALID_PERIOD", "INVALID_PREVIOUS_REPORT",
-    "TLS_KEY_LOG_FORBIDDEN",
+    "TLS_KEY_LOG_FORBIDDEN", "CONSENT_LISTENER_FAILED", "CONSENT_BROWSER_FAILED",
+    "CONSENT_DENIED", "CONSENT_TIMEOUT", "CONSENT_REFRESH_MISSING",
 })
 
 
@@ -170,6 +172,31 @@ def collect_local(store, provider, end, now, *, live=False, bing_candidate=False
     return record
 
 
+def authorize_local_google(store, client_id, client_secret, *, replace=False):
+    """Caller holds the lock; a new explicit consent may change an old grant."""
+    _validate("google", "credentials", {"provider": "google", "scope": _SCOPES["google"],
+              "client_id": client_id, "client_secret": client_secret, "refresh_token": "not-issued"})
+    if (store.load("google", "credentials") is not None or
+            store.load("google", "guard") is not None) and not replace:
+        raise StoreFailure("EXISTING_CREDENTIALS")
+    _mark(store, "google", "PENDING")
+    credential = authorize_google(client_id, client_secret)
+    _validate("google", "credentials", credential)
+    store.save("google", "credentials", credential)
+    _mark(store, "google", "READY")
+
+
+def _client_fields():
+    if not sys.stdin.isatty() or not sys.stderr.isatty():
+        raise StoreFailure("SECRET_TERMINAL_REQUIRED")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            return getpass.getpass("Desktop client ID: "), getpass.getpass("Desktop client secret: ")
+        except (getpass.GetPassWarning, EOFError):
+            raise StoreFailure("SECRET_TERMINAL_REQUIRED") from None
+
+
 def _credential(provider):
     if not sys.stdin.isatty() or not sys.stderr.isatty():
         raise StoreFailure("SECRET_TERMINAL_REQUIRED")
@@ -191,6 +218,10 @@ def main():
     imp = commands.add_parser("import", help="locally import an authorized credential")
     imp.add_argument("provider", choices=PROVIDERS)
     imp.add_argument("--replace", action="store_true", help="explicit reauthorization replacement")
+    auth = commands.add_parser("authorize", help="Google desktop browser consent")
+    auth.add_argument("provider", choices=("google",))
+    auth.add_argument("--live", action="store_true")
+    auth.add_argument("--replace", action="store_true")
     run = commands.add_parser("collect")
     run.add_argument("provider", choices=PROVIDERS)
     run.add_argument("--end", required=True, help="provider's complete date, YYYY-MM-DD")
@@ -202,7 +233,7 @@ def main():
     args = parser.parse_args()
     try:
         _runtime()
-        if args.action == "collect" and not args.live:
+        if args.action in ("collect", "authorize") and not args.live:
             raise ReadFailure("LIVE_NOT_ENABLED")
         if args.action == "show" and (not args.show_private or not sys.stdout.isatty()):
             raise StoreFailure("SECRET_TERMINAL_REQUIRED")
@@ -213,6 +244,10 @@ def main():
         store = open_store(enabled=True)
         with _lock(store):
             _acl()
+            if args.action == "authorize":
+                authorize_local_google(store, *_client_fields(), replace=args.replace)
+                print("CREDENTIAL_STORED")
+                return 0
             if args.action == "import":
                 install_credential(store, args.provider, _credential(args.provider), replace=args.replace)
                 print("CREDENTIAL_STORED")
