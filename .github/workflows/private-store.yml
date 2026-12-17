@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'scripts/search_visibility_store.py'
+      - 'scripts/search_visibility_oauth.py'
+      - 'scripts/test_search_visibility_oauth.py'
+      - 'scripts/search_visibility_acl.psm1'
+      - 'scripts/test_search_visibility_acl.ps1'
       - 'scripts/test_search_visibility_store.py'
       - '.github/workflows/private-store.yml'
   workflow_dispatch:
@@ -18,3 +22,8 @@ jobs:
           persist-credentials: false
       - name: Synthetic DPAPI fixture tests only
         run: python -B -m unittest discover -s scripts -p test_search_visibility_store.py -v
+      - name: Synthetic ACL fixture only
+        shell: pwsh
+        run: ./scripts/test_search_visibility_acl.ps1
+      - name: Synthetic OAuth fixtures only
+        run: python -B -m unittest discover -s scripts -p test_search_visibility_oauth.py -v

@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.27
+
+- Added Windows private-directory checks and explicitly enabled provisioning with current-user and SYSTEM ACLs, without modifying unsafe existing ACLs. Added Google/Bing OAuth refresh candidates with fixed endpoints, no automatic replay and rotated refresh-token persistence before access-token use. Bing requires separate opt-in and live verification; initial consent, cross-run locking and scheduling remain unconnected.
+
 ## v0.1.26
 
 - Added a candidate Windows DPAPI CurrentUser store for OAuth credentials and reports: separate encrypted records, size bounds, path checks and file replacement without plaintext files. Synthetic Windows checks; directory provisioning, ACLs, OAuth and scheduling remain separate stages.
