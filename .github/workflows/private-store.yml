@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/search_visibility_store.py'
       - 'scripts/search_visibility_local.py'
+      - 'scripts/search_visibility_schedule.psm1'
+      - 'scripts/test_search_visibility_schedule.ps1'
+      - 'scripts/test_search_visibility_daily.py'
       - 'scripts/search_visibility_consent.py'
       - 'scripts/test_search_visibility_consent.py'
       - 'scripts/test_search_visibility_local.py'
@@ -35,3 +38,8 @@ jobs:
         run: python -B -m unittest discover -s scripts -p test_search_visibility_local.py -v
       - name: Synthetic browser consent fixtures only
         run: python -B -m unittest discover -s scripts -p test_search_visibility_consent.py -v
+      - name: Synthetic daily fixtures only
+        run: python -B -m unittest discover -s scripts -p test_search_visibility_daily.py -v
+      - name: Native task definition fixture only
+        shell: pwsh
+        run: ./scripts/test_search_visibility_schedule.ps1
