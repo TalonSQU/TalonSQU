@@ -147,7 +147,7 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 | [TESSERA](https://github.com/TalonSQU/TESSERA) | Python | 2026-12-17 |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | TypeScript | 2026-12-11 |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-17 |
-| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-16 |
+| [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-17 |
 
 Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
 <!-- public-stats:end -->
