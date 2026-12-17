@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.25
+
+- Combined independent Google/Bing 7- and 28-day reports, sitemap/page observations, in-memory retention of the last successful snapshot on failure, explicit STALE state and report age. The 36-hour threshold is a proposed local daily-collection policy, not a provider SLA. Storage, OAuth and scheduling are not connected.
+
 ## v0.1.24
 
 - Added read-only sitemap and two-page observations for Google/Bing: exact URLs, separate Google index snapshots and Bing crawl metadata, no index-membership inference from sitemap counts. Synthetic acceptance only; live API and private delivery unverified.
