@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.29
+
+- Added initial Google system-browser consent: 127.0.0.1 loopback, PKCE S256, state, exact scope and site verification before encrypted persistence. Bing browser flow is not enabled: local redirect and state/PKCE support are unverified. No live OAuth was performed.
+
 ## v0.1.28
 
 - Integrated local execution: explicit store provisioning, hidden interactive import of already-issued OAuth credentials, single-host lock, encrypted pre-refresh guard and report persistence. Uncertain refresh blocks replay until explicit reauthorization replacement. Actual initial consent and scheduling remain unverified.

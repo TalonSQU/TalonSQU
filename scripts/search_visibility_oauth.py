@@ -51,6 +51,11 @@ def _exchange(provider, credentials):
             "refresh_token": credentials["refresh_token"]}
     if credentials["client_secret"]:
         form["client_secret"] = credentials["client_secret"]
+    return _post_form(provider, form)
+
+
+def _post_form(provider, form):
+    """Fixed OAuth endpoint, one attempt, never log raw provider errors."""
     request = Request(_ENDPOINTS[provider], method="POST",
                       data=urlencode(form).encode("ascii"),
                       headers={"Content-Type": "application/x-www-form-urlencoded",
