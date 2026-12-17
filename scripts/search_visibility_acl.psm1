@@ -80,6 +80,11 @@ function Initialize-PrivateTree([string]$Base, [bool]$Apply) {
             if (-not $Apply) { throw 'STORE_NOT_PROVISIONED' }
             # Create with protected ACL, rather than briefly inheriting broad rights.
             [void][IO.FileSystemAclExtensions]::CreateDirectory((New-PrivateAcl), $dir)
+            # Some Windows creation paths use the token's default owner.
+            # Only assign ownership on the newly created directory.
+            $createdAcl = Get-Acl -LiteralPath $dir
+            $createdAcl.SetOwner([Security.Principal.WindowsIdentity]::GetCurrent().User)
+            Set-Acl -LiteralPath $dir -AclObject $createdAcl
         }
         Assert-PlainDirectory $dir
         Assert-PrivateAcl $dir $true

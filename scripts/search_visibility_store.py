@@ -65,6 +65,44 @@ def _dpapi(data, entropy, encrypt):
             kernel.LocalFree(outgoing.pbData)
 
 
+def _set_current_owner(path):
+    """NTFS default owner may be the token's group; pin new files to user SID."""
+    if os.name != "nt":
+        return
+    adv = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+    kernel.CloseHandle.restype = ctypes.c_int
+    adv.OpenProcessToken.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+                                     ctypes.POINTER(ctypes.c_void_p)]
+    adv.OpenProcessToken.restype = ctypes.c_int
+    adv.GetTokenInformation.argtypes = [ctypes.c_void_p, ctypes.c_int,
+                                        ctypes.c_void_p, ctypes.c_uint32,
+                                        ctypes.POINTER(ctypes.c_uint32)]
+    adv.GetTokenInformation.restype = ctypes.c_int
+    adv.SetNamedSecurityInfoW.argtypes = [ctypes.c_wchar_p, ctypes.c_int,
+                                         ctypes.c_uint32, ctypes.c_void_p,
+                                         ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+    adv.SetNamedSecurityInfoW.restype = ctypes.c_uint32
+    handle = ctypes.c_void_p()
+    if not adv.OpenProcessToken(kernel.GetCurrentProcess(), 8, ctypes.byref(handle)):
+        raise StoreFailure("STORE_OWNER_FAILED")
+    try:
+        size = ctypes.c_uint32()
+        adv.GetTokenInformation(handle, 1, None, 0, ctypes.byref(size))
+        if not ctypes.sizeof(ctypes.c_void_p) <= size.value <= 65536:
+            raise StoreFailure("STORE_OWNER_FAILED")
+        data = ctypes.create_string_buffer(size.value)
+        if not adv.GetTokenInformation(handle, 1, data, size.value, ctypes.byref(size)):
+            raise StoreFailure("STORE_OWNER_FAILED")
+        sid = ctypes.cast(data, ctypes.POINTER(ctypes.c_void_p))[0]
+        if not sid or adv.SetNamedSecurityInfoW(str(path), 1, 1, sid, None, None, None):
+            raise StoreFailure("STORE_OWNER_FAILED")
+    finally:
+        kernel.CloseHandle(handle)
+
+
 def _entry(path, directory=False, missing_ok=False):
     try:
         info = path.lstat()
@@ -159,6 +197,7 @@ class _Store:
                 stream.write(cipher)
                 stream.flush()
                 os.fsync(stream.fileno())
+            _set_current_owner(temp)
             _tree(path.parent)
             current = _entry(path, missing_ok=True)
             if ((old is None) != (current is None)
