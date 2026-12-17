@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.30
+
+- Added daily local collection and explicit Windows task registration with readiness preflight, current-user execution, no overlapping instances and no existing-task replacement. One read-only 5xx retry without OAuth replay; defer 429 until the next run. UTC date minus four days is a conservative policy, not proof of completeness. Live scheduling and API remain unverified.
+
 ## v0.1.29
 
 - Added initial Google system-browser consent: 127.0.0.1 loopback, PKCE S256, state, exact scope and site verification before encrypted persistence. Bing browser flow is not enabled: local redirect and state/PKCE support are unverified. No live OAuth was performed.

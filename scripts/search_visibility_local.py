@@ -7,13 +7,14 @@ a crash may block a safe credential, intentionally. No auto-replay.
 """
 import argparse
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import getpass
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 import warnings
 
 from search_visibility import InvalidObservation, _day, _timestamp
@@ -38,6 +39,7 @@ _CODES = frozenset({
     "EXISTING_CREDENTIALS", "INVALID_PERIOD", "INVALID_PREVIOUS_REPORT",
     "TLS_KEY_LOG_FORBIDDEN", "CONSENT_LISTENER_FAILED", "CONSENT_BROWSER_FAILED",
     "CONSENT_DENIED", "CONSENT_TIMEOUT", "CONSENT_REFRESH_MISSING",
+    "SCHEDULE_NOT_READY",
 })
 
 
@@ -135,7 +137,8 @@ def _failure(provider, end, now, prior, code):
             "provider_freshness": "NOT_VERIFIED", "error": code, "retry_eligible": False}
 
 
-def collect_local(store, provider, end, now, *, live=False, bing_candidate=False):
+def collect_local(store, provider, end, now, *, live=False, bing_candidate=False,
+                  retry_transient=False):
     """Caller holds the lock. Save a pending marker BEFORE OAuth."""
     if live is not True:
         raise ReadFailure("LIVE_NOT_ENABLED")
@@ -162,6 +165,15 @@ def collect_local(store, provider, end, now, *, live=False, bing_candidate=False
         else:
             _mark(store, provider, "READY")
             record = collect_provider(provider, token, end, now, previous=prior, live=True)
+            # Retry a read-only 5xx once using the same access token, never refresh.
+            # Rate limits are deferred to the next run; no Retry-After guessing.
+            if (retry_transient and record["error"] == "SERVER_ERROR"
+                    and record.get("retry_eligible") is True):
+                time.sleep(2)
+                record = collect_provider(provider, token, end, now, previous=prior, live=True)
+                record["read_attempts"] = 2
+            else:
+                record["read_attempts"] = 1
             if record["error"] in ("AUTH_REJECTED", "FORBIDDEN", "PROPERTY_NOT_VERIFIED", "WRONG_SITE",
                                    "WRONG_OR_AMBIGUOUS_SITE"):
                 _mark(store, provider, "BLOCKED")
@@ -170,6 +182,37 @@ def collect_local(store, provider, end, now, *, live=False, bing_candidate=False
     record = _failure(provider, end, now, prior, code)
     store.save(provider, "report", record)
     return record
+
+
+def daily_end(now):
+    """Conservative candidate date: UTC date minus four calendar days.
+
+    This is not a completeness assertion or provider timezone conversion.
+    Google finalized data and Bing provider offsets still govern interpretation.
+    """
+    _timestamp(now)
+    return (now.astimezone(timezone.utc).date() - timedelta(days=4)).isoformat()
+
+
+def schedule_ready(store, provider, now, *, bing_candidate=False):
+    """Require a recent observed report and a ready grant before registration.
+
+    This does not substitute for owner reconciliation or prove provider freshness.
+    """
+    if provider not in PROVIDERS:
+        raise ReadFailure("UNKNOWN_PROVIDER")
+    if provider == "bing" and not bing_candidate:
+        raise ReadFailure("BING_REFRESH_NOT_ENABLED")
+    guard = store.load(provider, "guard")
+    credential = store.load(provider, "credentials")
+    report = store.load(provider, "report")
+    if (guard is None or guard.get("state") != "READY" or credential is None
+            or report is None or report.get("error") is not None
+            or report.get("state") != "OBSERVED"
+            or report_state(report, now)["state"] != "OBSERVED"):
+        raise StoreFailure("SCHEDULE_NOT_READY")
+    _validate(provider, "credentials", credential)
+    return True
 
 
 def authorize_local_google(store, client_id, client_secret, *, replace=False):
@@ -227,13 +270,20 @@ def main():
     run.add_argument("--end", required=True, help="provider's complete date, YYYY-MM-DD")
     run.add_argument("--live", action="store_true")
     run.add_argument("--bing-candidate", action="store_true")
+    daily = commands.add_parser("daily", help="scheduled daily read, conservative date")
+    daily.add_argument("provider", choices=PROVIDERS)
+    daily.add_argument("--live", action="store_true")
+    daily.add_argument("--bing-candidate", action="store_true")
+    ready = commands.add_parser("schedule-ready", help="local registration preflight")
+    ready.add_argument("provider", choices=PROVIDERS)
+    ready.add_argument("--bing-candidate", action="store_true")
     view = commands.add_parser("show")
     view.add_argument("provider", choices=PROVIDERS)
     view.add_argument("--show-private", action="store_true")
     args = parser.parse_args()
     try:
         _runtime()
-        if args.action in ("collect", "authorize") and not args.live:
+        if args.action in ("collect", "authorize", "daily") and not args.live:
             raise ReadFailure("LIVE_NOT_ENABLED")
         if args.action == "show" and (not args.show_private or not sys.stdout.isatty()):
             raise StoreFailure("SECRET_TERMINAL_REQUIRED")
@@ -252,6 +302,11 @@ def main():
                 install_credential(store, args.provider, _credential(args.provider), replace=args.replace)
                 print("CREDENTIAL_STORED")
                 return 0
+            if args.action == "schedule-ready":
+                schedule_ready(store, args.provider, datetime.now(timezone.utc),
+                               bing_candidate=args.bing_candidate)
+                print("SCHEDULE_READY")
+                return 0
             if args.action == "show":
                 record = store.load(args.provider, "report")
                 if record is None:
@@ -260,8 +315,11 @@ def main():
                 print(json.dumps({"age": report_state(record, datetime.now(timezone.utc)),
                                   "report": record}, indent=2, ensure_ascii=True))
                 return 0
-            record = collect_local(store, args.provider, args.end, datetime.now(timezone.utc),
-                                   live=args.live, bing_candidate=args.bing_candidate)
+            now = datetime.now(timezone.utc)
+            end = daily_end(now) if args.action == "daily" else args.end
+            record = collect_local(store, args.provider, end, now,
+                                   live=args.live, bing_candidate=args.bing_candidate,
+                                   retry_transient=True)
             print(record["state"] + (":" + record["error"] if record["error"] else ""))
             return 0 if record["state"] == "OBSERVED" else 2
     except (ReadFailure, StoreFailure, InvalidObservation) as exc:
