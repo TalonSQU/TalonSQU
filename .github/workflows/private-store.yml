@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/search_visibility_store.py'
+      - 'scripts/search_visibility_local.py'
+      - 'scripts/test_search_visibility_local.py'
       - 'scripts/search_visibility_oauth.py'
       - 'scripts/test_search_visibility_oauth.py'
       - 'scripts/search_visibility_acl.psm1'
@@ -27,3 +29,5 @@ jobs:
         run: ./scripts/test_search_visibility_acl.ps1
       - name: Synthetic OAuth fixtures only
         run: python -B -m unittest discover -s scripts -p test_search_visibility_oauth.py -v
+      - name: Synthetic local collector fixtures only
+        run: python -B -m unittest discover -s scripts -p test_search_visibility_local.py -v

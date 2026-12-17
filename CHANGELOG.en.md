@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.28
+
+- Integrated local execution: explicit store provisioning, hidden interactive import of already-issued OAuth credentials, single-host lock, encrypted pre-refresh guard and report persistence. Uncertain refresh blocks replay until explicit reauthorization replacement. Actual initial consent and scheduling remain unverified.
+
 ## v0.1.27
 
 - Added Windows private-directory checks and explicitly enabled provisioning with current-user and SYSTEM ACLs, without modifying unsafe existing ACLs. Added Google/Bing OAuth refresh candidates with fixed endpoints, no automatic replay and rotated refresh-token persistence before access-token use. Bing requires separate opt-in and live verification; initial consent, cross-run locking and scheduling remain unconnected.

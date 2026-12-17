@@ -89,9 +89,15 @@ function Initialize-PrivateTree([string]$Base, [bool]$Apply) {
         Assert-PlainDirectory $dir
         Assert-PrivateAcl $dir $true
     }
+    $lock = Join-Path $root 'collector.lock'
+    if (Test-Path -LiteralPath $lock) { Assert-PrivateAcl $lock $false }
     foreach ($dir in @((Join-Path $root 'credentials'), (Join-Path $root 'reports'))) {
         foreach ($entry in @(Get-ChildItem -LiteralPath $dir -Force)) {
-            if ($entry.Name -notin @('google.dpapi', 'bing.dpapi')) { throw 'UNEXPECTED_STORE_ENTRY' }
+            $allowed = @('google.dpapi', 'bing.dpapi')
+            if ($dir -eq (Join-Path $root 'credentials')) {
+                $allowed += @('google.refresh.dpapi', 'bing.refresh.dpapi')
+            }
+            if ($entry.Name -notin $allowed) { throw 'UNEXPECTED_STORE_ENTRY' }
             Assert-PrivateAcl $entry.FullName $false
         }
     }
