@@ -2,6 +2,13 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+function Get-TaskPrincipalSid([string]$Identity) {
+    if ($Identity -match '^S-1-') {
+        return [Security.Principal.SecurityIdentifier]::new($Identity).Value
+    }
+    return ([Security.Principal.NTAccount]::new($Identity)).Translate([Security.Principal.SecurityIdentifier]).Value
+}
+
 function New-SearchVisibilityTaskDefinition {
     param($Service, [string]$Provider, [string]$PythonPath, [string]$ScriptPath,
           [datetime]$Start, [string]$Sid, [bool]$BingCandidate)
@@ -83,14 +90,11 @@ function Register-SearchVisibilityDaily {
         $read = $folder.GetTask($name).Definition
         $expected = $definition.Actions.Item(1)
         $observed = $read.Actions.Item(1)
-        $actualSid = $read.Principal.UserId
-        if ($actualSid -notmatch '^S-1-') {
-            $actualSid = ([Security.Principal.NTAccount]::new($actualSid)).Translate([Security.Principal.SecurityIdentifier]).Value
-        }
+        $actualSid = Get-TaskPrincipalSid $read.Principal.UserId
         if ($registered.Name -ne $name -or $actualSid -ne $sid -or
             $read.Principal.LogonType -ne 3 -or $read.Principal.RunLevel -ne 0 -or
             $read.Settings.MultipleInstances -ne 2 -or -not $read.Settings.StartWhenAvailable -or
-            $read.Settings.ExecutionTimeLimit -ne 'PT15M' -or $read.Settings.RestartCount -ne 0 -or
+            [Xml.XmlConvert]::ToTimeSpan($read.Settings.ExecutionTimeLimit) -ne [timespan]::FromMinutes(15) -or $read.Settings.RestartCount -ne 0 -or
             $read.Actions.Count -ne 1 -or $observed.Path -ne $expected.Path -or
             $observed.Arguments -ne $expected.Arguments -or $observed.WorkingDirectory -ne $expected.WorkingDirectory -or
             $read.Triggers.Count -ne 1 -or $read.Triggers.Item(1).DaysInterval -ne 1 -or

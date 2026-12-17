@@ -10,15 +10,24 @@ $m = Import-Module (Join-Path $PSScriptRoot 'search_visibility_schedule.psm1') -
     $script = Join-Path $PSScriptRoot 'search_visibility_local.py'
     $start = [datetime]::Today.AddDays(1).AddHours(11).AddMinutes(30)
     $d = New-SearchVisibilityTaskDefinition $svc 'google' $python $script $start $sid $false
-    if ($d.Principal.UserId -ne $sid -or $d.Principal.LogonType -ne 3 -or
-        $d.Principal.RunLevel -ne 0 -or $d.Settings.MultipleInstances -ne 2 -or
-        $d.Settings.RestartCount -ne 0 -or $d.Settings.ExecutionTimeLimit -ne 'PT15M' -or
-        -not $d.Settings.StartWhenAvailable -or $d.Triggers.Count -ne 1 -or
-        $d.Triggers.Item(1).DaysInterval -ne 1 -or $d.Actions.Count -ne 1 -or
-        $d.Actions.Item(1).Path -ne $python -or
-        $d.Actions.Item(1).Arguments -ne ('-B -E -s "' + $script + '" daily google --live')) {
-        throw 'TASK_DEFINITION_MISMATCH'
+    # Normalize COM's account-name/SID and ISO-8601 duration representations.
+    # Record only failing field names, never the principal value or private paths.
+    $checks = [ordered]@{
+        PrincipalSid = ((Get-TaskPrincipalSid $d.Principal.UserId) -eq $sid)
+        LogonType = ($d.Principal.LogonType -eq 3)
+        RunLevel = ($d.Principal.RunLevel -eq 0)
+        MultipleInstances = ($d.Settings.MultipleInstances -eq 2)
+        RestartCount = ($d.Settings.RestartCount -eq 0)
+        ExecutionTimeLimit = ([Xml.XmlConvert]::ToTimeSpan($d.Settings.ExecutionTimeLimit) -eq [timespan]::FromMinutes(15))
+        StartWhenAvailable = [bool]$d.Settings.StartWhenAvailable
+        TriggerCount = ($d.Triggers.Count -eq 1)
+        DaysInterval = ($d.Triggers.Item(1).DaysInterval -eq 1)
+        ActionCount = ($d.Actions.Count -eq 1)
+        ActionPath = ($d.Actions.Item(1).Path -eq $python)
+        ActionArguments = ($d.Actions.Item(1).Arguments -eq ('-B -E -s "' + $script + '" daily google --live'))
     }
+    $failed = @($checks.Keys | Where-Object { -not $checks[$_] })
+    if ($failed.Count -gt 0) { throw ('TASK_DEFINITION_MISMATCH:' + ($failed -join ',')) }
     $blocked = $false
     try { [void](New-SearchVisibilityTaskDefinition $svc 'bing' $python $script $start $sid $false) }
     catch { $blocked = $_.Exception.Message -eq 'BING_CANDIDATE_REQUIRED' }
