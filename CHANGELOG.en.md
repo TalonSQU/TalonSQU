@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.22
+
+- Added the first offline stage of private search statistics collection: exact Google/Bing scope, Google aggregate and Bing daily observation normalization, distinction between empty results, partial coverage and HTTP errors. Synthetic tests only; authorization, transport, storage and scheduling are not implemented.
+
 ## v0.1.21
 
 - Aligned the public-project count in both maintenance guides and recorded the owner-confirmed removal of standalone FlowParity and ScopeAnchor (GitHub API HTTP 404). Historical evidence and the current website implementation remain unchanged.
