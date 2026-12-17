@@ -1,0 +1,20 @@
+name: Private store Windows fixtures
+on:
+  pull_request:
+    paths:
+      - 'scripts/search_visibility_store.py'
+      - 'scripts/test_search_visibility_store.py'
+      - '.github/workflows/private-store.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-private-store:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Synthetic DPAPI fixture tests only
+        run: python -B -m unittest discover -s scripts -p test_search_visibility_store.py -v
