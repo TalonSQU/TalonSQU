@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.23
+
+- Added an explicitly enabled candidate read-only Google/Bing transport: exact property check before collection, fixed HTTPS endpoints, Bearer header, redirect rejection, bounded JSON and safe diagnostic codes. Automatic retry, OAuth, storage and live access are unverified.
+
 ## v0.1.22
 
 - Added the first offline stage of private search statistics collection: exact Google/Bing scope, Google aggregate and Bing daily observation normalization, distinction between empty results, partial coverage and HTTP errors. Synthetic tests only; authorization, transport, storage and scheduling are not implemented.
