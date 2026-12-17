@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.21
+
+- Aligned the public-project count in both maintenance guides and recorded the owner-confirmed removal of standalone FlowParity and ScopeAnchor (GitHub API HTTP 404). Historical evidence and the current website implementation remain unchanged.
+
 ## v0.1.20
 
 - Moved ScopeAnchor into the TESSERA presentation as a Repository Workflow task-contract component; reduced the showcase to four independent projects and aligned source links, statistics, site and regression checks. Original Git history backed up and restored independently; native activation remains unverified.

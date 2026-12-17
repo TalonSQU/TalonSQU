@@ -86,6 +86,6 @@ Read-only snapshot on 9 December 2026: six public repositories. Links pin README
 
 All six trees contain a README, GitHub Actions workflow, and security document (at root or in docs). Four have a root LICENSE and detected license; YAPLIX and 21percent have no root LICENSE/COPYING/NOTICE and the API reported no license. This is a bounded inventory, not a legal review of all materials. Three projects have a second root README; three do not. TESSERA, YAPLIX, and tinvest-devkit had no topics at inspection time; TESSERA also had no GitHub description.
 
-Update, 14 December 2026: the table above is the historical six-repository inventory; the standalone FlowParity repository has been removed. Update, 16 December 2026: ScopeAnchor is integrated into Repository Workflow, and the current showcase has four repositories. Other repositories were read but not modified. Recheck their actual state and agree on the scope before adoption.
+Update, 14 December 2026: the table above is the historical six-repository inventory; the standalone FlowParity repository has been removed. Update, 16 December 2026: ScopeAnchor is integrated into Repository Workflow, and the current showcase has four repositories. On 17 December 2026, the owner confirmed removal of the two standalone repositories; the GitHub API returned HTTP 404 for FlowParity and ScopeAnchor. Other repositories were read but not modified. Recheck their actual state and agree on the scope before adoption.
 
 [Full portfolio](PORTFOLIO.en.md)
