@@ -20,7 +20,10 @@ try {
         # Exercise the actual encrypted store's new-file owner, not a raw file.
         python -B -c 'import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); import search_visibility_store as s; from search_visibility import GOOGLE_SITE; s._Store(Path(sys.argv[2])).save("google","report",{"schema":1,"provider":"google","site":GOOGLE_SITE,"state":"UNAVAILABLE","last_success":None})' $script:FixtureScripts $root
         if ($LASTEXITCODE -ne 0) { throw 'STORE_FIXTURE_FAILED' }
+        python -B -c 'import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); import search_visibility_local as l; from search_visibility_store import _Store; s=_Store(Path(sys.argv[2])); lock=l._lock(s); lock.__enter__(); l._mark(s,"google","PENDING"); lock.__exit__(None,None,None)' $script:FixtureScripts $root
+        if ($LASTEXITCODE -ne 0) { throw 'GUARD_FIXTURE_FAILED' }
         if ((Initialize-PrivateTree $base $false) -ne 'PRIVATE_STORE_ACL_PASS') { throw 'FILE_ACL_FAILED' }
+        Write-Output 'ACL_LOCK_GUARD_PASS'
         $acl = Get-Acl -LiteralPath (Join-Path $root 'reports')
         $other = [Security.Principal.SecurityIdentifier]::new('S-1-1-0')
         $rule = [Security.AccessControl.FileSystemAccessRule]::new(

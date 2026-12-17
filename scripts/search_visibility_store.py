@@ -137,10 +137,14 @@ def _identity(info):
 
 
 def _validate(provider, kind, value):
-    if provider not in PROVIDERS or kind not in ("credentials", "report"):
+    if provider not in PROVIDERS or kind not in ("credentials", "report", "guard"):
         raise StoreFailure("INVALID_STORE_SLOT")
     if type(value) is not dict or value.get("provider") != provider:
         raise StoreFailure("INVALID_STORE_RECORD")
+    if kind == "guard":
+        if set(value) != {"provider", "state"} or value.get("state") not in ("READY", "PENDING", "BLOCKED"):
+            raise StoreFailure("INVALID_STORE_RECORD")
+        return
     if kind == "report":
         if (type(value.get("schema")) is not int or value["schema"] != 1
                 or value.get("site") != PROVIDERS[provider]):
@@ -167,11 +171,11 @@ class _Store:
         _tree(root)
 
     def _slot(self, provider, kind):
-        if provider not in PROVIDERS or kind not in ("credentials", "report"):
+        if provider not in PROVIDERS or kind not in ("credentials", "report", "guard"):
             raise StoreFailure("INVALID_STORE_SLOT")
-        folder = self._root / ("credentials" if kind == "credentials" else "reports")
+        folder = self._root / ("reports" if kind == "report" else "credentials")
         _tree(folder)
-        name = provider + ".dpapi"
+        name = provider + (".refresh.dpapi" if kind == "guard" else ".dpapi")
         entropy = ("TalonSQU/SearchVisibility/v1/" + kind + "/" + provider).encode("ascii")
         return folder / name, entropy
 
