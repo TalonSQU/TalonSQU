@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.24
+
+- Added read-only sitemap and two-page observations for Google/Bing: exact URLs, separate Google index snapshots and Bing crawl metadata, no index-membership inference from sitemap counts. Synthetic acceptance only; live API and private delivery unverified.
+
 ## v0.1.23
 
 - Added an explicitly enabled candidate read-only Google/Bing transport: exact property check before collection, fixed HTTPS endpoints, Bearer header, redirect rejection, bounded JSON and safe diagnostic codes. Automatic retry, OAuth, storage and live access are unverified.
