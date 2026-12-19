@@ -40,3 +40,14 @@ Browser flow пока не подтверждён: зарегистрирова�
 ## Источники и критерии
 
 Внешние документы: Google Search Console Search Analytics query, OAuth 2.0 for Mobile & Desktop Apps; Microsoft Learn TaskFolder.RegisterTaskDefinition, TaskSettings.MultipleInstances, Bing Webmaster OAuth2. Документация не является доказательством реального доступа. [Задача #67](https://github.com/TalonSQU/TalonSQU/issues/67).
+
+## Локальный прокси
+
+Владелец может явно задать порт доверенного HTTP CONNECT-прокси на 127.0.0.1 без учётных данных. 10809 — пример, использовать проверенный порт.
+```powershell
+$key = 'HKCU:\Software\TalonSQU\SearchVisibility'
+New-Item -Path $key -Force | Out-Null
+New-ItemProperty -Path $key -Name HttpProxyPort -PropertyType DWord -Value 10809 -Force | Out-Null
+```
+
+Настройка общая для OAuth, API и планировщика; системный прокси не меняется. TLS и запрет redirect сохранены. Конфликт bypass приводит к отказу. Удаление: `Remove-ItemProperty -Path $key -Name HttpProxyPort`. Без настройки прежнее поведение. OAUTH_TRANSPORT_TIMEOUT не разрешает повтор refresh; при PENDING требуется явная повторная авторизация.

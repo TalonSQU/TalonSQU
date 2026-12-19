@@ -40,3 +40,14 @@ Browser flow remains unverified: registered redirect, state and PKCE need confir
 ## Sources and criteria
 
 External references: Google Search Console Search Analytics query, OAuth 2.0 for Mobile & Desktop Apps; Microsoft Learn TaskFolder.RegisterTaskDefinition, TaskSettings.MultipleInstances, Bing Webmaster OAuth2. Documentation is not live-access evidence. [Issue #67](https://github.com/TalonSQU/TalonSQU/issues/67).
+
+## Local proxy
+
+The owner may explicitly configure a trusted loopback HTTP CONNECT proxy without credentials. 10809 is an example; use a verified port.
+```powershell
+$key = 'HKCU:\Software\TalonSQU\SearchVisibility'
+New-Item -Path $key -Force | Out-Null
+New-ItemProperty -Path $key -Name HttpProxyPort -PropertyType DWord -Value 10809 -Force | Out-Null
+```
+
+Shared by OAuth, API and scheduled runs; system proxy unchanged. TLS and redirect rejection remain. Proxy bypass conflict fails closed. Remove with `Remove-ItemProperty -Path $key -Name HttpProxyPort`. Without the setting, previous behavior remains. OAUTH_TRANSPORT_TIMEOUT does not permit refresh replay; explicitly reauthorize if PENDING.

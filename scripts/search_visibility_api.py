@@ -6,10 +6,11 @@ The Bing OAuth host is a documented candidate; live compatibility is unverified.
 """
 from http.client import HTTPException
 import json
+import os
 import re
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.parse import quote, urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener, ProxyHandler, proxy_bypass
 
 from search_visibility import (
     BING_SITE, GOOGLE_SITE, PAGES, InvalidObservation, _period, _timestamp,
@@ -34,6 +35,31 @@ class ReadFailure(RuntimeError):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+def _local_proxy_port():
+    if os.name != "nt":
+        return None
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\TalonSQU\SearchVisibility") as key:
+            port, kind = winreg.QueryValueEx(key, "HttpProxyPort")
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise ReadFailure("PROXY_CONFIG_INVALID") from None
+    if kind != winreg.REG_DWORD or type(port) is not int or not 1 <= port <= 65535:
+        raise ReadFailure("PROXY_CONFIG_INVALID")
+    return port
+
+
+def _transport_handlers(url):
+    port = _local_proxy_port()
+    if port is None:
+        return (NoRedirect(),)
+    if proxy_bypass(urlsplit(url).hostname):
+        raise ReadFailure("PROXY_BYPASS_CONFLICT")
+    return (NoRedirect(), ProxyHandler({"https": "http://127.0.0.1:" + str(port)}))
 
 
 def _enable(live, token):
@@ -98,7 +124,7 @@ def _read(provider, url, token, body=None):
     failure = None
     try:
         # Default certificate validation and existing system proxy settings.
-        with build_opener(NoRedirect()).open(request, timeout=_TIMEOUT) as response:
+        with build_opener(*_transport_handlers(url)).open(request, timeout=_TIMEOUT) as response:
             if response.status != 200:
                 code, eligible = classify_http(provider, response.status)
                 failure = ReadFailure(code, eligible)

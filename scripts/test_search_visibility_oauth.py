@@ -38,6 +38,18 @@ class OAuthTests(unittest.TestCase):
         self.store = Mock()
         self.store.load.return_value = creds()
 
+    def test_proxy_and_timeout(self):
+        import search_visibility_api as api
+        with patch.object(api, "_local_proxy_port", return_value=12345), patch.object(api, "proxy_bypass", return_value=False):
+            with patch.object(o, "build_opener") as opener:
+                opener.return_value.open.side_effect = URLError(TimeoutError("synthetic-secret"))
+                with self.assertRaisesRegex(ReadFailure, "^OAUTH_TRANSPORT_TIMEOUT$") as caught:
+                    o.refresh_access(self.store, "google", live=True)
+                self.assertIsNone(caught.exception.__context__)
+                self.assertEqual(opener.call_args.args[1].proxies, {"https": "http://127.0.0.1:12345"})
+                self.assertEqual(opener.return_value.open.call_count, 1)
+                self.store.save.assert_not_called()
+
     def test_explicit_and_ci_gate(self):
         with patch.object(o, "_exchange") as send:
             with self.assertRaisesRegex(ReadFailure, "^LIVE_NOT_ENABLED$"):
