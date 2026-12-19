@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.31
+
+- Added owner-local proxy for OAuth and API and sanitized timeout code. Live acceptance pending.
+
 ## v0.1.30
 
 - Added daily local collection and explicit Windows task registration with readiness preflight, current-user execution, no overlapping instances and no existing-task replacement. One read-only 5xx retry without OAuth replay; defer 429 until the next run. UTC date minus four days is a conservative policy, not proof of completeness. Live scheduling and API remain unverified.

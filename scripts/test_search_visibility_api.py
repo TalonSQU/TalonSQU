@@ -27,6 +27,18 @@ def response(payload=None, *, raw=None, mime="application/json", status=200):
 
 
 class ApiTests(unittest.TestCase):
+    def test_owner_proxy_handlers(self):
+        with patch.object(api, "_local_proxy_port", return_value=12345), patch.object(api, "proxy_bypass", return_value=False):
+            with patch.object(api, "build_opener") as opener:
+                opener.return_value.open.return_value = response(GOOGLE)
+                api._read("google", api._GOOGLE, TOKEN)
+                self.assertEqual(opener.call_args.args[1].proxies, {"https": "http://127.0.0.1:12345"})
+        with patch.object(api, "_local_proxy_port", return_value=12345), patch.object(api, "proxy_bypass", return_value=True):
+            with patch.object(api, "build_opener") as opener:
+                with self.assertRaisesRegex(api.ReadFailure, "^PROXY_BYPASS_CONFLICT$"):
+                    api._read("google", api._GOOGLE, TOKEN)
+                opener.assert_not_called()
+
     def test_explicit_live_and_token(self):
         for call in (api.read_google, api.read_bing):
             with patch.object(api, "build_opener") as opener:

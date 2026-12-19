@@ -11,7 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener
 
-from search_visibility_api import NoRedirect, ReadFailure, _decode, _enable
+from search_visibility_api import NoRedirect, ReadFailure, _decode, _enable, _transport_handlers
 from search_visibility_store import StoreFailure, _validate, _SCOPES
 
 _ENDPOINTS = {"google": "https://oauth2.googleapis.com/token",
@@ -61,9 +61,10 @@ def _post_form(provider, form):
                       headers={"Content-Type": "application/x-www-form-urlencoded",
                                "Accept": "application/json",
                                "Accept-Encoding": "identity"})
+    handlers = _transport_handlers(_ENDPOINTS[provider])
     failure = None
     try:
-        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+        with build_opener(*handlers).open(request, timeout=15) as response:
             if response.status != 200:
                 failure = ReadFailure("OAUTH_OUTCOME_UNKNOWN")
             else:
@@ -78,7 +79,11 @@ def _post_form(provider, form):
             pass
         failure = ReadFailure("OAUTH_REAUTH_REQUIRED" if code in (400, 401, 403)
                               else "OAUTH_OUTCOME_UNKNOWN")
-    except (ReadFailure, URLError, OSError, HTTPException, ValueError, RecursionError):
+    except (URLError, OSError) as exc:
+        reason = exc.reason if isinstance(exc, URLError) else exc
+        failure = ReadFailure("OAUTH_TRANSPORT_TIMEOUT" if isinstance(reason, TimeoutError)
+                              else "OAUTH_OUTCOME_UNKNOWN")
+    except (ReadFailure, HTTPException, ValueError, RecursionError):
         failure = ReadFailure("OAUTH_OUTCOME_UNKNOWN")
     raise failure
 
