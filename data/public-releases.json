@@ -1,5 +1,11 @@
 [
   {
+    "project": "tinvest-devkit",
+    "tag": "v0.2.0",
+    "published_at": "2026-12-18T10:41:45Z",
+    "prerelease": false
+  },
+  {
     "project": "21percent",
     "tag": "v0.2.0",
     "published_at": "2026-12-13T07:23:20Z",
