@@ -24,6 +24,9 @@ PAGE_URLS = {"ru": PUBLIC, "en": PUBLIC + "en.html"}
 GOOGLE_SITE_VERIFICATION = "3eRPXeufcc6al1MWBxl_pG3CPIm3uVNJnSIGvFX6GaE"
 BING_SITE_VERIFICATION = "0413B7846DF9ED68F3E698463CB5F017"
 LANGUAGE_URLS = {**PAGE_URLS, "x-default": PUBLIC}
+CREDENTIAL_PATH = "credentials/vk-education-devops-sre-2026.pdf"
+CREDENTIAL_SIZE = 232_439
+CREDENTIAL_SHA256 = "579c65c7f3d0e00b714c6a977e364ed9f999f081fe1ce58297ec303d03c43e87"
 SOCIAL_PATH = "assets/social.png"
 SOCIAL_URL = PUBLIC + SOCIAL_PATH
 SOCIAL_SIZE = (1200, 630)
@@ -35,12 +38,12 @@ SLUGS = dict(zip(projects.PROJECTS, ("tessera", "yaplix", "tinvest-devkit",
                                     "21percent")))
 ASSETS = ("talonsqu-dark.svg", "talonsqu-light.svg") + tuple(
     f"projects/{slug}-{theme}.svg" for slug in SLUGS.values() for theme in ("dark", "light"))
-OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH} | {
+OUTPUTS = {"index.html", "en.html", "style.css", "theme.js", "build.json", "sitemap.xml", "favicon.svg", SOCIAL_PATH, CREDENTIAL_PATH} | {
     "assets/" + name for name in ASSETS}
 # Retired standalone project cards must not remain publicly served.
 RETIRED_PATHS = ("assets/projects/flowparity-dark.svg", "assets/projects/flowparity-light.svg",
                  "assets/projects/scopeanchor-dark.svg", "assets/projects/scopeanchor-light.svg")
-MAX_BYTES = 160_000
+MAX_BYTES = 160_000 + CREDENTIAL_SIZE
 MAX_PAGE_BYTES = 45_000
 MAX_CRITICAL_BYTES = 32_000
 IMAGE_SIZES = {"talonsqu": (1000, 240),
@@ -60,6 +63,10 @@ COPY = {
         "projects_intro": "Три направления работы: инструменты AI Engineering, прикладная разработка и безопасные интеграции. Каждый результат имеет источник и границы проверки.",
         "others": "Другие проекты", "evidence": "Доказательства", "repo": "Репозиторий",
         "language_label": "Язык GitHub", "push": "Последний push UTC", "unknown": "Не определён",
+        "credential_title": "Профессиональное обучение",
+        "credential_course": "DevOps/SRE-инженер",
+        "credential_meta": "VK Education · 2026",
+        "credential_link": "Открыть сертификат (PDF)",
         "docs_title": "Инженерная библиотека",
         "docs_intro": "Подробные материалы, исходные доказательства и методика — в публичном репозитории.",
         "docs": (("PORTFOLIO", "Полное портфолио", "Компетенции, архитектура и метаданные."),
@@ -101,6 +108,10 @@ COPY = {
         "projects_intro": "Three areas of work: AI engineering tools, applied development, and safe integrations. Each outcome has a source and verification boundaries.",
         "others": "Other projects", "evidence": "Evidence", "repo": "Repository",
         "language_label": "GitHub language", "push": "Last push UTC", "unknown": "Unclassified",
+        "credential_title": "Professional education",
+        "credential_course": "DevOps/SRE Engineer",
+        "credential_meta": "VK Education · 2026",
+        "credential_link": "View certificate (PDF)",
         "docs_title": "Engineering library",
         "docs_intro": "Detailed materials, primary evidence, and methodology in the public repository.",
         "docs": (("PORTFOLIO", "Full portfolio", "Competencies, architecture and metadata."),
@@ -269,7 +280,11 @@ def render(lang, rows, activity):
 <p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>
 <h2 class="subheading">{e(c["others"])}</h2><div class="grid secondary-grid">{"".join(cards[3:])}</div></section>
 <section class="section" id="library"><p class="eyebrow">02 / Evidence &amp; knowledge</p><h2>{e(c["docs_title"])}</h2>
-<p class="section-intro">{e(c["docs_intro"])}</p><div class="library">{docs}</div></section>
+<p class="section-intro">{e(c["docs_intro"])}</p><div class="library">{docs}</div>
+<div class="credential"><span class="credential-mark" aria-hidden="true">VK</span>
+<div><p class="eyebrow">{e(c["credential_title"])}</p><h3>{e(c["credential_course"])}</h3>
+<p class="credential-meta">{e(c["credential_meta"])}</p></div>
+{anchor(CREDENTIAL_PATH, c["credential_link"], "button")}</div></section>
 <section class="section" id="activity"><p class="eyebrow">03 / Engineering activity</p><h2>{e(c["activity"])}</h2>
 <p class="section-intro">{e(c["activity_intro"])}</p><ul class="activity">{feed}</ul>
 <p>{anchor(doc_url("ACTIVITY", lang), c["activity_link"])}</p><p class="note">{e(c["note"])}</p></section>
@@ -477,6 +492,13 @@ def validate_social_image(data):
     return data
 
 
+def validate_credential(data):
+    if (len(data) != CREDENTIAL_SIZE or not data.startswith(b"%PDF-")
+            or hashlib.sha256(data).hexdigest() != CREDENTIAL_SHA256):
+        raise ValueError("invalid credential PDF")
+    return data
+
+
 def sitemap():
     entries = "".join(f"  <url><loc>{url}</loc></url>\n" for url in PAGE_URLS.values())
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -520,6 +542,7 @@ def assemble(root, source):
     check_profile.svg_check(root / "site/favicon.svg")
     outputs["sitemap.xml"] = sitemap()
     outputs[SOCIAL_PATH] = validate_social_image(read_source(root, "site/social.png"))
+    outputs[CREDENTIAL_PATH] = validate_credential(read_source(root, CREDENTIAL_PATH))
     for name in ASSETS:
         relative = "assets/" + name
         content = read_source(root, relative)
@@ -598,6 +621,8 @@ def verify_public(root, source):
                         raise ValueError(f"{url}: unexpected published HTML MIME type")
                     if name == "favicon.svg" and response.headers.get_content_type() != "image/svg+xml":
                         raise ValueError("unexpected published favicon MIME type")
+                    if name == CREDENTIAL_PATH and response.headers.get_content_type() != "application/pdf":
+                        raise ValueError("unexpected published credential MIME type")
                     if name == SOCIAL_PATH and response.headers.get_content_type() != "image/png":
                         raise ValueError("unexpected published social image MIME type")
                     if response.status != 200 or response.read(len(data) + 1) != data:

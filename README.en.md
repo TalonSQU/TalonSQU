@@ -73,6 +73,8 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 
 **Engineering Quality:** Git, CI/CD, testing, security, and reproducible builds.
 
+**Professional education:** [DevOps/SRE Engineer · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf).
+
 ## 04 / Engineering principles
 
 Algorithm First: deterministic tools for repeatable operations, AI for research and complex tasks. Clear criteria, small verifiable steps, least privilege, and evidence-based acceptance. The full portfolio contains the detailed workflow and competency map.
