@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.34
+
+- Added daily public project discovery, pinned source versions and stable releases to the portfolio and website. Historical evidence remains explicitly scoped.
+
 ## v0.1.33
 
 - Made the DevOps/SRE certificate visible near the top of both profile and portfolio languages and linked it from the competency section.

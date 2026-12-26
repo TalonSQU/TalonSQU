@@ -39,7 +39,7 @@ graph TD
 | --- | --- |
 | [YAPLIX](https://github.com/TalonSQU/YAPLIX) | Генерация HTML5-игр с ИИ, изолированная проверка и хранение версий. |
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Переиспользуемый read-only клиент финансового API, проверка области счёта и ограниченная пагинация. |
-| [21%](https://github.com/TalonSQU/21percent) | Образовательная платформа финансового клуба: SIGNAL ROOM, облачный Telegram-бот MAXIMUS, MATRIX и OASIS; ARENA и ZION в планах ([v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)). |
+| [21%](https://github.com/TalonSQU/21percent) | Образовательная платформа финансового клуба: SIGNAL ROOM, облачный Telegram-бот MAXIMUS, MATRIX и OASIS; состав выпуска указан в [v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0). |
 
 ## Общий инженерный подход
 

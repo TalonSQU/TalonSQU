@@ -278,7 +278,7 @@ def validate(root):
     required = PORTFOLIOS | {"AGENTS.md", "AGENTS.en.md",
                             "assets/README.md", "assets/README.en.md",
                             "ACTIVITY.md", "ACTIVITY.en.md", "CASES.md", "CASES.en.md",
-                            "ECOSYSTEM.md", "ECOSYSTEM.en.md", "IDENTITY.md", "IDENTITY.en.md", "RESEARCH.md", "RESEARCH.en.md", "WEBSITE.md", "WEBSITE.en.md"} | SHOWCASE_PAGES
+                            "ECOSYSTEM.md", "ECOSYSTEM.en.md", "IDENTITY.md", "IDENTITY.en.md", "RESEARCH.md", "RESEARCH.en.md", "WEBSITE.md", "WEBSITE.en.md", "PROJECT-STATUS.md", "PROJECT-STATUS.en.md"} | SHOWCASE_PAGES
     if not required <= {p.relative_to(root).as_posix() for p in docs}:
         errors.append("missing required documents")
     texts, targets = {}, {}
@@ -461,7 +461,16 @@ def main():
         if args.external:
             targets = urls
         elif args.external_before_deploy:
-            targets = urls - {WEBSITE_URL, CONTACT_URL}
+            # Generated status links are checked against GitHub API during collection.
+            # Excluding only generated-only URLs lets a removed repository disappear
+            # from the next snapshot instead of blocking its own refresh.
+            generated = {args.root / "PROJECT-STATUS.md", args.root / "PROJECT-STATUS.en.md"}
+            generated_urls = {url for doc in generated if doc.is_file()
+                              for url in links(doc.read_text(encoding="utf-8"))}
+            manual_urls = {url for doc in args.root.rglob("*.md") if doc not in generated
+                           and not any(part.startswith(".") for part in doc.relative_to(args.root).parts)
+                           for url in links(doc.read_text(encoding="utf-8"))}
+            targets = urls - {WEBSITE_URL, CONTACT_URL} - (generated_urls - manual_urls)
             print("Website HTTP check: DEFERRED to verify-website after deployment")
             if CONTACT_URL in urls:
                 observations = check_external({CONTACT_URL})

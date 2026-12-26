@@ -31,7 +31,7 @@ class ProfileTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for directory in ("", "assets"):
-            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY", "RESEARCH", "WEBSITE") if not directory else ("README",)):
+            for name in (("README", "PORTFOLIO", "AGENTS", "ACTIVITY", "CASES", "ECOSYSTEM", "SHOWCASE", "IDENTITY", "RESEARCH", "WEBSITE", "PROJECT-STATUS") if not directory else ("README",)):
                 self.write(f"{directory + '/' if directory else ''}{name}.md",
                            f"[English]({name}.en.md)\n\n# Русский\n")
                 self.write(f"{directory + '/' if directory else ''}{name}.en.md",

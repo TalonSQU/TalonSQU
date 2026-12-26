@@ -18,7 +18,11 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 **Professional education:** [DevOps/SRE Engineer · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf)
 
+Historical cases and pinned evidence below describe the cited revisions. Current source versions and stable releases are maintained in the linked project state table.
+
 **Algorithm First:** deterministic procedures for repeatable operations, AI for research and complex tasks. Acceptance relies on specific evidence and explicitly stated limitations.
+
+**[Current project state](PROJECT-STATUS.en.md)** · [GitHub Releases](ACTIVITY.en.md)
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
 
@@ -44,9 +48,9 @@ Select a card to open its repository. Project details are below.
 A library of independent Agent Skills for managing the development lifecycle: auditing, microversioning, Git/CI, and safe project cleanup.
 
 - Portable instructions, deterministic scripts, automated checks, and independent skill versioning.
-- Current catalog (14 December 2026): seven skills, including [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) for permitted user journeys and functional acceptance. Structural validation does not replace actual application testing. [Catalog snapshot](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
+- Catalog snapshot (14 December 2026): seven skills, including [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) for permitted user journeys and functional acceptance. Structural validation does not replace actual application testing. [Catalog snapshot](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
 - ScopeAnchor is integrated as an optional [task contract](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md) within Repository Workflow; the original decision-store commands and native activation are not included in this acceptance.
-- First immutable public release `v0.1.1` (December 9, 2026): four skills, catalog archive and published SHA-256 metadata. Guarded Run/Stop, production update/rollback, automatic activation and actual deletion remain experimental.
+- First immutable public release `v0.1.1` (December 9, 2026): four skills, catalog archive and published SHA-256 metadata. For that release, Guarded Run/Stop, production update/rollback, automatic activation and actual deletion were experimental.
 - The documentation records acceptance of the TD17 scenario in Windows Codex CLI; full automatic skill activation has not been verified.
 - Catalog packaging, GitHub attestation, and independent SHA-256 verification were confirmed for tag `v0.0.21`. This is historical evidence of delivery for that specific version, not a claim of current release readiness.
 
@@ -58,7 +62,7 @@ A library of independent Agent Skills for managing the development lifecycle: au
 
 An educational platform for the School 21 finance club. Release `v0.2.0` on December 13, 2026 combines SIGNAL ROOM and MAXIMUS: a responsive portal with the club feed, lectures, seven MATRIX tools and OASIS learning scenarios, plus a cloud-hosted Telegram bot on Cloudflare Worker with Mini App navigation. Preparing announcement and outcome drafts does not imply automatic publication.
 
-**Limits:** first cloud release, not version 1.0; ARENA and ZION are planned. Live trading, receipt of funds, personalized recommendations, universal access from Russia without a VPN, and full live-form acceptance are not claimed.
+**v0.2.0 limits:** first cloud release, not version 1.0; ARENA and ZION were outside this release. Live trading, receipt of funds, personalized recommendations, universal access from Russia without a VPN, and full live-form acceptance are not claimed.
 
 [Architecture and module status](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
@@ -153,8 +157,20 @@ I continue to develop my practice in DevOps/SRE, CI/CD, and Linux operations.
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-21 |
 | [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-19 |
 
-Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
+Source: public GitHub REST API, featured projects only. Refresh checked daily. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.
 <!-- public-stats:end -->
+
+<!-- project-status:start -->
+**Current showcase state**
+
+| Project | Source version | Latest stable release | Source |
+| --- | --- | --- | --- |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | 0.2.1 | [v0.2.0](https://github.com/TalonSQU/TESSERA/releases/tag/v0.2.0) · 2026-12-23 | [58288f25366d](https://github.com/TalonSQU/TESSERA/blob/58288f25366d942de5b5af3cde2eb5a0055319b2/VERSION) |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | 0.0.1 | [v0.0.1](https://github.com/TalonSQU/YAPLIX/releases/tag/v0.0.1) · 2026-10-29 | [77281b158bbf](https://github.com/TalonSQU/YAPLIX/blob/77281b158bbf4ae24098f5f9d24394425bb4521d/package.json) |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | 0.2.19 | [v0.2.0](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.2.0) · 2026-12-18 | [ad3ee6e1a9f4](https://github.com/TalonSQU/tinvest-devkit/blob/ad3ee6e1a9f4ee07ff1021aa6eb89199f8a22b11/pyproject.toml) |
+| [21%](https://github.com/TalonSQU/21percent) | 0.2.45 | [v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · 2026-12-13 | [960a0f10a8aa](https://github.com/TalonSQU/21percent/blob/960a0f10a8aa7e037b54de54baa04aad28d2426f/VERSION) |
+
+<!-- project-status:end -->
 
 ---
 

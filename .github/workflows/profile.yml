@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '23 7 * * 1'
+    - cron: '23 7 * * *'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,13 @@ jobs:
         run: python3 -B scripts/public_stats.py
       - name: Validate release activity
         run: python3 -B scripts/release_activity.py
+      - name: Validate project status
+        run: python3 -B scripts/project_status.py
+      - name: Observe live public project sources on same-repository PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PUBLIC_API_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/project_status.py --observe
       - name: Build website preview
         run: python3 -B scripts/build_website.py --source "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/portfolio-preview"
       - name: Measure local browser performance
@@ -104,13 +111,13 @@ jobs:
             echo "Public snapshots unchanged; no commit"
             exit 0
           fi
-          git add -- PORTFOLIO.md PORTFOLIO.en.md data/public-projects.json ACTIVITY.md ACTIVITY.en.md data/public-releases.json
+          git add -- PORTFOLIO.md PORTFOLIO.en.md data/public-projects.json ACTIVITY.md ACTIVITY.en.md data/public-releases.json PROJECT-STATUS.md PROJECT-STATUS.en.md data/project-status.json
           git diff --exit-code
           test -z "$(git ls-files --others --exclude-standard)"
           test -n "$(git diff --cached --name-only)"
           git diff --cached --name-only | while IFS= read -r path; do
             case "$path" in
-              PORTFOLIO.md|PORTFOLIO.en.md|data/public-projects.json|ACTIVITY.md|ACTIVITY.en.md|data/public-releases.json) ;;
+              PORTFOLIO.md|PORTFOLIO.en.md|data/public-projects.json|ACTIVITY.md|ACTIVITY.en.md|data/public-releases.json|PROJECT-STATUS.md|PROJECT-STATUS.en.md|data/project-status.json) ;;
               *) exit 1 ;;
             esac
           done

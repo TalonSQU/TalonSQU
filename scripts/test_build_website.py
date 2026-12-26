@@ -160,9 +160,11 @@ class WebsiteTests(unittest.TestCase):
             self.assertNotIn(site.GITHUB + "/FlowParity", page)
             self.assertNotIn(site.GITHUB + "/ScopeAnchor", page)
             self.assertNotIn("assets/projects/scopeanchor-", page)
-            self.assertIn("ScopeAnchor", page)
             self.assertNotIn("assets/projects/flowparity-", page)
-            self.assertIn("FlowParity", page)
+            for row in site.status.check(site.ROOT):
+                if row["name"] in projects.PROJECTS:
+                    self.assertIn(f"{site.GITHUB}/{row['name']}/tree/{row['head']}", parser.urls)
+                    self.assertIn(row["version"], page)
             self.assertIn('class="grid secondary-grid"', page)
             for name in projects.PROJECTS:
                 self.assertIn(site.GITHUB + "/" + name, parser.urls)

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "TESSERA",
+    "branch": "main",
+    "head": "58288f25366d942de5b5af3cde2eb5a0055319b2",
+    "version": "0.2.1",
+    "version_path": "VERSION",
+    "release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-23T16:10:43Z"
+    },
+    "archived": false
+  },
+  {
+    "name": "YAPLIX",
+    "branch": "main",
+    "head": "77281b158bbf4ae24098f5f9d24394425bb4521d",
+    "version": "0.0.1",
+    "version_path": "package.json",
+    "release": {
+      "tag": "v0.0.1",
+      "published_at": "2026-10-29T19:08:28Z"
+    },
+    "archived": false
+  },
+  {
+    "name": "tinvest-devkit",
+    "branch": "main",
+    "head": "ad3ee6e1a9f4ee07ff1021aa6eb89199f8a22b11",
+    "version": "0.2.19",
+    "version_path": "pyproject.toml",
+    "release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-18T10:41:45Z"
+    },
+    "archived": false
+  },
+  {
+    "name": "21percent",
+    "branch": "main",
+    "head": "960a0f10a8aa7e037b54de54baa04aad28d2426f",
+    "version": "0.2.45",
+    "version_path": "VERSION",
+    "release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-13T07:23:20Z"
+    },
+    "archived": false
+  }
+]

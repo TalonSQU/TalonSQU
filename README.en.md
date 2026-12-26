@@ -18,6 +18,8 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 [Developer website](https://talonsqu.github.io/TalonSQU/) · [Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Solutions and results](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
+**[Current project state](PROJECT-STATUS.en.md)** · [GitHub Releases](ACTIVITY.en.md)
+
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
 
 ---
@@ -30,7 +32,7 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 Independent Agent Skills for auditing, microversioning, Git/CI, cleanup and functional acceptance ([FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md)).
 
-**Outcome:** first immutable public release `v0.1.1`, four skills and a catalog archive. Historical TD17 acceptance in Windows Codex CLI; automatic activation remains unverified.
+**Historical outcome:** first immutable public release `v0.1.1`, four skills and a catalog archive. Historical TD17 acceptance in Windows Codex CLI; automatic activation remains unverified.
 
 [Release v0.1.1](https://github.com/TalonSQU/TESSERA/releases/tag/v0.1.1) · [Acceptance](https://github.com/TalonSQU/TESSERA/blob/main/docs/AGENT_PILOT.md) · [Build evidence](https://github.com/TalonSQU/TESSERA/blob/main/docs/TRUSTED_BUILD.md)
 
@@ -42,7 +44,7 @@ Independent Agent Skills for auditing, microversioning, Git/CI, cleanup and func
 
 SIGNAL ROOM and MAXIMUS: responsive portal, club feed, lectures, learning tools and cloud-hosted Telegram bot.
 
-**Outcome:** published `v0.2.0` on December 13, 2026; Mini App navigation and a first cloud release on Cloudflare Worker. ARENA and ZION are planned; live trading and universal availability are not claimed.
+**Outcome:** published `v0.2.0` on December 13, 2026; Mini App navigation and a first cloud release on Cloudflare Worker. ARENA and ZION were outside this release; live trading and universal availability are not claimed.
 
 [Release v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · [Demo](SHOWCASE.en.md)
 

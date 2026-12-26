@@ -18,7 +18,11 @@
 
 **Профессиональное обучение:** [DevOps/SRE-инженер · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf)
 
+Кейсы и закреплённые доказательства ниже описывают указанные ревизии. Текущие версии исходников и стабильные релизы обновляются в таблице состояния проектов по ссылке выше.
+
 **Algorithm First:** детерминированные процедуры для повторяемых операций, AI — для исследования и сложных задач. Приёмка опирается на конкретные доказательства и явно обозначенные ограничения.
+
+**[Актуальное состояние проектов](PROJECT-STATUS.md)** · [Релизы GitHub](ACTIVITY.md)
 
 **Навигация:** [Ключевые проекты](#01--ключевые-проекты) · [Другие проекты](#02--другие-публичные-проекты) · [Компетенции](#03--инженерные-компетенции) · [Инженерный подход](#04--инженерные-принципы) · [Статистика](#05--публичное-портфолио-в-цифрах)
 
@@ -44,7 +48,7 @@
 Библиотека независимых Agent Skills для управления жизненным циклом разработки: аудит, микроверсионирование, Git/CI и безопасная очистка проектов.
 
 - Переносимые инструкции, алгоритмические скрипты, автоматизированные проверки и независимое версионирование навыков.
-- Актуальный каталог (14.12.2026): семь навыков, включая [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) для разрешённых пользовательских сценариев и функциональной приёмки. Структурная проверка не заменяет тестирование приложения. [Снимок каталога](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
+- Снимок каталога (14.12.2026): семь навыков, включая [FlowParity](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/skills/flow-parity/SKILL.md) для разрешённых пользовательских сценариев и функциональной приёмки. Структурная проверка не заменяет тестирование приложения. [Снимок каталога](https://github.com/TalonSQU/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json).
 - ScopeAnchor интегрирован как опциональный [контракт задачи](https://github.com/TalonSQU/TESSERA/blob/1e0c2f5b2f8be987b98b044127e22d3939e3930c/skills/repository-workflow/references/TASK_CONTRACT.md) внутри Repository Workflow; прежние команды реестра решений и нативная активация не входят в эту приёмку.
 - Первый неизменяемый публичный релиз `v0.1.1` (9 декабря 2026 года): четыре навыка, архив каталога и опубликованные метаданные SHA-256. Guarded Run/Stop, production update/rollback, автоматическая активация и реальное удаление остаются экспериментальными.
 - В документации зафиксирована приёмка сценария TD17 в Windows Codex CLI; полная автоматическая активация навыков не подтверждена.
@@ -58,7 +62,7 @@
 
 Образовательная платформа финансового клуба Школы 21. Выпуск `v0.2.0` от 13 декабря 2026 года объединяет SIGNAL ROOM и MAXIMUS: адаптивный портал с лентой, лекциями, семью инструментами MATRIX и учебными сценариями OASIS, а также облачный Telegram-бот на Cloudflare Worker с переходами в Mini App. Подготовка черновиков анонсов и итогов не означает автоматическую публикацию.
 
-**Границы:** первый облачный выпуск, не версия 1.0; ARENA и ZION в планах. Реальные сделки, приём средств, персональные рекомендации, универсальная доступность из РФ без VPN и полная приёмка живых форм не заявлены.
+**Границы выпуска v0.2.0:** первый облачный выпуск, не версия 1.0; ARENA и ZION в него не входили. Реальные сделки, приём средств, персональные рекомендации, универсальная доступность из РФ без VPN и полная приёмка живых форм не заявлены.
 
 [Архитектура и статус модулей](https://github.com/TalonSQU/21percent/blob/main/docs/ECOSYSTEM.md) · [Релиз v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0)
 
@@ -153,8 +157,20 @@ graph TD
 | [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | Python | 2026-12-21 |
 | [21%](https://github.com/TalonSQU/21percent) | Python | 2026-12-19 |
 
-Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
+Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется ежедневно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода.
 <!-- public-stats:end -->
+
+<!-- project-status:start -->
+**Текущее состояние витрины**
+
+| Проект | Версия исходников | Последний стабильный релиз | Источник |
+| --- | --- | --- | --- |
+| [TESSERA](https://github.com/TalonSQU/TESSERA) | 0.2.1 | [v0.2.0](https://github.com/TalonSQU/TESSERA/releases/tag/v0.2.0) · 2026-12-23 | [58288f25366d](https://github.com/TalonSQU/TESSERA/blob/58288f25366d942de5b5af3cde2eb5a0055319b2/VERSION) |
+| [YAPLIX](https://github.com/TalonSQU/YAPLIX) | 0.0.1 | [v0.0.1](https://github.com/TalonSQU/YAPLIX/releases/tag/v0.0.1) · 2026-10-29 | [77281b158bbf](https://github.com/TalonSQU/YAPLIX/blob/77281b158bbf4ae24098f5f9d24394425bb4521d/package.json) |
+| [tinvest-devkit](https://github.com/TalonSQU/tinvest-devkit) | 0.2.19 | [v0.2.0](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.2.0) · 2026-12-18 | [ad3ee6e1a9f4](https://github.com/TalonSQU/tinvest-devkit/blob/ad3ee6e1a9f4ee07ff1021aa6eb89199f8a22b11/pyproject.toml) |
+| [21%](https://github.com/TalonSQU/21percent) | 0.2.45 | [v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) · 2026-12-13 | [960a0f10a8aa](https://github.com/TalonSQU/21percent/blob/960a0f10a8aa7e037b54de54baa04aad28d2426f/VERSION) |
+
+<!-- project-status:end -->
 
 ---
 

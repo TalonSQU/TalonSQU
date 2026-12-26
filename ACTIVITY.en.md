@@ -22,7 +22,7 @@ This page lists actual published GitHub Releases from the four public showcase p
 
 ## How the feed works
 
-GitHub Actions refreshes the snapshot on main pushes, manual runs, and the weekly schedule. Source: public GitHub REST API; the first ten Releases records per project, with up to eight published records selected from that sample and sorted by publication time. Drafts are excluded and prereleases are explicitly labeled. Standalone tags, individual commits, and private projects are excluded.
+GitHub Actions refreshes the snapshot on main pushes, manual runs, and the daily schedule. Source: public GitHub REST API; the first ten Releases records per project, with up to eight published records selected from that sample and sorted by publication time. Drafts are excluded and prereleases are explicitly labeled. Standalone tags, individual commits, and private projects are excluded.
 
 Absence from the table does not mean development has stopped. A published GitHub Release does not establish production readiness. If retrieval fails, the last verified snapshot is retained.
 
