@@ -14,6 +14,8 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 **[Discuss a project on VK](https://vk.ru/talonsqu_dev)**
 
+**Professional education:** [DevOps/SRE Engineer · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf)
+
 [Developer website](https://talonsqu.github.io/TalonSQU/) · [Full engineering portfolio →](PORTFOLIO.en.md) · [Activity](ACTIVITY.en.md) · [Solutions and results](CASES.en.md) · [Ecosystem](ECOSYSTEM.en.md) · [Demos](SHOWCASE.en.md)
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
@@ -72,8 +74,6 @@ A team project for the 2026 IT Sprint hackathon. Lead developer and integrator: 
 **Backend:** Python, TypeScript, REST APIs, SQL, SQLite, and financial integrations.
 
 **Engineering Quality:** Git, CI/CD, testing, security, and reproducible builds.
-
-**Professional education:** [DevOps/SRE Engineer · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf).
 
 ## 04 / Engineering principles
 
