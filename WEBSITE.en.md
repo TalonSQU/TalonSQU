@@ -8,9 +8,11 @@
 
 Static bilingual showcase without an application server, external fonts, analytics, JavaScript libraries or new runtime dependencies. It uses existing SVGs, system fonts, responsive CSS and a small local theme switch. Without JavaScript, both language pages, system theme and all resources remain available. Projects, releases and dates come from two validated public snapshots; textual outcomes are based on the portfolio. Display order is independent of snapshot order: TESSERA, 21%, YAPLIX are featured; tinvest-devkit follows.
 
-`scripts/build_website.py` creates only two HTML pages, CSS, JS, 10 SVG banners, a separate SVG favicon, one PNG social preview, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
+`scripts/build_website.py` creates only two HTML pages, CSS, JS, 10 SVG banners, a separate SVG favicon, one PNG social preview, the certificate PDF, a sitemap.xml and a hash manifest in a new directory outside the repository. The build checks snapshot consistency, HTML links, structure, SVGs and a 160,000-byte budget. Generated files are not committed.
 
 Made “Discuss a project on VK” the primary action, linking to the owner-confirmed talonsqu_dev community. Kept projects and case studies beside it and moved the GitHub profile link to the footer. Retained three buttons, palette and CSS. The exact address is allowed only as a link, without a Referer from the site, external resources, forms or analytics; the browser checks keyboard focus without activation. HTTP observation does not establish messaging availability, which remains an owner check. Conversion improvement has not been measured.
+
+The professional education card links to the original PDF in credentials. The build checks its size and SHA-256, and the public check verifies bytes and MIME. The PDF loads only when opened.
 
 ## Search discoverability
 

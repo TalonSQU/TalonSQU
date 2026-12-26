@@ -41,6 +41,7 @@ class WebsiteTests(unittest.TestCase):
                 raise HTTPError(url, 404, "Not Found", Message(), io.BytesIO())
             mime = ("text/html; charset=utf-8" if url == site.PUBLIC or url.endswith(".html")
                     else "image/svg+xml" if url.endswith(".svg")
+                    else "application/pdf" if url.endswith(".pdf")
                     else "image/png" if url.endswith(".png")
                     else "application/xml" if url.endswith(".xml") else "application/octet-stream")
             return Response(expected[url], mime)
@@ -50,7 +51,7 @@ class WebsiteTests(unittest.TestCase):
             site.verify_public(site.ROOT, SHA)
             printed.assert_any_call("Public sitemap: HTTP 200; exact bytes; MIME=application/xml; observation only")
             urls = [c.args[0].full_url for c in opener.return_value.open.call_args_list]
-            self.assertEqual(len(urls), 23)
+            self.assertEqual(len(urls), 24)
             self.assertEqual(set(urls), set(expected) | retired)
 
         for fault in ("bytes", "extra", "mime", "status", "unavailable"):
@@ -72,6 +73,18 @@ class WebsiteTests(unittest.TestCase):
                 self.assertEqual(sum(c.args[0].full_url == site.PUBLIC
                                      for c in opener.return_value.open.call_args_list), 6)
                 self.assertEqual(sleep.call_count, 5)
+
+    def test_credential_pdf(self):
+        outputs = site.assemble(site.ROOT, SHA)
+        data = outputs[site.CREDENTIAL_PATH]
+        self.assertEqual(site.validate_credential(data), data)
+        for invalid in (b"", data[:-1], data[:-1] + bytes([data[-1] ^ 1])):
+            with self.assertRaisesRegex(ValueError, "invalid credential PDF"):
+                site.validate_credential(invalid)
+        for lang in ("ru", "en"):
+            page = site.render(lang, self.rows, self.activity)
+            self.assertEqual(page.count(f'href="{site.CREDENTIAL_PATH}"'), 1)
+            site.validate_page(page, lang)
 
     def test_sitemap_mime_category(self):
         for header, expected in ((None, "MISSING"), ("application/xml; charset=utf-8", "application/xml"),
@@ -113,7 +126,7 @@ class WebsiteTests(unittest.TestCase):
         b = site.assemble(site.ROOT, SHA)
         self.assertEqual(a, b)
         self.assertEqual(set(a), site.OUTPUTS)
-        self.assertEqual(len(a), 18)
+        self.assertEqual(len(a), 19)
         self.assertFalse(any(any(slug in name for slug in ("flowparity-", "scopeanchor-")) for name in a))
         self.assertLessEqual(sum(map(len, a.values())), site.MAX_BYTES)
         manifest = json.loads(a["build.json"])
@@ -353,7 +366,7 @@ class WebsiteTests(unittest.TestCase):
         # All mutations are confined to a disposable candidate directory.
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for name in ("data", "site", "assets"):
+            for name in ("data", "site", "assets", "credentials"):
                 shutil.copytree(site.ROOT / name, root / name)
             for name in ("PORTFOLIO.md", "PORTFOLIO.en.md", "ACTIVITY.md", "ACTIVITY.en.md"):
                 shutil.copyfile(site.ROOT / name, root / name)

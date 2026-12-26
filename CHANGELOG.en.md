@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.32
+
+- Added the VK Education DevOps/SRE certificate to the profile and bilingual website. The PDF opens on demand and its checksum is checked during the build.
+
 ## v0.1.31
 
 - Added owner-local proxy for OAuth and API and sanitized timeout code. Live acceptance pending.
