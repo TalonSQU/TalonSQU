@@ -14,6 +14,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 import check_profile
 import public_stats as projects
 import release_activity as releases
+import project_status as status
 
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/TalonSQU"
@@ -58,10 +59,10 @@ COPY = {
         "language": "English", "light": "Светлая тема", "dark": "Тёмная тема",
         "primary": "Смотреть проекты", "secondary": "Решения и результаты", "profile_cta": "Профиль GitHub",
         "system": ("Algorithm First", "Проверяемая архитектура", "Доказательная приёмка"),
-        "metrics": ("Публичных проектов", "Релизов в выборке", "Языковые версии"),
+        "metrics": ("Проектов витрины", "Релизов в выборке", "Языковые версии"),
         "featured": "Флагманские проекты",
         "projects_intro": "Три направления работы: инструменты AI Engineering, прикладная разработка и безопасные интеграции. Каждый результат имеет источник и границы проверки.",
-        "others": "Другие проекты", "evidence": "Доказательства", "repo": "Репозиторий",
+        "others": "Другие проекты", "evidence": "Исходники", "repo": "Репозиторий",
         "language_label": "Язык GitHub", "push": "Последний push UTC", "unknown": "Не определён",
         "credential_title": "Профессиональное обучение",
         "credential_course": "DevOps/SRE-инженер",
@@ -84,17 +85,10 @@ COPY = {
         "note": "Снимки публичного GitHub API обновляются проверяемым CI. Язык и дата push — метаданные репозитория, не оценка личного вклада. Релиз не доказывает производственную готовность.",
         "source": "Исходники сайта", "top": "К началу",
         "projects": (
-            ("TESSERA", "AI-agent infrastructure", "Agent Skills для аудита, микроверсий, Git/CI, очистки и функциональной приёмки.",
-             "Каталог от 14.12.2026 включает семь навыков, в том числе FlowParity. ScopeAnchor интегрирован в Repository Workflow; автоматическая активация не проверена.",
-             "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
-            ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта.",
-             "Документирована генерация через Ollama Cloud и отдельная проверка SQLite/HTML. Не все модели и устройства проверены.",
-             "/YAPLIX/blob/main/docs/submission-verification.md"),
-            ("tinvest-devkit", "Financial API tooling", "Read-only инструментарий T-Invest API: Decimal, account scope, ограниченная пагинация.",
-             "CI для 61ceddf: тесты и wheel на Windows/Ubuntu; не проверка реального брокерского счёта.",
-             "/tinvest-devkit/actions/runs/41541475722"),
-            ("21%", "Educational platform", "SIGNAL ROOM и MAXIMUS: портал финансового клуба Школы 21 и облачный Telegram-бот.",
-             "Опубликован v0.2.0: лента, Mini App, MATRIX и OASIS; ARENA и ZION в планах.", "/21percent/releases/tag/v0.2.0"))
+            ("TESSERA", "AI-agent infrastructure", "Библиотека Agent Skills для аудита, Git/CI и управления задачами."),
+            ("YAPLIX", "AI game generation", "Командный проект генерации HTML5-игр, хранения версий и автономного экспорта."),
+            ("tinvest-devkit", "Financial API tooling", "Read-only инструментарий T-Invest API: Decimal, account scope, пагинация."),
+            ("21%", "Educational platform", "SIGNAL ROOM и MAXIMUS: портал финансового клуба и облачный Telegram-бот."))
     },
     "en": {
         "title": "AI agents & backend engineering",
@@ -103,10 +97,10 @@ COPY = {
         "language": "Русский", "light": "Light theme", "dark": "Dark theme",
         "primary": "Explore projects", "secondary": "Solutions and results", "profile_cta": "GitHub profile",
         "system": ("Algorithm First", "Verifiable architecture", "Evidence-based acceptance"),
-        "metrics": ("Public projects", "Releases in sample", "Language versions"),
+        "metrics": ("Showcase projects", "Releases in sample", "Language versions"),
         "featured": "Featured projects",
         "projects_intro": "Three areas of work: AI engineering tools, applied development, and safe integrations. Each outcome has a source and verification boundaries.",
-        "others": "Other projects", "evidence": "Evidence", "repo": "Repository",
+        "others": "Other projects", "evidence": "Source", "repo": "Repository",
         "language_label": "GitHub language", "push": "Last push UTC", "unknown": "Unclassified",
         "credential_title": "Professional education",
         "credential_course": "DevOps/SRE Engineer",
@@ -129,17 +123,10 @@ COPY = {
         "note": "Public GitHub API snapshots are refreshed by verified CI. Language and push date are repository metadata, not personal contribution ratings. A release does not establish production readiness.",
         "source": "Website source", "top": "Back to top",
         "projects": (
-            ("TESSERA", "AI-agent infrastructure", "Agent Skills for auditing, microversions, Git/CI, cleanup and functional acceptance.",
-             "The 14 December 2026 catalog includes seven skills, including FlowParity. ScopeAnchor is integrated into Repository Workflow; automatic activation remains unverified.",
-             "/TESSERA/blob/fc7599590bfeafd336effa23cbf52cabb6c4baee/CATALOG.json"),
-            ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export.",
-             "Ollama Cloud generation and a separate SQLite/HTML check documented. Not all models and devices verified.",
-             "/YAPLIX/blob/main/docs/submission-verification.md"),
-            ("tinvest-devkit", "Financial API tooling", "Read-only T-Invest API tooling: Decimal, account scope and bounded pagination.",
-             "CI for 61ceddf: tests and wheel builds on Windows/Ubuntu; no live brokerage account verification.",
-             "/tinvest-devkit/actions/runs/41541475722"),
-            ("21%", "Educational platform", "SIGNAL ROOM and MAXIMUS: School 21 finance club portal and cloud-hosted Telegram bot.",
-             "Published v0.2.0: feed, Mini App, MATRIX and OASIS; ARENA and ZION are planned.", "/21percent/releases/tag/v0.2.0"))
+            ("TESSERA", "AI-agent infrastructure", "Agent Skills library for auditing, Git/CI and task management."),
+            ("YAPLIX", "AI game generation", "Team project for HTML5 game generation, version storage and standalone export."),
+            ("tinvest-devkit", "Financial API tooling", "Read-only T-Invest API tooling: Decimal, account scope and pagination."),
+            ("21%", "Educational platform", "SIGNAL ROOM and MAXIMUS: finance club portal and cloud-hosted Telegram bot."))
     }
 }
 
@@ -194,9 +181,12 @@ def schema_json(lang):
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
-def render(lang, rows, activity):
+def render(lang, rows, activity, project_state=None):
     projects.validate_rows(rows)
     releases.validate_rows(activity)
+    if project_state is None:
+        project_state = status.check(ROOT)
+    state = {r["name"]: r for r in status.validate(project_state)}
     c = COPY[lang]
     other = "en.html" if lang == "ru" else "index.html"
     other_lang = "en" if lang == "ru" else "ru"
@@ -207,7 +197,14 @@ def render(lang, rows, activity):
     copy_by_project = dict(zip(projects.PROJECTS, c["projects"]))
     for i, project in enumerate(DISPLAY_ORDER):
         row = rows_by_project[project]
-        name, category, desc, outcome, evidence = copy_by_project[project]
+        name, category, desc = copy_by_project[project]
+        current = state[project]
+        release = current["release"]
+        version_label = "Исходники" if lang == "ru" else "Source version"
+        release_label = "Релиз" if lang == "ru" else "Release"
+        no_release = "нет" if lang == "ru" else "none"
+        outcome = f"{version_label}: {current['version']} · {release_label}: {release['tag'] if release else no_release}"
+        evidence = f"/{project}/tree/{current['head']}"
         meta = f"{c['language_label']}: {row['language'] or c['unknown']} · {c['push']}: {row['last_push_utc']}"
         cards.append(
             f'<article class="project{" feature" if i < 3 else ""}">'
@@ -216,6 +213,11 @@ def render(lang, rows, activity):
             + f'<p>{e(desc)}</p><p class="outcome">{e(outcome)}</p>'
             + f'<p class="evidence"><a href="{e(GITHUB + evidence)}" aria-label="{e(c["evidence"] + ": " + name)}">{e(c["evidence"])}</a></p>'
             + f'<p class="meta">{e(meta)}</p></article>')
+    extra = [r for r in project_state if r["name"] not in projects.PROJECTS]
+    extra_html = "".join(f'<li>{anchor(GITHUB + "/" + r["name"], r["name"])}</li>' for r in extra)
+    extra_list = f"<ul>{extra_html}</ul>" if extra_html else ""
+    status_link = anchor(PROFILE + "/blob/main/" + ("PROJECT-STATUS.md" if lang == "ru" else "PROJECT-STATUS.en.md"),
+                         "Актуальное состояние всех проектов" if lang == "ru" else "Current state of all projects")
     docs = "".join(f'<a href="{e(doc_url(name, lang))}"><strong>{e(title)}</strong>'
                    f'<span>{e(desc)}</span></a>' for name, title, desc in c["docs"])
     feed = "".join(f'<li><time datetime="{e(row["published_at"])}">{e(row["published_at"][:10])}</time>'
@@ -278,7 +280,8 @@ def render(lang, rows, activity):
 <div class="metrics">{metrics}</div>
 <section class="section" id="projects"><p class="eyebrow">01 / Engineering showcase</p><h2>{e(c["featured"])}</h2>
 <p class="section-intro">{e(c["projects_intro"])}</p><div class="grid">{"".join(cards[:3])}</div>
-<h2 class="subheading">{e(c["others"])}</h2><div class="grid secondary-grid">{"".join(cards[3:])}</div></section>
+<h2 class="subheading">{e(c["others"])}</h2><div class="grid secondary-grid">{"".join(cards[3:])}</div>
+<p>{status_link}</p>{extra_list}</section>
 <section class="section" id="library"><p class="eyebrow">02 / Evidence &amp; knowledge</p><h2>{e(c["docs_title"])}</h2>
 <p class="section-intro">{e(c["docs_intro"])}</p><div class="library">{docs}</div>
 <div class="credential"><span class="credential-mark" aria-hidden="true">VK</span>
@@ -531,9 +534,10 @@ def assemble(root, source):
     activity = releases.validate_rows(json.loads(read_source(root, releases.SNAPSHOT)))
     if projects.check(root) != len(rows) or releases.check(root) != len(activity):
         raise ValueError("snapshot mismatch")
+    project_state = status.validate(json.loads(read_source(root, status.SNAPSHOT)))
     outputs = {}
     for lang, name in (("ru", "index.html"), ("en", "en.html")):
-        page = render(lang, rows, activity)
+        page = render(lang, rows, activity, project_state)
         validate_page(page, lang)
         outputs[name] = page.encode("utf-8")
     outputs["style.css"] = read_source(root, "site/style.css")

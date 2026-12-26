@@ -6,20 +6,22 @@ from pathlib import Path
 
 import public_stats as projects
 import release_activity as releases
+import project_status as status
 
-LIMIT = 16_384
+LIMIT = 500_000
 FILES = {projects.SNAPSHOT, "PORTFOLIO.md", "PORTFOLIO.en.md",
-         releases.SNAPSHOT, "ACTIVITY.md", "ACTIVITY.en.md"}
+         releases.SNAPSHOT, "ACTIVITY.md", "ACTIVITY.en.md"} | status.FILES
 
 
 def decode(value):
     if not isinstance(value, str) or not value or len(value.encode("utf-8")) > LIMIT:
         raise ValueError("invalid public snapshot payload size")
     data = json.loads(value)
-    if not isinstance(data, dict) or set(data) != {"projects", "releases"}:
+    if not isinstance(data, dict) or set(data) != {"projects", "releases", "status"}:
         raise ValueError("unexpected snapshot payload fields")
     projects.validate_rows(data["projects"])
     releases.validate_rows(data["releases"])
+    status.validate(data["status"])
     return data
 
 
@@ -29,7 +31,8 @@ def collect(token):
     # Verify repository identity and public visibility before collecting releases.
     rows = projects.collect(token=token)
     activity = releases.collect(token=token)
-    value = json.dumps({"projects": rows, "releases": activity}, ensure_ascii=True,
+    state = status.collect(token=token)
+    value = json.dumps({"projects": rows, "releases": activity, "status": state}, ensure_ascii=True,
                        separators=(",", ":"))
     decode(value)
     return value
@@ -43,6 +46,9 @@ def apply(root, value):
     # Prepare and validate both sets before the first write.
     updates = projects.prepare(root, data["projects"])
     updates.update(releases.prepare(root, data["releases"]))
+    updates.update(status.prepare(root, data["status"]))
+    for name, ru in (("PORTFOLIO.md", True), ("PORTFOLIO.en.md", False)):
+        updates[name] = status.replace_portfolio(updates[name], data["status"], ru)
     if set(updates) != FILES:
         raise ValueError("unexpected output paths")
     changed = []
@@ -74,6 +80,7 @@ def main():
             print("Public snapshots updated: " + (", ".join(changed) or "no changes"))
             print(f"Public snapshot: {projects.check(args.root.resolve())} projects; PASS")
             print(f"Release activity: {releases.check(args.root)} records; PASS")
+            print(f"Project status: {len(status.check(args.root))} public repositories; PASS")
     except (OSError, ValueError, TypeError, KeyError) as exc:
         # Never print token, response body, or raw output payload.
         print(f"Public refresh: FAIL ({type(exc).__name__})")

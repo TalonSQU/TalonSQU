@@ -99,8 +99,8 @@ def render(rows, ru):
         label = "21%" if name == "21percent" else name
         lines.append(f"| [{label}](https://github.com/{OWNER}/{name}) | {row['language'] or unknown} | {row['last_push_utc']} |")
     lines.extend(["",
-                  "Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется еженедельно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода."
-                  if ru else "Source: public GitHub REST API, featured projects only. Refresh checked weekly. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.",
+                  "Источник: публичный GitHub REST API, только проекты витрины. Обновление проверяется ежедневно. Дата push относится к репозиторию, а не к личному вкладу; язык не является оценкой навыка или долей кода."
+                  if ru else "Source: public GitHub REST API, featured projects only. Refresh checked daily. Push dates refer to repositories, not personal contributions; language is not a skill rating or share of code.",
                   END])
     return "\n".join(lines)
 
