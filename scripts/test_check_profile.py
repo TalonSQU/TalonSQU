@@ -11,6 +11,20 @@ from check_profile import (validate, safe_external, internal, graph, svg_check,
                            SafeRedirect, main)
 
 
+class CredentialPlacementTests(unittest.TestCase):
+    def test_certificate_is_visible_before_navigation(self):
+        root = Path(__file__).resolve().parents[1]
+        target = "credentials/vk-education-devops-sre-2026.pdf"
+        self.assertTrue((root / target).is_file())
+        for name in ("README.md", "README.en.md", "PORTFOLIO.md", "PORTFOLIO.en.md"):
+            with self.subTest(name=name):
+                body = (root / name).read_text(encoding="utf-8")
+                navigation = "**Navigation:**" if name.endswith(".en.md") else "**Навигация:**"
+                self.assertIn(f"]({target})", body.split(navigation, 1)[0])
+                if name.startswith("PORTFOLIO"):
+                    self.assertGreaterEqual(body.count(f"]({target})"), 2)
+
+
 class ProfileTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

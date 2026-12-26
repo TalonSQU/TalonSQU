@@ -4,6 +4,10 @@
 
 [Portfolio](PORTFOLIO.en.md) · [Website architecture](WEBSITE.en.md)
 
+## v0.1.33
+
+- Made the DevOps/SRE certificate visible near the top of both profile and portfolio languages and linked it from the competency section.
+
 ## v0.1.32
 
 - Added the VK Education DevOps/SRE certificate to the profile and bilingual website. The PDF opens on demand and its checksum is checked during the build.

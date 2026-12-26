@@ -16,6 +16,8 @@ I build AI tools, backend applications, and API integrations: automating repeata
 
 **[Discuss a project on VK](https://vk.ru/talonsqu_dev)**
 
+**Professional education:** [DevOps/SRE Engineer · VK Education, 2026](credentials/vk-education-devops-sre-2026.pdf)
+
 **Algorithm First:** deterministic procedures for repeatable operations, AI for research and complex tasks. Acceptance relies on specific evidence and explicitly stated limitations.
 
 **Navigation:** [Featured projects](#01--featured-projects) · [Other projects](#02--other-public-projects) · [Competencies](#03--engineering-competencies) · [Engineering approach](#04--engineering-principles) · [Statistics](#05--public-portfolio-in-numbers)
@@ -92,6 +94,8 @@ Reusable Python tooling for integrating with the T-Invest API **strictly in read
 ## 03 / Engineering competencies
 
 I consider technologies in the context of the problems they solve. The examples below are linked to public projects and their technical documentation.
+
+**DevOps/SRE training:** [View VK Education certificate (PDF)](credentials/vk-education-devops-sre-2026.pdf).
 
 | Area | Practical application |
 | --- | --- |
