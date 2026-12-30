@@ -2,8 +2,8 @@
   {
     "name": "TESSERA",
     "branch": "main",
-    "head": "b923a7d0f4006902b4cbf0962a3419cb519c9d6a",
-    "version": "0.2.58",
+    "head": "a0fa4cd665e927c6df0918020ab5f16bb0ed5f3d",
+    "version": "0.2.97",
     "version_path": "VERSION",
     "release": {
       "tag": "v0.2.0",
