@@ -11,6 +11,7 @@
 
 | Дата публикации (UTC) | Проект и версия | Тип |
 | --- | --- | --- |
+| 2027-01-01 | [TESSERA v0.3.2](https://github.com/TalonSQU/TESSERA/releases/tag/v0.3.2) | Релиз |
 | 2026-12-23 | [TESSERA v0.2.0](https://github.com/TalonSQU/TESSERA/releases/tag/v0.2.0) | Релиз |
 | 2026-12-18 | [tinvest-devkit v0.2.0](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.2.0) | Релиз |
 | 2026-12-13 | [21percent v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) | Релиз |

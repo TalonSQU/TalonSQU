@@ -11,6 +11,7 @@ This page lists actual published GitHub Releases from the four public showcase p
 
 | Publication date (UTC) | Project and version | Type |
 | --- | --- | --- |
+| 2027-01-01 | [TESSERA v0.3.2](https://github.com/TalonSQU/TESSERA/releases/tag/v0.3.2) | Release |
 | 2026-12-23 | [TESSERA v0.2.0](https://github.com/TalonSQU/TESSERA/releases/tag/v0.2.0) | Release |
 | 2026-12-18 | [tinvest-devkit v0.2.0](https://github.com/TalonSQU/tinvest-devkit/releases/tag/v0.2.0) | Release |
 | 2026-12-13 | [21percent v0.2.0](https://github.com/TalonSQU/21percent/releases/tag/v0.2.0) | Release |

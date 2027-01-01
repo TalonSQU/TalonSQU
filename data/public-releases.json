@@ -1,6 +1,12 @@
 [
   {
     "project": "TESSERA",
+    "tag": "v0.3.2",
+    "published_at": "2027-01-01T12:47:27Z",
+    "prerelease": false
+  },
+  {
+    "project": "TESSERA",
     "tag": "v0.2.0",
     "published_at": "2026-12-23T16:10:43Z",
     "prerelease": false
